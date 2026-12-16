@@ -1,0 +1,28 @@
+{
+  "viewport": "1440x900",
+  "cpu": "unthrottled",
+  "speedPxPerS": 1200,
+  "pinScroll": {
+    "handoffPx": 774,
+    "trackPx": 1350
+  },
+  "handoff": {
+    "frames": 138,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0
+  },
+  "track": {
+    "frames": 136,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0
+  },
+  "wholeRun": {
+    "frames": 593,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0
+  },
+  "trace": "docs/scroll-structure/perf/pins.trace.json"
+}

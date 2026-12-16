@@ -1,0 +1,34 @@
+/* Logo animation hooks. Transform origins are in SVG user units (viewBox 0 0 932 300),
+   copied from the prototype. */
+.cm-logo {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.cm-logo .head { transform-origin: 800px 46px; }
+.cm-logo .arm { transform-origin: 796px 121px; }
+.cm-logo .mark { transform-origin: 816px 238px; }
+.cm-logo .l { transition: opacity var(--dur-fast) var(--ease-out); }
+
+/* Idle: the figure is never fully still. Opt in with <Logo animate />. */
+.cm-logo.idle .arm-l { animation: cm-swayL 3.2s var(--ease-in-out) infinite; }
+.cm-logo.idle .arm-r { animation: cm-swayR 3.2s var(--ease-in-out) infinite; }
+.cm-logo.idle .head { animation: cm-bob 3.2s var(--ease-in-out) infinite; }
+@keyframes cm-swayL { 50% { transform: rotate(-2deg); } }
+@keyframes cm-swayR { 50% { transform: rotate(2deg); } }
+@keyframes cm-bob { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-logo.idle .arm,
+  .cm-logo.idle .head { animation: none; }
+}
+
+/* The header logo's dot hops once on hover (200ms up and back, one soft landing). Not with motion off. */
+.site-header a:hover .cm-logo .head {
+  animation: cm-hop var(--dur-fast, 200ms) var(--ease-out) 2 alternate;
+}
+@keyframes cm-hop { to { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .site-header a:hover .cm-logo .head { animation: none; }
+}
+html.cm-still .site-header a:hover .cm-logo .head { animation: none; }

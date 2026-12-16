@@ -1,0 +1,46 @@
+{
+  "/": [
+    "handOver",
+    "stepLine"
+  ],
+  "/services/companionship": [],
+  "/services/daily-living-support": [],
+  "/services/dementia-care": [],
+  "/services/recovery-care": [],
+  "/services/live-in-care": [],
+  "/services/transportation": [],
+  "/request": [
+    "walkSteps"
+  ],
+  "/request/thanks": [
+    "wave"
+  ],
+  "/cost": [],
+  "/caregivers": [],
+  "/faq": [],
+  "/caregivers/join": [],
+  "/about": [],
+  "/contact": [],
+  "/areas": [],
+  "/accessibility": [],
+  "/privacy": [],
+  "/areas/carlsbad": [],
+  "/areas/chula-vista": [],
+  "/areas/coronado": [],
+  "/areas/del-mar": [],
+  "/areas/el-cajon": [],
+  "/areas/encinitas": [],
+  "/areas/escondido": [],
+  "/areas/imperial-beach": [],
+  "/areas/la-mesa": [],
+  "/areas/lemon-grove": [],
+  "/areas/national-city": [],
+  "/areas/oceanside": [],
+  "/areas/poway": [],
+  "/areas/san-diego": [],
+  "/areas/san-marcos": [],
+  "/areas/santee": [],
+  "/areas/solana-beach": [],
+  "/areas/vista": [],
+  "/this-page-does-not-exist": []
+}

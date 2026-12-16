@@ -1,0 +1,62 @@
+{
+  "totals": [
+    {
+      "run": "before-cpu1x",
+      "layoutCount": 143,
+      "layoutMs": 11.7,
+      "styleMs": 25.7,
+      "rafCallbacksMs": 212.2,
+      "maxRafMs": 2.59,
+      "paintMs": 78.1
+    },
+    {
+      "run": "after-cpu1x",
+      "layoutCount": 237,
+      "layoutMs": 33,
+      "styleMs": 64.1,
+      "rafCallbacksMs": 288.8,
+      "maxRafMs": 2.99,
+      "paintMs": 70.8
+    },
+    {
+      "run": "before-cpu4x",
+      "layoutCount": 144,
+      "layoutMs": 19.9,
+      "styleMs": 45.2,
+      "rafCallbacksMs": 350.4,
+      "maxRafMs": 3.56,
+      "paintMs": 112.3
+    },
+    {
+      "run": "after-cpu4x",
+      "layoutCount": 238,
+      "layoutMs": 71.9,
+      "styleMs": 128,
+      "rafCallbacksMs": 570.9,
+      "maxRafMs": 7.14,
+      "paintMs": 147.2
+    }
+  ],
+  "forced": {
+    "before-cpu1x": {
+      "forcedLayouts": 143,
+      "forcedLayoutMs": 11.7,
+      "forcedStyle": 242
+    },
+    "after-cpu1x": {
+      "forcedLayouts": 237,
+      "forcedLayoutMs": 33,
+      "forcedStyle": 453
+    },
+    "before-cpu4x": {
+      "forcedLayouts": 144,
+      "forcedLayoutMs": 19.9,
+      "forcedStyle": 243
+    },
+    "after-cpu4x": {
+      "forcedLayouts": 238,
+      "forcedLayoutMs": 71.9,
+      "forcedStyle": 456
+    }
+  }
+}

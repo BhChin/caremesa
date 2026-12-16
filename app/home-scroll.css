@@ -1,0 +1,228 @@
+/*
+ * Home, below the hero: the scroll structure's layout. Imported by app/page.tsx only.
+ *
+ * Every rule under html.cm-* is set by script (components/motion/ScrollMotion.tsx) only while motion
+ * is on. Without JavaScript, with reduced motion or with "Pause animations" none of them apply and the
+ * page is a plain stack: the points a 2 x 2 grid, the steps stacked on a static line, the closing
+ * block full width, nothing pinned or held.
+ */
+
+/* ---------- Section tints, each blending in and out over 30vh ---------- */
+
+.tint-sand {
+  --tint: #faebd2;
+}
+.tint-green {
+  --tint: #edf3e6;
+}
+.tint-sand,
+.tint-green {
+  background: linear-gradient(to bottom, transparent, var(--tint) 30vh, var(--tint) calc(100% - 30vh), transparent);
+}
+
+/* ---------- Partnership: the four points as cards ---------- */
+
+.point-card {
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  padding: clamp(24px, 3vw, 40px);
+}
+/* A stack, each card settling 14px below the one before it (components/motion/stack.ts). */
+html.cm-stack .partners {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+html.cm-stack .point-card {
+  position: sticky;
+  top: calc(var(--header-space) + 24px + var(--i) * 14px);
+  min-height: 220px;
+  transform-origin: 50% 0;
+}
+/* Wide: the line about checks on the left, the stack on the right. */
+@media (min-width: 1024px) {
+  html.cm-stack #how-caremesa-works .panel-sand {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  html.cm-stack #how-caremesa-works .panel-sand > .partners {
+    grid-column: 6 / -1;
+    grid-row: 1 / span 3;
+  }
+  html.cm-stack #how-caremesa-works .panel-sand > :not(.partners) {
+    grid-column: 1 / span 5;
+    margin-top: 0;
+  }
+  html.cm-stack #how-caremesa-works .panel-sand > :not(.partners) + :not(.partners) {
+    margin-top: var(--s-3);
+  }
+}
+
+/* ---------- The phone line: to the right, wide ---------- */
+
+@media (min-width: 900px) {
+  .call-band {
+    text-align: right;
+  }
+}
+
+/* ---------- How it works ---------- */
+
+/* At rest: the steps stacked, a plain line joining their numbers. */
+.how .steps-line {
+  position: relative;
+  padding-top: 0;
+}
+.how-curve {
+  display: none;
+}
+.how .steps {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--s-3);
+}
+.how .step {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.how .step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: calc(-1 * var(--s-3));
+  width: 2px;
+  background: rgb(6 77 42 / 0.35);
+}
+@media (min-width: 1024px) {
+  .how .steps {
+    padding-top: 0;
+  }
+}
+
+/* With motion: about 60vh apart, alternating sides, the S-curve drawn between them (figure-layer). */
+html.cm-path .how {
+  display: block;
+}
+html.cm-path .how-curve {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+html.cm-path .how-curve-path {
+  fill: none;
+  stroke: rgb(6 77 42 / 0.4);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.cm-path .how .steps {
+  display: block;
+  padding: 0;
+}
+html.cm-path .how .step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: var(--s-2);
+  width: 44%;
+  min-height: 60vh;
+}
+html.cm-path .how .step::before {
+  display: none;
+}
+html.cm-path .how .step:nth-child(even) {
+  margin-left: auto;
+}
+@media (min-width: 900px) {
+  html.cm-path .how > h2 {
+    max-width: none;
+    text-align: right;
+  }
+  html.cm-path .how-more {
+    margin-top: var(--s-3);
+    text-align: right;
+  }
+}
+/* Narrow: the curve in a strip on the left, the steps beside it, room for the caregiver above it. */
+@media (max-width: 899.98px) {
+  html.cm-path .how .steps-line {
+    padding-top: 108px;
+  }
+  html.cm-path .how .steps {
+    padding-left: 104px;
+  }
+  html.cm-path .how .step {
+    width: auto;
+    min-height: 46vh;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  html.cm-path .how .step:nth-child(even) {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Cost and questions: one row, wide ---------- */
+
+.cost-faq > .section > .wrap {
+  max-width: none;
+  padding: 0;
+}
+@media (min-width: 1024px) {
+  .cost-faq {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .cost-faq > #cost {
+    grid-column: span 5;
+  }
+  /* With motion on, the cost summary stays beside the questions while they scroll (sticky, adds no scroll). */
+  html.cm-path .cost-faq > #cost {
+    position: sticky;
+    top: calc(var(--header-space) + 24px - var(--section-y));
+  }
+  .cost-faq > #questions {
+    grid-column: span 7;
+  }
+  .cost-faq .cost-brief,
+  .cost-faq #questions .split {
+    display: block;
+  }
+  .cost-faq .cost-brief > * + *,
+  .cost-faq #questions .split > * + * {
+    margin-top: var(--s-4);
+  }
+}
+
+/* ---------- The closing block, full width ---------- */
+
+.closing-bleed {
+  border-radius: 0;
+  padding-block: var(--s-5);
+}
+.closing.closing-bleed {
+  display: block;
+}
+.closing-bleed > .closing-grid {
+  display: grid;
+  gap: var(--s-4) var(--s-5);
+}
+@media (min-width: 900px) {
+  .closing-bleed > .closing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+@media (min-width: 1024px) {
+  .closing.closing-bleed {
+    padding-block: 104px;
+  }
+}

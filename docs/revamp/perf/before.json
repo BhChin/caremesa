@@ -1,0 +1,32 @@
+{
+  "cpu1x": {
+    "frames": 337,
+    "dropped": 0,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0,
+    "longestTaskMs": 18,
+    "tasksOver50ms": 0,
+    "reachedBottom": true,
+    "trace": "docs/revamp/perf/before-cpu1x.trace.json",
+    "compositorFrames": {
+      "STATE_NO_UPDATE_DESIRED": 40,
+      "STATE_PRESENTED_ALL": 302
+    }
+  },
+  "cpu4x": {
+    "frames": 338,
+    "dropped": 0,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0,
+    "longestTaskMs": 9,
+    "tasksOver50ms": 0,
+    "reachedBottom": true,
+    "trace": "docs/revamp/perf/before-cpu4x.trace.json",
+    "compositorFrames": {
+      "STATE_NO_UPDATE_DESIRED": 40,
+      "STATE_PRESENTED_ALL": 302
+    }
+  }
+}

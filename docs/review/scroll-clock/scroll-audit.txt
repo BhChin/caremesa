@@ -1,0 +1,35 @@
+
+1440x900
+  slow down            {"samples":445,"withCarried":101,"worstHandGap":0.48,"detached":0,"twoFigures":0,"overText":0,"moments":5,"through":true,"emptyScrollBetween":[726,465,450,465],"halfScreenApart":true}
+  slow up              {"samples":448,"withCarried":104,"worstHandGap":0.48,"detached":0,"twoFigures":0,"overText":0,"moments":5,"through":true,"endsAsItBegan":true}
+  normal down          {"samples":126,"withCarried":28,"worstHandGap":0.46,"detached":0,"twoFigures":0,"overText":0,"moments":5,"through":true}
+  normal up            {"samples":126,"withCarried":25,"worstHandGap":0.45,"detached":0,"twoFigures":0,"overText":0,"moments":5,"through":true,"endsAsItBegan":true}
+  fling up into 1      {"samples":31,"withCarried":23,"worstHandGap":0.28,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling up into 2      {"samples":31,"withCarried":22,"worstHandGap":0.33,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down into 3    {"samples":31,"withCarried":23,"worstHandGap":0.37,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down into 4    {"samples":31,"withCarried":1,"worstHandGap":0.39,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down into 5    {"samples":31,"withCarried":26,"worstHandGap":0.47,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down past      {"samples":30,"withCarried":25,"worstHandGap":0.36,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling up past        {"samples":30,"withCarried":0,"worstHandGap":0,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  stop in 1            {"samples":41,"withCarried":41,"worstHandGap":0.28,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 2            {"samples":42,"withCarried":42,"worstHandGap":0.36,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 3            {"samples":42,"withCarried":42,"worstHandGap":0.17,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 4            {"samples":42,"withCarried":0,"worstHandGap":0,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 5            {"samples":42,"withCarried":42,"worstHandGap":0.39,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+
+390x844
+  slow down            {"samples":622,"withCarried":81,"worstHandGap":0.54,"detached":0,"twoFigures":0,"overText":0,"moments":3,"through":true,"emptyScrollBetween":[2265,2015],"halfScreenApart":true}
+  slow up              {"samples":623,"withCarried":85,"worstHandGap":0.53,"detached":0,"twoFigures":0,"overText":0,"moments":3,"through":true,"endsAsItBegan":true}
+  normal down          {"samples":169,"withCarried":23,"worstHandGap":0.52,"detached":0,"twoFigures":0,"overText":0,"moments":3,"through":true}
+  normal up            {"samples":169,"withCarried":23,"worstHandGap":0.52,"detached":0,"twoFigures":0,"overText":0,"moments":3,"through":true,"endsAsItBegan":true}
+  fling up into 1      {"samples":31,"withCarried":24,"worstHandGap":0.38,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down into 2    {"samples":31,"withCarried":26,"worstHandGap":0.51,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling up into 2      {"samples":31,"withCarried":22,"worstHandGap":0.47,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down into 3    {"samples":31,"withCarried":26,"worstHandGap":0.47,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling down past      {"samples":30,"withCarried":0,"worstHandGap":0,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  fling up past        {"samples":30,"withCarried":0,"worstHandGap":0,"detached":0,"twoFigures":0,"overText":0,"landsAtScroll":true}
+  stop in 1            {"samples":42,"withCarried":42,"worstHandGap":0.36,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 2            {"samples":42,"withCarried":42,"worstHandGap":0.54,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+  stop in 3            {"samples":42,"withCarried":42,"worstHandGap":0.43,"detached":0,"twoFigures":0,"overText":0,"holdsStill":true,"matchesScroll":true}
+no page errors 
+PASSED

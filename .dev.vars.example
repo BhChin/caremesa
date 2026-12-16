@@ -1,0 +1,2 @@
+# Local `npm run preview` (wrangler). Never sends real email or SMS.
+LEADS_DRY_RUN=1

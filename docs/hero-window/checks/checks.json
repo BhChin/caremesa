@@ -1,0 +1,36 @@
+{
+  "shots": [
+    "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/checks/settled-shot-1.png",
+    "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/checks/settled-shot-2.png",
+    "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/checks/settled-shot-3.png",
+    "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/checks/settled-shot-4.png",
+    "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/checks/settled-shot-5.png"
+  ],
+  "keyboard": {
+    "focused": true,
+    "label": "Pause video",
+    "onScreen": true,
+    "onTop": true,
+    "focusVisible": true,
+    "scrollY": 774,
+    "settledAt": 774,
+    "afterEnter": {
+      "label": "Play video",
+      "paused": true,
+      "scrollY": 774
+    }
+  },
+  "axe": {
+    "violations": []
+  },
+  "overlap": {
+    "samples": 101,
+    "hits": []
+  },
+  "frames": {
+    "framesInPin": 281,
+    "longestMs": 16.8,
+    "p99Ms": 16.8,
+    "over20ms": 0
+  }
+}

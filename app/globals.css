@@ -1,0 +1,1770 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * CareMesa design system: the "caregiver on the page" prototype.
+ * Type from the logo (Montserrat, with a Kaushan Script accent word in the h1 and at most one more headline), cream pages with
+ * one brand color per screen, 28px cards, large rounded color blocks. Only buttons (and the header) are
+ * pills. Orange dots are the logo's, the caregiver's head and the accordion mark, never decoration.
+ * Motion tokens (--dur-*, --ease-*) come from lib/motion.ts, injected by the root layout.
+ * Contrast for every pair is in docs/contrast.md.
+ */
+
+@theme {
+  --color-orange: #f2961f;
+  --color-green: #039146;
+  --color-deep: #064d2a;
+  --color-cream: #fff6e8;
+  --color-sand: #f3ddb8;
+  --color-peach: #f7c98b;
+  --color-ink: #1f2a24;
+  /* Body grey. 6.55:1 on cream, 5.30 on sand, 7.02 on white. */
+  --color-muted: #4f5c54;
+  /* Orange for button fills: deep green text on it is 4.60:1 (brand orange gives 4.36). */
+  --color-orange-ui: #f39d2f;
+  /* Green for text and for blocks that carry text: the script accent on cream (5.09:1), and the
+     closing block, where cream body text is 5.09:1 and the peach accent 3.55:1. Brand green gives
+     3.81 and 2.66. It is the prototype's own far-limb green. */
+  --color-green-text: #027a3b;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
+  --font-script: var(--font-kaushan), "Brush Script MT", cursive;
+}
+
+:root {
+  /* ---------- The system, stated once ----------
+     Spacing scale: 8, 16, 24, 40, 64, 104, 168. Every gap, padding and margin below uses a step.
+     Grid: 12 columns, 24px gutters, content at most 1240px wide (.wrap). */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 40px;
+  --s-5: 64px;
+  --s-6: 104px;
+  --s-7: 168px;
+  --content: 1240px;
+  --gutter: var(--s-3);
+  /* Space between sections: 64px on phones, 80px on tablets, 96 to 120px from 1024 wide. Never more. */
+  --section-y: var(--s-5);
+  /* Type scale. */
+  --t-display: clamp(48px, 6vw, 104px);
+  --t-h2: clamp(40px, 4.6vw, 68px);
+  --t-h3: clamp(22px, 2vw, 28px);
+  --t-lede: clamp(18px, 1.5vw, 21px);
+  --t-body: 18px;
+  --t-small: 16px;
+  /* One soft shadow, for anything that lifts off the page. */
+  --shadow-soft: 0 18px 48px rgb(6 77 42 / 0.12);
+  --pad: clamp(20px, 5vw, 72px);
+  /* Radius tokens: cards and frames, large color blocks, pills. */
+  --r: 28px;
+  --r-block: clamp(28px, 4vw, 48px);
+  --r-pill: 999px;
+  --header-space: 92px;
+  /* Focus ring color, set per surface below: always 3:1 or more against what surrounds it. */
+  --focus: var(--color-deep);
+  /* Headline accent color, set per surface. */
+  --accent: var(--color-green-text);
+}
+@media (min-width: 768px) {
+  :root {
+    --section-y: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --section-y: clamp(96px, 7.5vw, 120px);
+  }
+}
+
+/* Nothing on the page may cause sideways scrolling, even while a row is being towed in. `clip`
+   (not hidden) so no element becomes a scroll container that focus could scroll sideways. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  font-size: var(--t-body);
+  line-height: 1.6;
+  /* Depth: a very light, static paper grain on the cream page, under everything (never on text:
+     it is the page's own background, and text sits above it). Under 3% opacity. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* ---------- Focus ---------- */
+
+html {
+  scroll-padding-top: calc(var(--header-space) + 8px);
+  scroll-padding-bottom: calc(var(--cookie-h, 0px) + var(--bar-h, 0px) + 16px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Dark and green surfaces: cream ring (9.3:1 on deep, 5.1:1 on the green block, 13.9:1 on ink). */
+.on-dark,
+.bg-deep,
+.bg-ink {
+  --focus: var(--color-cream);
+  --accent: var(--color-peach);
+}
+/* Light surfaces inside dark ones. */
+.bg-cream,
+.bg-white,
+.bg-sand,
+.on-light {
+  --focus: var(--color-deep);
+  --accent: var(--color-green-text);
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 12px 20px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-size: 18px;
+  font-weight: 600;
+  outline: 3px solid var(--color-orange-ui);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* ---------- Type ---------- */
+
+  /* Headline: Montserrat 600, tight, deep green on light surfaces. At most one accent word, in <em>. */
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--hd, currentColor);
+    text-wrap: balance;
+  }
+  .h1 {
+    font-size: var(--t-display);
+  }
+  .h2 {
+    font-size: var(--t-h2);
+  }
+  .h3 {
+    font-size: var(--t-h3);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  /* Small headings in running content (cards, points, steps): the h3 step, not display. */
+  .t-h3 {
+    font-size: var(--t-h3);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .t-small {
+    font-size: var(--t-small);
+  }
+  /* The accent word: Kaushan Script at 1.12em. */
+  .display em,
+  .script {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.12em;
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .display em {
+    display: inline-block;
+  }
+
+  .lede {
+    font-size: var(--t-lede);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+  /* Running text: capped near 65 characters. */
+  .prose-c {
+    max-width: 65ch;
+  }
+  .prose-c > * + * {
+    margin-top: 1em;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.2;
+    text-decoration: none;
+    background: var(--color-orange-ui);
+    color: var(--color-deep);
+    white-space: nowrap;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  /* Micro-interactions (200ms): buttons lift 2px and their arrow nudges. */
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn .arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: currentColor;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  /* Links keep a thin underline at rest (they never rely on color alone); on hover a heavier line
+     draws in from the left. */
+  .text-link {
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position:
+      0 calc(100% - 1px),
+      0 100%;
+    background-size:
+      100% 1px,
+      0% 3px;
+    padding-bottom: 4px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+  }
+  .text-link:hover {
+    background-size:
+      100% 1px,
+      100% 3px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .site-header {
+    position: fixed;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: min(var(--content), calc(100vw - 24px));
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 8px 0 22px;
+    border-radius: 999px;
+    background: rgb(255 246 232 / 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 32px rgb(6 77 42 / 0.2);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  .site-header[data-over-hero] {
+    box-shadow: 0 10px 32px rgb(6 77 42 / 0.1);
+  }
+  /* A thin marigold line along the top of the pill that fills with the page's scroll. Shown only by
+     script with motion on (components/motion/ScrollMotion.tsx); inset to the pill's straight edge. */
+  .header-progress {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-orange);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  /* The links in the true center, whatever is either side of them. */
+  @media (min-width: 900px) {
+    .site-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+  }
+  @media (max-width: 429px) {
+    .site-header {
+      gap: 8px;
+      padding-left: 16px;
+    }
+  }
+
+  /* ---------- Layout ---------- */
+
+  .wrap {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .section {
+    padding-top: var(--section-y);
+  }
+  .section-last {
+    padding-bottom: var(--section-y);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-3);
+    margin-bottom: var(--s-4);
+  }
+  /* The 12-column grid. `.split` lays its two children on it: .md-7-5 means from 768 wide the first
+     child spans 7 columns and the second 5 (lg-: from 1024). Stacked below, 40px apart. */
+  .grid-12,
+  .split {
+    display: grid;
+    column-gap: var(--gutter);
+    row-gap: var(--s-4);
+  }
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  @media (min-width: 768px) {
+    .split[class*="md-"] {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .md-7-5 > :first-child { grid-column: span 7; }
+    .md-7-5 > :last-child { grid-column: span 5; }
+    .md-8-4 > :first-child { grid-column: span 8; }
+    .md-8-4 > :last-child { grid-column: span 4; }
+    .md-6-6 > * { grid-column: span 6; }
+  }
+  @media (min-width: 1024px) {
+    .split[class*="lg-"] {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .lg-5-7 > :first-child { grid-column: span 5; }
+    .lg-5-7 > :last-child { grid-column: span 7; }
+    .lg-4-8 > :first-child { grid-column: span 4; }
+    .lg-4-8 > :last-child { grid-column: span 8; }
+    .lg-4-8 { align-items: start; }
+  }
+  /* /request, wide: the intro as a sand block beside the form. */
+  @media (min-width: 1024px) {
+    .request-intro {
+      align-self: stretch;
+      border-radius: var(--r-block);
+      background: var(--color-sand);
+      padding: var(--s-4);
+    }
+  }
+  /* A short heading beside a long form stays with it. */
+  @media (min-width: 1024px) {
+    .stay {
+      position: sticky;
+      top: calc(var(--header-space) + 24px);
+      align-self: start;
+    }
+  }
+  .top > p {
+    max-width: 38ch;
+    color: var(--color-muted);
+  }
+  .on-dark .top > p {
+    color: var(--color-cream);
+  }
+
+  /* ---------- Surfaces ---------- */
+
+  /* No borders or inner outlines: a white surface, space, and the one soft shadow. */
+  .card {
+    border-radius: var(--r);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+  /* Large colored blocks: at most one between open cream sections, never two in a row. */
+  .panel {
+    border-radius: var(--r-block);
+    padding: var(--s-3);
+  }
+  @media (min-width: 640px) {
+    .panel {
+      padding: var(--s-4);
+    }
+  }
+  @media (min-width: 1024px) {
+    .panel {
+      padding: var(--s-5);
+    }
+  }
+  .panel-deep {
+    background: var(--color-deep);
+    color: var(--color-cream);
+  }
+  .panel-green {
+    background: var(--color-green-text);
+    color: var(--color-cream);
+  }
+  .panel-sand {
+    background: var(--color-sand);
+    color: var(--color-deep);
+  }
+  /* Short facts, one to a line, with a thin rule between them. */
+  .rule-list > li {
+    padding-block: 14px;
+  }
+  .rule-list > li:first-child {
+    padding-top: 0;
+  }
+  .rule-list > li:last-child {
+    padding-bottom: 0;
+  }
+  .rule-list > li + li {
+    border-top: 1px solid rgb(6 77 42 / 0.16);
+  }
+
+  /* ---------- Service cards (the prototype's grid) ---------- */
+
+  .rowslot + .rowslot {
+    margin-top: var(--gutter);
+  }
+  .svc-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  @media (max-width: 760px) {
+    .svc-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: var(--color-ink);
+    box-shadow: none;
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  .svc:hover {
+    box-shadow: var(--shadow-soft);
+  }
+  .svc svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 2.7;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  /* Hover and focus: the drawing comes forward a little and the arrow nudges. */
+  .svc:hover svg,
+  .svc:focus-visible svg {
+    transform: scale(1.03);
+  }
+  .svc-link .arrow {
+    display: inline-block;
+    margin-left: 0.35em;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .svc:hover .svc-link .arrow,
+  .svc:focus-visible .svc-link .arrow {
+    transform: translateX(4px);
+  }
+  .svc-link {
+    margin-top: auto;
+    padding-top: 14px;
+    font-weight: 600;
+    color: var(--color-deep);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  .svc:hover .svc-link,
+  .svc:focus-visible .svc-link {
+    text-decoration-line: underline;
+  }
+
+  /* ---------- Closing block ---------- */
+
+  .closing {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--s-4) var(--s-5);
+  }
+  /* The block's green on its own layer, to widen from an inset card (ScrollMotion.tsx). Without that
+     motion the block's own background shows and this layer is not drawn. Out of the grid. */
+  .closing-bg {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-green-text);
+  }
+  .closing-phone {
+    display: inline-block;
+    margin-top: var(--s-3);
+    font-size: clamp(34px, 3.8vw, 56px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .closing-phone:hover {
+    text-decoration-thickness: 4px;
+  }
+  .callback-card {
+    border-radius: var(--r);
+    background: var(--color-cream);
+    color: var(--color-ink);
+    padding: clamp(20px, 3vw, 36px);
+  }
+  @media (min-width: 900px) {
+    .closing {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+  }
+  /* Wide: a little more above and below. The caregiver, on the card's top edge, is sized to fit. */
+  @media (min-width: 1024px) {
+    .closing {
+      padding-block: 104px;
+    }
+  }
+  /* FAQ disclosure rows. */
+  .faq summary {
+    display: flex;
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-deep);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+}
+
+/* ---------- Home sections ---------- */
+
+:root {
+  --warm-grade: sepia(0.08) saturate(1.06) contrast(1.02);
+  /* The hero stage's height: the film runs to 86vh, 600px at least. */
+  --stage-h: max(600px, round(86svh, 1px));
+}
+/* The trust facts, directly under the partnership's opening. */
+.partners-trust {
+  padding-block: var(--s-2) var(--s-4);
+}
+/* Partnership: the four points in two columns, inside the embrace. */
+.partners {
+  display: grid;
+  gap: var(--s-4) var(--gutter);
+}
+@media (min-width: 768px) {
+  .partners {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+}
+.partners-embrace {
+  padding-block: var(--s-3);
+}
+
+/* How it works. `--walk` is the room over the step line: wide, the height of the two-line headline beside
+   it; narrow, the normal gap under the headline. The caregiver is sized to fit it (layer.ts), and the
+   numbers hang under the line, clear of their feet. */
+.how {
+  --walk: 72px;
+}
+.steps-line {
+  position: relative;
+  padding-top: var(--walk);
+}
+.walk-line {
+  position: absolute;
+  top: var(--walk);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgb(6 77 42 / 0.35);
+  /* Drawn left to right, as far as the caregiver has walked (components/figure-layer/layer.ts). */
+  transform-origin: 0 50%;
+}
+.steps {
+  display: grid;
+  gap: var(--s-3) var(--gutter);
+  padding-top: var(--s-3);
+}
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2);
+}
+.step-badge {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-deep);
+  color: var(--color-cream);
+  font-size: 18px;
+  font-weight: 600;
+}
+.how-more {
+  margin-top: var(--s-3);
+}
+@media (min-width: 1024px) {
+  .how {
+    --walk: calc(var(--t-h2) * 2.2);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gutter);
+  }
+  .how > h2 {
+    grid-column: span 4;
+    max-width: 5em;
+  }
+  .how > .steps-line {
+    grid-column: 5 / -1;
+    grid-row: 1 / span 2;
+  }
+  .how > .how-more {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+  }
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 0;
+  }
+  .step {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+}
+
+/* Cost, in brief. Above what comes before it: it slides up over that section's end as it enters. */
+.cost-brief {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-4) var(--gutter);
+}
+@media (min-width: 1024px) {
+  .cost-brief {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+  .cost-brief > :first-child {
+    grid-column: span 5;
+  }
+  .cost-brief > :last-child {
+    grid-column: span 7;
+  }
+}
+
+
+.home-faq details {
+  border-bottom: 1px solid rgb(6 77 42 / 0.15);
+}
+
+/* ---------- The figure layer ---------- */
+
+/* One SVG in page coordinates, so the caregiver scrolls with the page. Decorative only: it never
+   takes pointer events, sits below the header, and is not there at all with motion off. */
+.figure-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  z-index: 40;
+  pointer-events: none;
+  overflow: visible;
+}
+html.cm-still .figure-layer {
+  display: none;
+}
+/* The button a figure job moves sits in an untransformed slot, so the slot's box is always the final
+   position. On its way it is over the card, under the caregiver. */
+.fig-slot {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+/* The button's place, outlined while the button is on its way (--ghost set by script). */
+.fig-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px dashed rgb(6 77 42 / 0.45);
+  opacity: var(--ghost, 0);
+  pointer-events: none;
+}
+
+/* ---------- Scroll motion (components/motion/ScrollMotion.tsx) ---------- */
+
+/* Every one follows the scroll: ScrollMotion.tsx sets inline styles from its element's progress and
+   leaves none once it is complete. At rest, and without JavaScript, everything is in place. */
+
+/* A headline split into its lines: each rises out of its own mask, with room for descenders and the
+   script accent's swashes. Only ever made by script. A column of flex items, so the masks' negative
+   margins never collapse and the lines sit exactly where the whole headline's lines did. */
+[data-split] {
+  display: flex;
+  flex-direction: column;
+}
+.split-line {
+  display: block;
+  overflow: clip;
+  padding: 0.1em 0.14em 0.2em;
+  margin: -0.1em -0.14em -0.2em;
+}
+.split-inner {
+  display: block;
+}
+
+/* The embrace: the logo's two arms rest either side of a block, and sweep in from each side. */
+.embrace {
+  position: relative;
+}
+.embrace-arc {
+  display: none;
+}
+@media (min-width: 768px) {
+  .embrace {
+    padding-inline: clamp(56px, 7vw, 112px);
+  }
+  .embrace-arc {
+    display: block;
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    width: clamp(28px, 3.4vw, 52px);
+    height: calc(100% + 16px);
+    overflow: visible;
+  }
+  .embrace-l {
+    left: 0;
+    transform-origin: 100% 100%;
+  }
+  .embrace-r {
+    right: 0;
+    transform-origin: 0% 100%;
+  }
+}
+/* The brush underline: one stroke under a key phrase. The text itself never moves. */
+.brush-u {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+.brush-u-stroke {
+  position: absolute;
+  z-index: -1;
+  left: -2px;
+  right: -2px;
+  bottom: -0.18em;
+  width: calc(100% + 4px);
+  height: 0.42em;
+  overflow: visible;
+}
+/* Accordion: the dot is the open and close mark. An orange disc holding a deep green plus; open, the
+   plus folds flat into a minus. The answer opens to its
+   height smoothly where the browser can animate <details>. */
+.acc-mark {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-orange-ui);
+}
+.acc-mark::before,
+.acc-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2.5px;
+  margin: -1.25px 0 0 -7px;
+  border-radius: 2px;
+  background: var(--color-deep);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.acc-mark::after {
+  transform: rotate(90deg);
+}
+details[open] > summary .acc-mark::after {
+  transform: rotate(0deg);
+}
+@supports selector(::details-content) {
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-base) var(--ease-out),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+    block-size: calc-size(auto, size);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content,
+  .acc-mark::after {
+    transition: none !important;
+  }
+}
+
+/* ---------- Home hero ---------- */
+
+/* Two layouts (components/home/Hero.tsx). The window is the default: without JavaScript, with reduced
+   motion or "Pause animations", and on every screen under 900px. The film (900px and up, script and
+   motion on: html.cm-js, set before the first paint) is full-bleed and is where the hand-off starts
+   (components/motion/pins.ts). The hero is a size container, so 100cqw is its own width. */
+.vhero,
+.handoff-intro {
+  /* The caregiver's standing height, and one figure unit (a standing figure is 487 units tall). */
+  --fig-h: 190px;
+  --u: calc(var(--fig-h) / 487);
+  /* Under the window: the sill, and her feet as she sits on it. */
+  --sill-room: calc(var(--u) * 110 + 12px);
+}
+.vhero {
+  container-type: inline-size;
+  --curve-h: clamp(40px, 8.4vw, 120px);
+  /* The content's left (and right) edge. */
+  --copy-x: max(var(--pad), calc((100cqw - var(--content)) / 2));
+  /* How far the sill runs past each side of the window. */
+  --sill-out: 28px;
+  /* The window: 42% of the content's width at 4:5, never taller than the screen has room for. */
+  --win-w: min(calc((100cqw - 2 * var(--copy-x)) * 0.42), calc((100svh - var(--header-space) - var(--sill-room) - 48px) * 0.8));
+  /* Its top corners arch: a radius of 38% of its width. The bottom corners are 6px. */
+  --win-r: calc(var(--win-w) * 0.38);
+}
+
+/* The window: the copy on the left, the window on the right, the sill under it. */
+.vhero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--win-w);
+  column-gap: var(--s-5);
+  padding: calc(var(--header-space) + 24px) var(--copy-x) var(--sill-room);
+}
+.vhero-stage > .wrap {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.vhero-window {
+  position: relative;
+  grid-area: 1 / 2;
+  align-self: end;
+}
+.vhero-copy {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  align-self: center;
+  color: var(--color-deep);
+}
+.vhero-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--win-r) var(--win-r) 6px 6px;
+  background: var(--color-deep);
+}
+/* The scrim and the cream curve belong to the full-bleed film only. */
+.vhero-scrim,
+.vhero-curve {
+  display: none;
+}
+.vhero-media {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+}
+.vhero-drift {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+/* Framing: the subject of each shot (the curtains' light, the tea cup, the orange, the walkers, the lamp)
+   sits in the right 55% of the full-bleed frame, clear of the copy, and inside the window's arch.
+   Checked per shot at 1440, 1280 and 1024 wide, full-bleed and in the window. */
+.vhero-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+/* Shot 3's orange sits at 38 to 55% across in the footage itself, so on wide screens (where the film is
+   cropped top and bottom, and object-position cannot move it sideways) it would sit under the copy.
+   For that shot only, the film is drawn 18% larger from its left edge, which carries the orange into
+   the right 55%. data-shot follows the presented frame (HeroDay.tsx), so the change lands on the cut. */
+@media (min-width: 768px) {
+  .vhero-fill[data-set="desktop"][data-shot="3"] {
+    transform: scale(1.18);
+    transform-origin: 0% 55%;
+  }
+}
+/* The phone file is already framed on the subject. Once the set is chosen (data-set), it decides. */
+.vhero-fill[data-set="mobile"] {
+  object-position: 50% 50%;
+}
+@media (max-width: 767px) {
+  .vhero-fill:not([data-set]) {
+    object-position: 50% 50%;
+  }
+}
+.vhero-media img,
+.vhero-media video {
+  filter: var(--warm-grade);
+}
+/* Legibility over the full-bleed film, and nothing more: a darkening from the left edge that is gone by
+   55% of the width, and a light one up from the bottom over the lowest 40%. The right 45% of the frame
+   is the film itself. Measured against a frame of each shot by scripts/hero-contrast.mjs. */
+.vhero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(18 28 22 / 0.35), rgb(18 28 22 / 0) 40%),
+    linear-gradient(to right, rgb(18 28 22 / 0.82), rgb(18 28 22 / 0.45) 30%, rgb(18 28 22 / 0.2) 45%, rgb(18 28 22 / 0) 55%);
+}
+/* The full-bleed film's bottom edge: one cream brush arc, low under the copy, rising to the right. */
+.vhero-curve {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: var(--curve-h);
+  fill: var(--color-cream);
+  overflow: visible;
+}
+.vhero-title {
+  font-size: clamp(44px, 5.2vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+/* "together." in the script accent, on its own line. From tablets up every word has its own line
+   (at 1440 they wrap that way anyway), which keeps the headline over the darker side of the scrim. */
+.vhero-title .vhero-accent {
+  display: table;
+}
+@media (min-width: 768px) {
+  .vhero-title .rise-mask {
+    display: table;
+  }
+}
+.vhero-title + .rise-line {
+  margin-top: 20px;
+}
+.vhero-lede {
+  max-width: 34ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: inherit;
+}
+.vhero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: var(--s-3);
+}
+/* The phone number beside the button, as text. */
+.vhero-call {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.35em;
+  color: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* The script accent's descender (the g of "together.") needs more room below its mask. */
+.vhero-title .rise-mask {
+  padding-bottom: 0.34em;
+  margin-bottom: -0.34em;
+}
+/* A line of the copy rises out of its own mask on entrance (transform only). */
+.rise-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  padding: 0 0.12em 0.14em;
+  margin: 0 -0.12em -0.14em;
+}
+
+/* The window's decor (components/home/HeroDecor.tsx): the sill under it, the pot on the sill's right
+   end, the caregiver on its left end. Placed in figure units, so one markup serves both sizes.
+   Decorative: no pointer events, and always under the day-of-care row. */
+.vhero-decor,
+.vhero-figbox {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.vhero-decor svg,
+.vhero-figbox svg {
+  position: absolute;
+  overflow: visible;
+}
+.vhero-sill {
+  left: calc(-1 * var(--sill-out));
+  top: calc(100% - 1px);
+  width: calc(100% + 2 * var(--sill-out));
+  height: 10px;
+}
+/* The pot's base sits on the sill, its middle 34 units in from the sill's right end. */
+.vhero-pot {
+  left: calc(100% + var(--sill-out) - var(--u) * 74);
+  top: calc(100% + 1px - var(--u) * 100);
+  width: calc(var(--u) * 80);
+  height: calc(var(--u) * 100);
+}
+/* Her origin 52 units left of the window's edge and 132 above the sill: seated, her torso rests on it
+   (FIG_AT in HeroDecor.tsx). The svg's box is 380 x 580 units from (-190, -340). */
+.vhero-fig {
+  left: calc(var(--u) * -242);
+  top: calc(100% + 2px - var(--u) * 472);
+  width: calc(var(--u) * 380);
+  height: calc(var(--u) * 580);
+}
+
+/* A day of care: bottom right inside the window (inside the full-bleed film, above the curve). The
+   caption for the current shot, five marks (the current shot's a marigold disc that slides from mark to
+   mark), then the pause button. The row itself lets clicks through. Always above the caregiver. */
+.vhero-stage > .vhero-dayrow {
+  position: relative;
+  z-index: 4;
+  grid-area: 1 / 2;
+  align-self: end;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+  margin-bottom: 0;
+  pointer-events: none;
+}
+.vhero-day {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+.vhero-day-caption {
+  display: grid;
+  justify-items: end;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-cream);
+  white-space: nowrap;
+  /* The right of the frame has no scrim: a soft halo of its own keeps the caption legible on bright frames. */
+  text-shadow:
+    0 0 1px rgb(18 28 22 / 1),
+    0 0 3px rgb(18 28 22 / 0.95),
+    0 0 8px rgb(18 28 22 / 0.85),
+    0 0 16px rgb(18 28 22 / 0.75),
+    0 0 28px rgb(18 28 22 / 0.6);
+}
+.vhero-day-caption > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-in-out);
+}
+.vhero-day-caption > span[data-on] {
+  opacity: 1;
+}
+.vhero-day-marks {
+  --step: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 10px;
+  width: calc(var(--step) * 4 + 10px);
+}
+.vhero-day-marks i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 246 232 / 0.6);
+}
+.vhero-day-marks i:nth-child(2) { left: calc(2px + var(--step)); }
+.vhero-day-marks i:nth-child(3) { left: calc(2px + var(--step) * 2); }
+.vhero-day-marks i:nth-child(4) { left: calc(2px + var(--step) * 3); }
+.vhero-day-marks i:nth-child(5) { left: calc(2px + var(--step) * 4); }
+.vhero-day-marks b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  transform: translateX(calc(var(--step) * var(--at, 0)));
+  transition: transform 300ms var(--ease-in-out);
+}
+.vhero-day-marks[data-shot="2"] { --at: 1; }
+.vhero-day-marks[data-shot="3"] { --at: 2; }
+.vhero-day-marks[data-shot="4"] { --at: 3; }
+.vhero-day-marks[data-shot="5"] { --at: 4; }
+.vhero-pause {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  /* Deep green fill, cream icon (9.3:1). A thin cream ring keeps its edge clear on the darkest frames. */
+  border: 1.5px solid rgb(255 246 232 / 0.85);
+  border-radius: 50%;
+  background: var(--color-deep);
+  color: var(--color-cream);
+  --focus: var(--color-cream);
+}
+
+/* Trust: one quiet row, four facts, with a thin divider between each and the next. */
+.trust-row {
+  display: grid;
+  /* Wider for the longer facts, so none wraps past two lines. */
+  grid-template-columns: 1.4fr 1.75fr 1.15fr 1.05fr;
+  row-gap: 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.trust-row li {
+  position: relative;
+  padding-inline: clamp(16px, 2vw, 28px);
+}
+/* The divider, drawn as its own line so it can draw downward (--d, ScrollMotion.tsx). */
+.trust-row li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: rgb(6 77 42 / 0.28);
+  transform: scaleY(var(--d, 1));
+  transform-origin: 50% 0;
+}
+.trust-row li:first-child {
+  padding-left: 0;
+}
+.trust-row li:first-child::before {
+  content: none;
+}
+.trust-row li:last-child {
+  padding-right: 0;
+}
+
+/* Phones and tablets: the same structure at 80vh. The scrim covers the whole width, and the
+   headline, lede, button and phone link stack full width over the lower part of the video, clear of the
+   pause button. */
+@media (max-width: 1023px) {
+  .trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust-row li:nth-child(odd) {
+    padding-left: 0;
+  }
+  .trust-row li:nth-child(odd)::before {
+    content: none;
+  }
+}
+/* Under 900px: no carry. The window runs the content's full width above the headline (never taller
+   than 46% of the screen), with the arch top; the sill draws on scroll (ScrollMotion.tsx) and a 96px
+   caregiver sits on its left end. The sill runs past the window as far as the page's edge allows. */
+@media (max-width: 899px) {
+  .vhero {
+    --fig-h: 96px;
+    --sill-out: min(28px, calc(var(--pad) - 6px));
+    --win-w: calc(100cqw - 2 * var(--copy-x));
+  }
+  .vhero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: var(--s-4);
+  }
+  .vhero-window,
+  .vhero-stage > .vhero-dayrow {
+    grid-area: 1 / 1;
+  }
+  .vhero-frame {
+    max-height: 46svh;
+    width: 100%;
+  }
+  .vhero-stage > .vhero-copy {
+    grid-area: 2 / 1;
+    margin-top: calc(var(--sill-room) + 8px);
+  }
+}
+@media (max-width: 767px) {
+  .vhero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vhero-actions .btn {
+    width: 100%;
+  }
+  /* Phones: the marks and the button only. */
+  .vhero-day-caption {
+    display: none;
+  }
+}
+
+/* The film: 900px and up with script and motion on. Full-bleed from the top of the page to 86vh (600px
+   at least), the floating header over it. One grid cell holds the frame, the copy (bottom left, within
+   the left 42% of the hero) and the day-of-care row (bottom right); the row grows with the copy if a
+   short screen needs it, and the frame grows with the row. */
+@media (min-width: 900px) {
+  :root.cm-js:not(.cm-still) .vhero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    /* Whole pixels: on a fraction, the video's first frame can measure larger than the poster and take the LCP. */
+    grid-template-rows: minmax(var(--stage-h), auto);
+    column-gap: 0;
+    padding: 0;
+  }
+  :root.cm-js:not(.cm-still) .vhero-window {
+    display: contents;
+  }
+  :root.cm-js:not(.cm-still) :is(.vhero-frame, .vhero-copy, .vhero-dayrow) {
+    grid-area: 1 / 1;
+  }
+  :root.cm-js:not(.cm-still) .vhero-stage > .wrap {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    width: 100%;
+  }
+  :root.cm-js:not(.cm-still) .vhero-frame {
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  :root.cm-js:not(.cm-still) :is(.vhero-scrim, .vhero-curve) {
+    display: block;
+  }
+  /* The decor joins only for the hand-off, placed by script. */
+  :root.cm-js:not(.cm-still):not(.cm-handoff) :is(.vhero-decor, .vhero-figbox) {
+    display: none;
+  }
+  /* Bottom left. Its right edge stops at 42% of the hero's width. The action row's bottom sits 56px
+     above the curve's highest point under the copy (the arc is 0.25 of its height up at 42% across). */
+  :root.cm-js:not(.cm-still) .vhero-copy {
+    align-self: end;
+    padding-top: calc(var(--header-space) + 24px);
+    padding-bottom: calc(var(--curve-h) * 0.25 + 56px);
+    color: var(--color-cream);
+    --focus: var(--color-cream);
+    --accent: var(--color-peach);
+    --copy-w: calc(42cqw - var(--copy-x));
+  }
+  :root.cm-js:not(.cm-still) .vhero-copy > * {
+    max-width: var(--copy-w);
+  }
+  :root.cm-js:not(.cm-still) .vhero-lede {
+    max-width: var(--copy-w);
+  }
+  :root.cm-js:not(.cm-still) .vhero-stage > .vhero-dayrow {
+    width: 100%;
+    padding-block: 0;
+    margin-bottom: calc(var(--curve-h) + 16px);
+  }
+}
+
+@media (max-width: 560px) {
+  /* One under the other: the dividers lie flat. */
+  .trust-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .trust-row li {
+    padding: 8px 0;
+  }
+  .trust-row li::before {
+    content: none;
+  }
+  .trust-row li + li {
+    border-top: 1px solid rgb(6 77 42 / 0.2);
+  }
+}
+
+/* ---------- Preloader ---------- */
+
+.cm-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+}
+.cm-preloader-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream);
+}
+.cm-preloader-logo {
+  position: relative;
+  width: min(74vw, 640px);
+  margin-bottom: 6vh;
+}
+.cm-preloader[data-state="pending"] .l {
+  opacity: 0.16;
+}
+.cm-preloader[data-state="pending"] .arm,
+.cm-preloader[data-state="pending"] .head {
+  opacity: 0;
+}
+html.cm-skip .cm-preloader {
+  display: none;
+}
+/* One logo at a time: the header's logo stays hidden until the overlay's logo has landed on it
+   (data-landed, set in the same frame the overlay's logo goes). The failsafe shows it anyway if
+   script never gets there. Without JavaScript the <noscript> style in the layout shows it. */
+html:not(.cm-skip):has(.cm-preloader:not([data-landed])) .site-header .cm-logo {
+  visibility: hidden;
+  animation: cm-failsafe-show 0s linear 6s forwards;
+}
+/* The hero's buttons and day-of-care row (data-enter="after") are held back while the overlay is up
+   and until the entrance takes them over (data-entered). Never with motion off. Failsafes: 6s with
+   the overlay, 2.5s on a repeat visit, in case script never runs the entrance. The poster is never
+   held back: its paint is the page's largest contentful paint. */
+html:not(.cm-still):has(.cm-preloader:not([data-entered])) [data-enter="after"] {
+  opacity: 0;
+  animation: cm-failsafe-show 0s linear 6s forwards;
+}
+html.cm-skip:not(.cm-still):has(.cm-preloader:not([data-entered])) [data-enter="after"] {
+  animation-delay: 2.5s;
+}
+/* Film first: the headline's lines and the lede are painted from the first frame but held down in their
+   masks until the entrance raises them (the poster is the largest paint). Keyboard focus in the hero
+   shows them at once. Same failsafes. */
+html:not(.cm-still):has(.cm-preloader:not([data-entered])) #hero:not(:focus-within) :is([data-enter="line"], [data-enter="lede"]) {
+  transform: translateY(140%);
+  animation: cm-failsafe-place 0s linear 6s forwards;
+}
+html.cm-skip:not(.cm-still):has(.cm-preloader:not([data-entered])) #hero:not(:focus-within) :is([data-enter="line"], [data-enter="lede"]) {
+  animation-delay: 2.5s;
+}
+@keyframes cm-failsafe-place {
+  to {
+    transform: none;
+  }
+}
+/* A headline word rises out of its own line: the mask clips it, with room for descenders and the
+   script accent's swashes. */
+.rise-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  vertical-align: top;
+  padding: 0 0.12em 0.18em;
+  margin: 0 -0.12em -0.18em;
+}
+@keyframes cm-failsafe-show {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+html:not(.cm-skip):has(.cm-preloader:not([data-revealed])),
+html:not(.cm-skip):has(.cm-preloader:not([data-revealed])) body {
+  overflow: hidden;
+}
+
+/* ---------- Motion off (reduced motion, or "Pause animations") ---------- */
+
+html.cm-still *,
+html.cm-still *::before,
+html.cm-still *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+html.cm-still .btn:hover,
+html.cm-still .svc:hover svg,
+html.cm-still .svc:focus-visible svg,
+html.cm-still .svc:hover .svc-link .arrow,
+html.cm-still .svc:focus-visible .svc-link .arrow {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc:hover svg,
+  .svc:focus-visible svg,
+  .svc:hover .svc-link .arrow,
+  .svc:focus-visible .svc-link .arrow {
+    transform: none;
+  }
+}
+
+/* ---------- Footer reveal ---------- */
+
+/* Wide screens tall enough for the whole footer, with motion on (class set by ScrollMotion.tsx): the
+   footer waits behind the page, stuck to the bottom of the screen, and the last section slides up off
+   it. Sticky, so nothing is pinned and the page is exactly as tall as without it. Otherwise, and
+   without JavaScript, a normal footer. */
+html.cm-footer-reveal main {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-cream);
+  background-image: inherit;
+  border-bottom-left-radius: var(--r-block);
+  border-bottom-right-radius: var(--r-block);
+  box-shadow: 0 24px 48px rgb(6 77 42 / 0.1);
+}
+html.cm-footer-reveal footer#contact {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
+
+/* ---------- Route changes ---------- */
+
+/* A 300ms cream wipe across the screen where the View Transitions API exists (components/motion/RouteWipe.tsx):
+   the old page is wiped off left to right onto cream, then the cream is wiped off the new page. (React
+   keeps the new page live under the transition rather than as a snapshot, so the cream layer, the
+   transition's own background, is what wipes off it.) */
+.vt-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+::view-transition {
+  background: var(--color-cream);
+  animation: cm-wipe-off 150ms var(--ease-out) 150ms both;
+}
+::view-transition-old(root) {
+  animation: cm-wipe-off 150ms var(--ease-in-out) both;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(.cm-probe),
+::view-transition-old(.cm-probe),
+::view-transition-new(.cm-probe) {
+  animation: none;
+}
+@keyframes cm-wipe-off {
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+html.cm-still::view-transition,
+html.cm-still::view-transition-group(*),
+html.cm-still::view-transition-old(*),
+html.cm-still::view-transition-new(*) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A stored cookie choice: the server-rendered banner never shows (see CONSENT_SCRIPT). */
+html.cm-consented [data-cookie-banner] {
+  display: none;
+}
+
+/* Footer on the 12-column grid: 3, 3, 2 and 4 columns. The last, longest list runs in two. */
+.footer-grid {
+  display: grid;
+  gap: var(--s-4) var(--gutter);
+}
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .footer-grid > * { grid-column: span 3; }
+  .footer-grid > :nth-child(3) { grid-column: span 2; }
+  .footer-grid > :nth-child(4) { grid-column: span 4; }
+}
+.arrow-btn {
+  gap: var(--s-1);
+}
+
+/* ---------- Home: the two pins (components/motion/pins.ts) ----------
+   Only with the classes script sets: never without JavaScript, with reduced motion or with "Pause
+   animations". Each pin is CSS sticky, so the browser holds it still while scrolling. */
+
+/* "Skip this section" (before each pin) is inside <main>, under the fixed header: shown just below it. */
+main .skip-link:focus-visible {
+  top: calc(var(--header-space) + 4px);
+}
+
+/* The hand-off's window slot: shown only for the hand-off. */
+.handoff-slot {
+  display: none;
+}
+
+/* Hand-off: the hero is twice the stage's height, so the stage sticks for one stage height (86vh).
+   The partnership section is pulled up under it by the same amount: its opening is exactly one stage
+   tall, with the slot where the window lands at its bottom right (room under it for the sill and the
+   caregiver's feet), and it reaches the top of the screen just as the stage unpins. The trust facts
+   follow straight after, 70px or so under the sill. */
+html.cm-handoff .vhero {
+  height: calc(2 * var(--stage-h));
+}
+/* (Outranks the film's own stage rules, which are scoped the same way plus a media query.) */
+:root.cm-js.cm-handoff:not(.cm-still) .vhero-stage {
+  position: sticky;
+  top: 0;
+  height: var(--stage-h);
+  grid-template-rows: 100%;
+}
+html.cm-handoff .vhero-frame {
+  transform-origin: 0 0;
+}
+html.cm-handoff .vhero-stage > .vhero-dayrow {
+  transform-origin: 0 0;
+}
+/* Placed by script on the window's final place (pins.ts); hidden until the caregiver comes in. */
+html.cm-handoff :is(.vhero-decor, .vhero-figbox) {
+  inset: auto;
+}
+html.cm-handoff .vhero[data-lifted] .vhero-copy {
+  pointer-events: none;
+}
+html.cm-handoff #how-caremesa-works {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--stage-h));
+  padding-top: 0;
+  /* Clicks reach the film's pause button through the opening; everything after it takes them as usual. */
+  pointer-events: none;
+}
+html.cm-handoff #how-caremesa-works > :not(.handoff-intro) {
+  pointer-events: auto;
+}
+html.cm-handoff .handoff-intro {
+  display: grid;
+  /* The window: 42% of the content's width, 4:5, as tall as the stage has room for and no taller. */
+  grid-template-columns: minmax(0, 1fr) min(42%, calc((var(--stage-h) - var(--header-space) - var(--sill-room) - 16px) * 0.8));
+  column-gap: var(--s-5);
+  min-height: var(--stage-h);
+  padding-top: calc(var(--header-space) + 16px);
+  padding-bottom: var(--sill-room);
+}
+html.cm-handoff .handoff-text {
+  display: block;
+  align-self: center;
+  margin-bottom: 0;
+}
+html.cm-handoff .handoff-text > p {
+  margin-top: var(--s-3);
+  font-size: var(--t-lede);
+}
+html.cm-handoff .handoff-slot {
+  display: block;
+  align-self: end;
+  aspect-ratio: 4 / 5;
+}
+
+/* Services: a 3 x 2 grid (two rows of three, one column on phones) unless a mode below is on. */
+.svc-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+@media (max-width: 760px) {
+  .svc-track {
+    grid-template-columns: 1fr;
+  }
+}
+.svc-nav {
+  display: none;
+}
+html:is(.cm-track, .cm-swipe) .svc-nav {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+.svc-count {
+  font-weight: 600;
+  color: var(--color-deep);
+  font-variant-numeric: tabular-nums;
+}
+.svc-bar {
+  height: 2px;
+  max-width: 200px;
+  border-radius: 2px;
+  background: rgb(6 77 42 / 0.16);
+  overflow: hidden;
+}
+.svc-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--color-deep);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.svc-btns {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--s-1);
+}
+.svc-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--color-deep);
+  border-radius: 50%;
+  color: var(--color-deep);
+  font-size: 20px;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.svc-arrow:hover {
+  background: var(--color-sand);
+}
+.svc-arrow[aria-disabled="true"] {
+  border-color: rgb(6 77 42 / 0.4);
+  cursor: default;
+}
+.svc-arrow[aria-disabled="true"]:hover {
+  background: none;
+}
+
+/* Track (900px and up): the section's stage sticks for 150vh. The headline in the left third, the row of
+   tiles to its right, running out to the screen's edge. */
+html.cm-track .svc-pin {
+  height: 250vh;
+}
+html.cm-track .svc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-space);
+  container-type: inline-size;
+}
+html.cm-track .svc-layout {
+  --edge: max(var(--pad), calc((100cqw - var(--content)) / 2));
+  display: grid;
+  grid-template-columns: calc(var(--edge) + (100cqw - 2 * var(--edge)) / 3) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+html.cm-track .svc-head {
+  padding-left: var(--edge);
+  padding-right: var(--s-4);
+}
+html.cm-track .svc-top {
+  display: block;
+  margin-bottom: 0;
+}
+html.cm-track .svc-top > p {
+  margin-top: var(--s-2);
+}
+html.cm-track .svc-viewport {
+  overflow: clip;
+  /* Room for the focus ring and the card's lift; the row fades in under the headline's edge. */
+  padding-block: var(--s-3);
+  mask-image: linear-gradient(to right, transparent, #000 var(--s-4));
+}
+html.cm-track .svc-track {
+  display: flex;
+  gap: var(--gutter);
+  width: max-content;
+}
+html.cm-track .svc-track > li {
+  flex: 0 0 420px;
+}
+
+/* Swipe (under 900px): the same row as a native carousel, one tile centered at a time. */
+html.cm-swipe .svc-viewport {
+  --tile-w: min(78vw, 360px);
+  margin-inline: calc(-1 * var(--pad));
+  padding-block: var(--s-1) var(--s-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+html.cm-swipe .svc-viewport::-webkit-scrollbar {
+  display: none;
+}
+html.cm-swipe .svc-track {
+  display: flex;
+  gap: var(--s-2);
+  width: max-content;
+  padding-inline: calc((100vw - var(--tile-w)) / 2);
+}
+html.cm-swipe .svc-track > li {
+  flex: 0 0 var(--tile-w);
+  scroll-snap-align: center;
+}
+html.cm-swipe .svc-nav {
+  grid-template-columns: auto 1fr auto;
+  margin-top: 0;
+  margin-bottom: var(--s-2);
+}
+html.cm-swipe .svc-btns {
+  grid-column: auto;
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "caremesa",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference service binding; the service name must match the worker name.
+      // See https://opennext.js.org/cloudflare/caching
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "caremesa"
+    }
+  ],
+  "images": {
+    // Image optimization. See https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES"
+  },
+  // Basic rate limit for the form routes (lib/leads/rate-limit.ts): 5 posts a minute per IP and form.
+  // namespace_id is any account-unique integer string.
+  "ratelimits": [
+    {
+      "name": "LEADS_LIMITER",
+      "namespace_id": "4201",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

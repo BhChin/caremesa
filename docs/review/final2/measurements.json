@@ -1,0 +1,25 @@
+{
+  "onScreen": {
+    "1440x900": {
+      "stepLine": 2034,
+      "handOver": 1850
+    },
+    "390x844": {
+      "handOver": 1583
+    }
+  },
+  "preloader": {
+    "390": {
+      "twoLogos": 0,
+      "logoOverHeadline": 0
+    },
+    "1440": {
+      "twoLogos": 0,
+      "logoOverHeadline": 0
+    },
+    "reduced-motion": {
+      "twoLogos": 0,
+      "logoOverHeadline": 0
+    }
+  }
+}

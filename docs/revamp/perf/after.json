@@ -1,0 +1,32 @@
+{
+  "cpu1x": {
+    "frames": 337,
+    "dropped": 0,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0,
+    "longestTaskMs": 10.9,
+    "tasksOver50ms": 0,
+    "compositorFrames": {
+      "STATE_NO_UPDATE_DESIRED": 22,
+      "STATE_PRESENTED_ALL": 320
+    },
+    "reachedBottom": true,
+    "trace": "docs/revamp/perf/after-cpu1x.trace.json"
+  },
+  "cpu4x": {
+    "frames": 338,
+    "dropped": 0,
+    "longestFrameMs": 16.8,
+    "p99FrameMs": 16.8,
+    "framesOver20ms": 0,
+    "longestTaskMs": 10.5,
+    "tasksOver50ms": 0,
+    "compositorFrames": {
+      "STATE_NO_UPDATE_DESIRED": 22,
+      "STATE_PRESENTED_ALL": 321
+    },
+    "reachedBottom": true,
+    "trace": "docs/revamp/perf/after-cpu4x.trace.json"
+  }
+}

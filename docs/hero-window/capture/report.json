@@ -1,0 +1,81 @@
+{
+  "1440-slow-down": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/1440-slow-down.webm",
+    "frames": 359,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-slow-down-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-slow-down-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.0078,
+    "fadedFrames": 0
+  },
+  "1440-slow-up": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/1440-slow-up.webm",
+    "frames": 359,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-slow-up-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-slow-up-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.0078,
+    "fadedFrames": 0
+  },
+  "1440-fling-down": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/1440-fling-down.webm",
+    "frames": 158,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-fling-down-01.png"
+    ],
+    "maxProgressStepPerFrame": 0.0981,
+    "fadedFrames": 31
+  },
+  "1440-fling-up": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/1440-fling-up.webm",
+    "frames": 157,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-fling-up-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-1440-fling-up-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.0943,
+    "fadedFrames": 10
+  },
+  "390-slow-down": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/390-slow-down.webm",
+    "frames": 353,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-slow-down-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-slow-down-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.0066,
+    "fadedFrames": 0
+  },
+  "390-slow-up": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/390-slow-up.webm",
+    "frames": 353,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-slow-up-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-slow-up-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.0055,
+    "fadedFrames": 0
+  },
+  "390-fling-down": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/390-fling-down.webm",
+    "frames": 290,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-fling-down-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-fling-down-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.1747,
+    "fadedFrames": 0
+  },
+  "390-fling-up": {
+    "video": "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/390-fling-up.webm",
+    "frames": 168,
+    "sheets": [
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-fling-up-01.png",
+      "/Users/marvin/Desktop/Website Projects/CareMesa/docs/hero-window/capture/contact-390-fling-up-02.png"
+    ],
+    "maxProgressStepPerFrame": 0.1736,
+    "fadedFrames": 0
+  }
+}
