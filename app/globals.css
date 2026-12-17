@@ -5,7 +5,7 @@
  * CareMesa design system: the "caregiver on the page" prototype.
  * Type: a serif for headings, a sans for everything else, and one script accent word per page, in its
  * main heading (the three faces are named in app/fonts.ts and nowhere else). Cream pages with
- * one brand color per screen, 28px cards, large rounded color blocks. Only buttons (and the header) are
+ * one brand color per screen, 28px cards (the service cards, the form), large rounded color blocks used sparingly. Only buttons (and the header) are
  * pills. Orange dots are the logo's, the caregiver's head and the accordion mark, never decoration.
  * Motion tokens (--dur-*, --ease-*) come from lib/motion.ts, injected by the root layout.
  * Contrast for every pair is in docs/contrast.md.
@@ -610,19 +610,42 @@ h3,
 .partners-trust {
   padding-block: var(--s-2) var(--s-4);
 }
-/* Partnership: the four points in two columns, inside the embrace. */
+/* Partnership: plain text on the page, no boxes. The paragraph about checks, then the four points as a
+   list; from 1024px wide, side by side on the 12-column grid (5 and 6 columns, one column between). */
 .partners {
   display: grid;
-  gap: var(--s-4) var(--gutter);
+  row-gap: var(--s-4);
 }
-@media (min-width: 768px) {
+.partners-note {
+  max-width: 36ch;
+  font-size: var(--t-lede);
+  line-height: 1.5;
+}
+.partners-points {
+  display: grid;
+  row-gap: var(--s-4);
+}
+.partners-points h3 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+.partners-points p {
+  margin-top: var(--s-1);
+  max-width: 46ch;
+}
+@media (min-width: 1024px) {
   .partners {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--s-5);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+    padding-top: var(--s-3);
   }
-}
-.partners-embrace {
-  padding-block: var(--s-3);
+  .partners-note {
+    grid-column: 1 / span 5;
+  }
+  .partners-points {
+    grid-column: 7 / -1;
+  }
 }
 
 /* How it works. `--walk` is the room over the step line: wide, the height of the two-line headline beside

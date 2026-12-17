@@ -224,7 +224,7 @@ test("scroll entrances follow the scroll both ways, never touch the hero's copy,
   await expect(page.locator("#hero .vhero-copy [data-bm-p], #hero-title[data-bm-p]")).toHaveCount(0);
   const before = await page.locator("[data-bm-p]").count();
   // Headlines, rises, the underline and the trust facts (the services cards move with their track, the
-  // partnership points stack and the steps come in along their path instead).
+  // steps come in along their path instead; the partnership points are plain rises).
   expect(before).toBeGreaterThanOrEqual(10);
   await scrollTo(page, 1e6);
   await expect(page.locator("[data-bm-p]")).toHaveCount(0);

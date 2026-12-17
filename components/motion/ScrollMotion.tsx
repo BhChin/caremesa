@@ -18,8 +18,7 @@
  *                sits. Under 900px the window is already in place above the headline and only its
  *                sill draws, left to right
  *   trust        the statements rise in turn and their dividers draw down
- *   partnership  the sand block settles from 0.95; the four points stack as cards (stack.ts:
- *                sticky, not pinned), each covered card easing to 0.97
+ *   partnership  plain text, no boxes: the four points rise in turn
  *   services     (pinned, wide screens: pins.ts) the six cards move left in one row, each tile's
  *                figures acting as it crosses the middle. Phones: a swipe carousel
  *   how it works (html.cm-path) the steps spread out, alternating sides; the S-curve, numbers and
@@ -34,7 +33,7 @@
  *   the same headline, card and row rises; a service page's header tile makes its gesture on load
  *
  * Phones keep the headline rises, rises, the hero's sill and the step line, and drop the pins, the
- * block widening, the partnership's settle, the cost overlap and the footer reveal. Other pages' service
+ * block widening, the cost overlap and the footer reveal. Other pages' service
  * cards keep their tile parallax and gesture.
  *
  * Never on: without JavaScript, with reduced motion, with "Pause animations". Then nothing here runs
@@ -46,7 +45,6 @@ import { usePathname } from "next/navigation";
 import { getState as preloaderState, subscribe as onPreloader } from "@/components/brand/preloader-store";
 import { bindGesture } from "@/components/figure/gestures";
 import { buildHandoff, buildTrack, PIN_MEDIA } from "@/components/motion/pins";
-import { buildStack } from "@/components/motion/stack";
 import { jumpTo } from "@/components/motion/SmoothScroll";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { EASE, STAGGER, TRAVEL } from "@/lib/motion";
@@ -108,9 +106,7 @@ function build({ entrance }: { entrance: boolean }) {
   if (handoff) undo.push(handoff);
   const track = buildTrack();
   if (track) undo.push(track);
-  // Not pins, but they change the layout too: the points stack, the steps spread out along their path.
-  const stack = buildStack();
-  if (stack) undo.push(stack);
+  // Not a pin, but it changes the layout too: the steps spread out along their path.
   if (document.querySelector("#how-it-works .steps-line")) {
     document.documentElement.classList.add("cm-path");
     undo.push(() => document.documentElement.classList.remove("cm-path"));
@@ -174,12 +170,6 @@ function build({ entrance }: { entrance: boolean }) {
     }
     add({ trigger: h, start: "top 96%", end: "top 76%", kind: "enter", targets, tl: t, mark: h, timed: firstScreen(h) });
     claimed.add(h);
-  }
-
-  /* ---------- home: partnership ---------- */
-  const sand = $("#how-caremesa-works .panel-sand");
-  if (sand && wide) {
-    add({ trigger: sand, start: "top bottom", end: "top 45%", kind: "enter", targets: [sand], tl: tl().fromTo(sand, { scale: 0.95 }, { scale: 1, ease: EASE.move, duration: 1 }) });
   }
 
   /* ---------- let us help: widening (home: opening to full width), then the content rises ---------- */

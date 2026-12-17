@@ -1,4 +1,3 @@
-import type React from "react";
 import Link from "next/link";
 import { Todo } from "@/components/site/Todo";
 import { TrustRow } from "./TrustStrip";
@@ -13,9 +12,10 @@ import { TrustRow } from "./TrustStrip";
  * slot beside them (components/motion/pins.ts). Without that, the slot is not shown and this is a
  * plain section top. The trust facts sit directly under it, then the four points.
  *
- * No people here. The four points are cards: a 2 x 2 grid at rest (no JavaScript, reduced motion,
- * paused); with motion on they stack as the page scrolls, each settling just below the one before
- * (components/motion/stack.ts). Not pinned: the stack adds no scroll of its own.
+ * No people here, and no boxes: under the trust facts the section is plain text on the page. From
+ * 1024px wide it is two columns, the paragraph about checks (with its link) on the left and the four
+ * points as a list on the right; narrower, one under the other. Each point is its title in the heading
+ * face over its text, 40px from the next. With motion on the points rise in turn as they scroll in.
  */
 const POINTS = [
   {
@@ -36,15 +36,6 @@ const POINTS = [
   },
 ] as const;
 
-function Point({ p, i }: { p: (typeof POINTS)[number]; i: number }) {
-  return (
-    <li className="point-card" style={{ "--i": i } as React.CSSProperties}>
-      <h3 className="t-h3 text-deep">{p.title}</h3>
-      <p className="mt-2 max-w-[44ch] text-ink">{p.text}</p>
-    </li>
-  );
-}
-
 export function Model() {
   return (
     <section id="how-caremesa-works" aria-labelledby="model-title" className="section">
@@ -60,23 +51,26 @@ export function Model() {
       <div className="wrap partners-trust">
         <TrustRow headingLevel={3} />
       </div>
-      <div className="wrap">
-        <div className="panel panel-sand">
-          <ul className="partners" data-stack="">
-            {POINTS.map((p, i) => (
-              <Point key={p.title} p={p} i={i} />
-            ))}
-          </ul>
-          <p className="mt-10 max-w-[65ch] text-ink">
+      <div className="wrap partners">
+        <div className="partners-note">
+          <p className="text-ink">
             Every CareMesa caregiver has passed a background check and a TB test, and keeps training while they work with us.{" "}
             <Link href="/caregivers" className="text-link text-deep">
               How we choose caregivers
             </Link>
           </p>
-          <Todo q="Q6" className="mt-8 max-w-[65ch] text-ink">
+          <Todo q="Q6" className="mt-8 text-ink">
             how CareMesa&rsquo;s own fee relates to the rate a caregiver sets, in one plain sentence for families.
           </Todo>
         </div>
+        <ul className="partners-points" data-bm="rise">
+          {POINTS.map((p) => (
+            <li key={p.title}>
+              <h3 className="text-deep">{p.title}</h3>
+              <p className="text-ink">{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

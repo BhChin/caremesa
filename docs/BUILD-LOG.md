@@ -44,3 +44,14 @@ Screenshots for every step are in `docs/screenshots/handmade/`. The final report
 - **Inner pages, checked:** every inner page has exactly one script word, and it is in the page's h1 (about, accessibility, areas, each town, caregivers, caregivers/join, contact, cost, faq, privacy, request, request/thanks, each service, and the 404). No h2 or h3 anywhere carries one. Nothing needed changing.
 - **Decision: the closing block on inner pages is unchanged.** The same green block ends most inner pages with "Let us help." (or "Let us help in Carlsbad.", "Let us help with companionship.") and the old line under it. The brief says inner pages' content is unchanged, so the new heading and line are passed in by the home page only (`app/page.tsx`), through a new `lede` prop on `components/site/ClosingBlock.tsx`.
 - `tests/scroll-motion.spec.ts` named the old services heading and its script word; it now names the new heading and asserts the one accent on home is "together.".
+
+### 3. Fewer identical cards
+
+- **Partnership:** the four white cards and the large beige panel are gone. Under the trust facts the section is plain text on the cream page: from 1024px wide, two columns on the 12-column grid, with the paragraph about background checks, TB tests and training (its "How we choose caregivers" link and its `TODO(client) Q6` note, both unchanged) on the left and the four points as a list on the right. Under 1024px the paragraph comes first and the list follows.
+- Each point is its existing title in the heading face at 24px with its existing text under it, 40px from the next. No boxes, shadows or borders. The four texts keep their wording and their different lengths.
+- **The stacking effect is removed**, not hidden: `components/motion/stack.ts` is deleted, with the `cm-stack` rules and the beige panel's scale-in. With motion on the four points now rise in turn as they scroll in, the same quiet entrance the FAQ rows use.
+- The paragraph on the left is set one step larger than body text (`--t-lede`, 21px at 1440), so the two columns do not read as two equal blocks of the same copy.
+- The green figure is untouched: it still carries the photo into its arch and sits on the sill at the top of the section.
+- **Cost and FAQ:** the beige cost panel is kept. The home FAQ was already an accordion with no card around it, so nothing changed there. (The white card around the FAQ on inner pages is inner-page content and was left alone.)
+- **Service cards:** unchanged.
+- Section height, 1440 x 900: 2216px to 1663px. 390 x 844: 2056px to 1643px.

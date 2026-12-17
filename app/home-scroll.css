@@ -3,7 +3,7 @@
  *
  * Every rule under html.cm-* is set by script (components/motion/ScrollMotion.tsx) only while motion
  * is on. Without JavaScript, with reduced motion or with "Pause animations" none of them apply and the
- * page is a plain stack: the points a 2 x 2 grid, the steps stacked on a static line, the closing
+ * page is a plain stack: the steps stacked on a static line, the closing
  * block full width, nothing pinned or held.
  */
 
@@ -18,46 +18,6 @@
 .tint-sand,
 .tint-green {
   background: linear-gradient(to bottom, transparent, var(--tint) 30vh, var(--tint) calc(100% - 30vh), transparent);
-}
-
-/* ---------- Partnership: the four points as cards ---------- */
-
-.point-card {
-  border-radius: var(--r);
-  background: #fff;
-  box-shadow: var(--shadow-soft);
-  padding: clamp(24px, 3vw, 40px);
-}
-/* A stack, each card settling 14px below the one before it (components/motion/stack.ts). */
-html.cm-stack .partners {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-3);
-}
-html.cm-stack .point-card {
-  position: sticky;
-  top: calc(var(--header-space) + 24px + var(--i) * 14px);
-  min-height: 220px;
-  transform-origin: 50% 0;
-}
-/* Wide: the line about checks on the left, the stack on the right. */
-@media (min-width: 1024px) {
-  html.cm-stack #how-caremesa-works .panel-sand {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: start;
-  }
-  html.cm-stack #how-caremesa-works .panel-sand > .partners {
-    grid-column: 6 / -1;
-    grid-row: 1 / span 3;
-  }
-  html.cm-stack #how-caremesa-works .panel-sand > :not(.partners) {
-    grid-column: 1 / span 5;
-    margin-top: 0;
-  }
-  html.cm-stack #how-caremesa-works .panel-sand > :not(.partners) + :not(.partners) {
-    margin-top: var(--s-3);
-  }
 }
 
 /* ---------- The phone line: to the right, wide ---------- */
