@@ -1,5 +1,6 @@
 /*
- * Motion tokens, defined once: one easing and timing system for everything that moves.
+ * Motion tokens, defined once: one easing and timing system for everything that moves. Three
+ * durations (200, 400, 700ms) and two curves: ease-out for entering, ease-in-out for moving.
  *
  * - Scroll-linked motion is scrubbed: it follows the scroll with SCRUB seconds of smoothing (GSAP's
  *   `scrub: 0.8`; the figure layer's scroll clock smooths the same way, lib/scroll-clock.ts).
@@ -16,9 +17,9 @@ export const DUR = {
   /** Small state changes: hover, pressed, fades of controls. */
   fast: 200,
   /** A figure hopping onto a card, a panel opening. */
-  base: 450,
+  base: 400,
   /** The longest timed move: a figure walking along the request progress bar, the embrace, the hero. */
-  slow: 900,
+  slow: 700,
 } as const;
 
 /** Seconds of smoothing for every scroll-linked motion. */

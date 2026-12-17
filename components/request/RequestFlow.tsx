@@ -155,7 +155,7 @@ export function RequestFlow() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleService(s.id)}
-                    className={`flex min-h-24 flex-col items-start rounded-2xl border-2 p-5 text-left transition-colors ${
+                    className={`flex min-h-24 flex-col items-start rounded-2xl border-2 p-5 text-left transition-colors duration-(--dur-fast) ease-(--ease-out) ${
                       on ? "border-deep bg-deep text-cream" : "border-deep/25 bg-white text-ink hover:border-deep"
                     }`}
                   >
@@ -194,7 +194,7 @@ export function RequestFlow() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => update("days", toggle<Day>(data.days, d))}
-                      className={`h-12 rounded-xl border-2 text-sm font-semibold transition-colors sm:h-14 sm:text-base ${
+                      className={`h-12 rounded-xl border-2 text-sm font-semibold transition-colors duration-(--dur-fast) ease-(--ease-out) sm:h-14 sm:text-base ${
                         on ? "border-deep bg-deep text-cream" : "border-deep/25 bg-white text-ink hover:border-deep"
                       }`}
                     >

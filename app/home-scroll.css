@@ -33,11 +33,20 @@ html.cm-stack .partners {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
 }
-html.cm-stack .point-card {
-  position: sticky;
-  top: calc(var(--header-space) + 24px + var(--i) * 14px);
-  min-height: 220px;
-  transform-origin: 50% 0;
+/* Phones get no stack: the cards stay in normal flow, 16px apart (components/motion/stack.ts). */
+@media (min-width: 768px) {
+  html.cm-stack .point-card {
+    position: sticky;
+    top: calc(var(--header-space) + 24px + var(--i) * 14px);
+    min-height: 220px;
+    transform-origin: 50% 0;
+  }
+}
+@media (max-width: 767px) {
+  .partners,
+  html.cm-stack .partners {
+    gap: 16px;
+  }
 }
 /* Wide: the line about checks on the left, the stack on the right. */
 @media (min-width: 1024px) {

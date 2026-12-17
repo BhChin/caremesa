@@ -30,7 +30,7 @@ import { HeroMedia } from "./HeroMedia";
  * page has loaded, and is never requested with reduced motion or "Pause animations".
  *
  * Everything is in place in the server markup and painted from the first frame. Film first: after the
- * preloader's exit (or at once on a repeat visit) the video settles for 900ms
+ * preloader's exit (or at once on a repeat visit) the video settles for 700ms (DUR.slow)
  * with nothing over the picture, then the headline's lines rise out of their masks, then the lede, the
  * actions and the marker. Only transform and opacity of pieces marked data-enter move. Skipped with
  * motion off, finished at once by focus, Tab or the video being paused.
@@ -59,13 +59,13 @@ export function Hero() {
     if (!el || !motionAllowed() || window.scrollY > 40) return;
     const q = (s: string) => Array.from(el.querySelectorAll<HTMLElement | SVGElement>(`[data-enter="${s}"]`));
     const tl = gsap.timeline({ paused: true, defaults: { ease: EASE.enter } });
-    // Film first: the video settles from 1.06 to 1, 900ms with nothing over the picture.
+    // Film first: the video settles from 1.06 to 1, 700ms with nothing over the picture.
     tl.fromTo(q("media"), { scale: 1.06 }, { scale: 1, duration: FILM_FIRST }, 0);
     // The copy comes in at once with the film (the owner found the 900ms wait too slow, and the mask
     // rise clipped the script accent): a short fade up, headline, lede, then the button and phone link.
     const COPY = 0.1;
-    tl.fromTo(q("line"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 }, COPY);
-    tl.fromTo(q("lede"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, COPY + 0.15);
+    tl.fromTo(q("line"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: sec(DUR.base), stagger: 0.08 }, COPY);
+    tl.fromTo(q("lede"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: sec(DUR.base) }, COPY + 0.15);
     tl.fromTo(q("after"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06 }, COPY + 0.25);
     // At the end every piece is left with no inline style at all: simply in place.
     tl.add(() => gsap.set(el.querySelectorAll("[data-enter]"), { clearProps: "all" }));

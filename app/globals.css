@@ -1189,7 +1189,7 @@ details[open] > summary .acc-mark::after {
 .vhero-day-caption > span {
   grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 300ms var(--ease-in-out);
+  transition: opacity var(--dur-base) var(--ease-in-out);
 }
 .vhero-day-caption > span[data-on] {
   opacity: 1;
@@ -1224,7 +1224,7 @@ details[open] > summary .acc-mark::after {
   border-radius: 50%;
   background: var(--color-orange);
   transform: translateX(calc(var(--step) * var(--at, 0)));
-  transition: transform 300ms var(--ease-in-out);
+  transition: transform var(--dur-base) var(--ease-in-out);
 }
 .vhero-day-marks[data-shot="2"] { --at: 1; }
 .vhero-day-marks[data-shot="3"] { --at: 2; }
@@ -1861,4 +1861,99 @@ html.cm-swipe .svc-nav {
 }
 html.cm-swipe .svc-btns {
   grid-column: auto;
+}
+
+/* ---------- Phones (under 768px): fit, tap targets, room for the bottom bar ---------- */
+@media (max-width: 767px) {
+  /* The window, its sill, the seated caregiver and the plant all sit on screen, 12px or more from
+     each edge: the window is inset 16px more on each side and the sill runs 10px past it. */
+  .vhero {
+    --sill-out: 10px;
+    --win-w: calc(100cqw - 2 * var(--copy-x) - 32px);
+  }
+  .vhero-window,
+  .vhero-stage > .vhero-dayrow {
+    margin-inline: 16px;
+  }
+  /* The sticky bottom bar never covers the end of the page. */
+  body {
+    padding-bottom: var(--bar-room, 0px);
+  }
+  /* Headings land clear of the floating header. */
+  section {
+    scroll-margin-top: calc(var(--header-space) + 16px);
+  }
+  /* Every link and button is at least 44px tall to tap. Links inside running text grow their tap
+     area with padding only, so the lines do not move. */
+  footer a,
+  footer button,
+  .vhero-call,
+  .call-band a,
+  .closing-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .text-link,
+  p a:not(.btn) {
+    position: relative;
+  }
+  .text-link::after,
+  p a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    inset: -10px 0;
+    min-height: 44px;
+  }
+  .vhero-pause {
+    width: 44px;
+    height: 44px;
+  }
+  .site-header-logo,
+  header a[aria-label="CareMesa home"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+/* Phones: "Built on partnership." is a plain column, shorter than its wide-screen stack. */
+@media (max-width: 767px) {
+  #how-caremesa-works {
+    padding-top: var(--s-4);
+  }
+  #how-caremesa-works .top {
+    margin-bottom: var(--s-2);
+  }
+  #how-caremesa-works .partners-trust {
+    padding-block: 0 var(--s-3);
+  }
+  #how-caremesa-works .trust-row li {
+    padding-block: 4px;
+  }
+  #how-caremesa-works .panel-sand {
+    padding: var(--s-2);
+  }
+  #how-caremesa-works .point-card {
+    padding: 20px;
+  }
+  #how-caremesa-works .panel-sand > .mt-10 {
+    margin-top: var(--s-3);
+  }
+  #how-caremesa-works .panel-sand > .mt-8 {
+    margin-top: var(--s-2);
+  }
+}
+@media (max-width: 767px) {
+  #how-caremesa-works > .wrap:has(> .panel-sand) {
+    padding-inline: 8px;
+  }
+  #how-caremesa-works .panel-sand {
+    padding: 12px;
+  }
+  #how-caremesa-works .panel-sand > :not(.partners) {
+    padding-inline: 8px;
+  }
+  #how-caremesa-works .point-card {
+    padding: 18px;
+  }
 }
