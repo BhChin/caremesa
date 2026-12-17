@@ -28,7 +28,7 @@ async function scrollTo(page: Page, to: number) {
   }, to);
 }
 
-test("hero: full bleed to 86vh (600px at least; 80vh on phones), copy in the left 42%, two actions, trust row right after the hand-off", async ({ page }, info) => {
+test("hero: full bleed to the bottom of the screen (600px at least; 80vh on phones), copy in the left 42% (headline 52%), two actions, trust row right after the hand-off", async ({ page }, info) => {
   await fresh(page);
   const desktop = info.project.name === "desktop";
   if (desktop) await page.setViewportSize({ width: 1440, height: 900 });
@@ -47,12 +47,12 @@ test("hero: full bleed to 86vh (600px at least; 80vh on phones), copy in the lef
   expect(m.top).toBe(0);
   expect(m.left).toBe(0);
   expect(m.width).toBe(m.vw);
-  const want = desktop ? Math.max(600, Math.round(m.vh * 0.86)) : Math.round(m.vh * 0.8);
+  const want = desktop ? Math.max(600, Math.round(m.vh)) : Math.round(m.vh * 0.8);
   expect(Math.abs(m.h - want)).toBeLessThanOrEqual(1);
   expect(m.trustAfterHandoff).toBe(true);
   if (desktop) {
-    // The copy block stops at 42% of the hero's width, and the lede is one sentence in two lines.
-    expect(m.right).toBeLessThanOrEqual(m.width * 0.42 + 0.5);
+    // The lede and the actions stop at 42% of the hero's width, the headline at 52%; the lede is one sentence in two lines.
+    expect(m.right).toBeLessThanOrEqual(m.width * 0.52 + 0.5);
     expect(m.ledeLines).toBeLessThanOrEqual(2);
   }
   // One button, and the phone number as a link beside it. No service pills in the hero.

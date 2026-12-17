@@ -11,23 +11,25 @@ type LogoProps = {
   ref?: Ref<SVGSVGElement>;
 };
 
-/** The figure: two arms and a head. Classes are the animation hooks. */
-function Figure() {
-  return (
-    <g className="mark" fill={ORANGE}>
-      <path className="arm arm-l" d={ARM_L} />
-      <path className="arm arm-r" d={ARM_R} />
-      <circle className="head" cx={HEAD.cx} cy={HEAD.cy} r={HEAD.r} />
-    </g>
-  );
-}
+/**
+ * The figure: two arms and a head. Classes are the animation hooks.
+ * An element, not a component: next/og (app/icon.tsx, app/opengraph-image.tsx) only accepts
+ * intrinsic elements inside an <svg>.
+ */
+const FIGURE = (
+  <g className="mark" fill={ORANGE}>
+    <path className="arm arm-l" d={ARM_L} />
+    <path className="arm arm-r" d={ARM_R} />
+    <circle className="head" cx={HEAD.cx} cy={HEAD.cy} r={HEAD.r} />
+  </g>
+);
 
 export function Logo({ className, title = "CareMesa", animate = false, ref }: LogoProps) {
   const classes = ["cm-logo", animate && "idle", className].filter(Boolean).join(" ");
   return (
     <svg ref={ref} className={classes} xmlns="http://www.w3.org/2000/svg" viewBox={VIEWBOX} role="img">
       <title>{title}</title>
-      <Figure />
+      {FIGURE}
       <g className="care" fill={ORANGE}>
         {CARE.map((d, i) => (
           <path key={i} className={`l c${i}`} d={d} />
@@ -62,7 +64,7 @@ export function Mark({ className, title = "CareMesa", animate = false, width, he
       {...(title === null ? { "aria-hidden": true } : { role: "img" })}
     >
       {title !== null && <title>{title}</title>}
-      <Figure />
+      {FIGURE}
     </svg>
   );
 }

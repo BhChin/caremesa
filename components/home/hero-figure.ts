@@ -38,6 +38,11 @@ const HALF = 50;
 
 const span = (v: number, a: number, b: number) => clamp((v - a) / (b - a), 0, 1);
 const io = (v: number, a: number, b: number) => ease.inOut(span(v, a, b));
+/**
+ * A sine in-out, for the window's travel only. Its fastest point is 1.57 times its average speed
+ * (the site's inOut curve peaks near 2.9 times), which keeps her walk, tied to that travel, calm.
+ */
+const glide = (v: number, a: number, b: number) => (1 - Math.cos(Math.PI * span(v, a, b))) / 2;
 
 /** Measured on every refresh, with nothing transformed. */
 export type HeroGeo = {
@@ -97,7 +102,7 @@ export type Scene = { win: Win; fig: FigFrame; sill: number };
 
 /** The window at p. */
 export function windowAt(p: number, g: HeroGeo): Win {
-  const e = io(p, 0, 0.4);
+  const e = glide(p, 0, 0.4);
   const down = io(p, 0.4, 0.55);
   const nudge = NUDGE * Math.sin(Math.PI * span(p, 0.572, 0.6));
   const tilt = TILT * io(p, 0.04, 0.24) * (1 - down) + nudge;

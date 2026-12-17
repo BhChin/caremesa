@@ -4,7 +4,7 @@
  * browser keeps it still on its own scrolling thread. Script only draws the moment, as a pure function
  * of the scroll (no smoothing on top of Lenis: a pin must never lag its own page).
  *
- *   hand-off   (desktop, 900px and up) The hero stage sticks for one stage height (86vh). The copy
+ *   hand-off   (desktop, 900px and up) The hero stage sticks for 150vh of scroll (--handoff-len). The copy
  *              lifts away and one caregiver carries the film, shrinking into an arched window, to the
  *              right; she sets it on a sill, levels it, puts the orange pot on the sill's far end and
  *              sits on its near end, while the partnership headline and its line rise in on the left
@@ -83,8 +83,6 @@ export function buildHandoff(): (() => void) | null {
   const stage = hero?.querySelector<HTMLElement>(".vhero-stage");
   const frame = hero?.querySelector<HTMLElement>(".vhero-frame");
   const scrim = hero?.querySelector<HTMLElement>(".vhero-scrim");
-  // The curve's path, not the svg: the svg is the entrance's (data-enter).
-  const curve = hero?.querySelector<SVGPathElement>(".vhero-curve path");
   const copy = hero?.querySelector<HTMLElement>(".vhero-copy");
   const dayrow = hero?.querySelector<HTMLElement>(".vhero-dayrow");
   const day = dayrow?.querySelector<HTMLElement>(".vhero-day");
@@ -96,7 +94,7 @@ export function buildHandoff(): (() => void) | null {
   const intro = document.querySelector<HTMLElement>(".handoff-intro");
   const slot = intro?.querySelector<HTMLElement>(".handoff-slot");
   const text = intro ? [...intro.querySelectorAll<HTMLElement>("[data-handoff-text] > *")] : [];
-  if (!hero || !stage || !frame || !scrim || !curve || !copy || !dayrow || !day || !decor || !sill || !pot || !figbox || !fig || !intro || !slot || !text.length) return null;
+  if (!hero || !stage || !frame || !scrim || !copy || !dayrow || !day || !decor || !sill || !pot || !figbox || !fig || !intro || !slot || !text.length) return null;
 
   const root = document.documentElement;
   root.classList.add("cm-handoff");
@@ -175,12 +173,11 @@ export function buildHandoff(): (() => void) | null {
     // The sill and the pot sit with the window as it settles, and the sill draws left to right.
     decor.style.transform = win.tilt || win.lift ? `translate3d(0, ${f(win.lift)}px, 0) rotate(${win.tilt.toFixed(3)}deg)` : "";
     sill.style.clipPath = sc.sill < 1 ? `inset(0 ${f((1 - sc.sill) * 100)}% 0 0)` : "";
-    // The copy lifts away first, gone before the caregiver comes in; the scrim and the cream curve go with it.
+    // The copy lifts away first, gone before the caregiver comes in; the scrim goes with it.
     const c = span(p, 0, 0.15);
     copy.style.transform = c > 0 ? `translate3d(0, ${f(-TRAVEL * c)}px, 0)` : "";
     copy.style.opacity = c > 0 ? String(1 - c) : "";
     scrim.style.opacity = p > 0 ? String(1 - span(p, 0, 0.3)) : "";
-    curve.style.opacity = p > 0 ? String(1 - span(p, 0, 0.2)) : "";
     hero.toggleAttribute("data-lifted", c > 0.5);
     // The headline and its line rise in on the left as she sits.
     text.forEach((el, i) => {
@@ -203,7 +200,8 @@ export function buildHandoff(): (() => void) | null {
   const st = ScrollTrigger.create({
     trigger: hero,
     start: "top top",
-    end: () => `+=${stage.offsetHeight}`,
+    // The pin's length: what the hero is taller than its stage by (--handoff-len, globals.css).
+    end: () => `+=${hero.offsetHeight - stage.offsetHeight}`,
     onRefreshInit: clear,
     onRefresh: (self) => {
       measure();
@@ -232,7 +230,7 @@ export function buildHandoff(): (() => void) | null {
     root.classList.remove("cm-handoff");
     hero.removeAttribute("data-lifted");
     for (const el of placed) for (const k of ["left", "top", "width", "height"] as const) el.style.removeProperty(k);
-    gsap.set([frame, dayrow, copy, scrim, curve, decor, sill, pot, fig, ...text], { clearProps: "transform,opacity,clipPath,willChange,zIndex" });
+    gsap.set([frame, dayrow, copy, scrim, decor, sill, pot, fig, ...text], { clearProps: "transform,opacity,clipPath,willChange,zIndex" });
   };
 }
 

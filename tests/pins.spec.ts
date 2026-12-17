@@ -64,7 +64,8 @@ test("hand-off: the film lands in the window beside the headline and leaves with
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForTimeout(1500);
-  const S = await page.locator(".vhero-stage").evaluate((e) => (e as HTMLElement).offsetHeight);
+  // The pin's length: what the hero is taller than its stage by.
+  const S = await page.evaluate(() => document.getElementById("hero")!.offsetHeight - document.querySelector<HTMLElement>(".vhero-stage")!.offsetHeight);
   const at = async (y: number) => {
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
     await page.waitForTimeout(250);

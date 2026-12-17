@@ -12,7 +12,7 @@ export default function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: C.cream, padding: "0 90px", gap: 70 }}>
         <Mark title={null} width={300} height={372} />
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ fontSize: 110, fontWeight: 800, color: C.deep, letterSpacing: -2 }}>CareMesa</div>
           <div style={{ fontSize: 46, color: C.ink, marginTop: 10, lineHeight: 1.2 }}>In-home care in San Diego County</div>
           <div style={{ fontSize: 32, color: C.deep, marginTop: 30 }}>Companionship, daily living, dementia, recovery, live-in, transportation</div>

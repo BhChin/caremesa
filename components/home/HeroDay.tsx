@@ -24,7 +24,7 @@ type HeroDayProps = {
 };
 
 /**
- * "A day of care": bottom right of the hero, above the curve. A caption for the current shot, five
+ * "A day of care": bottom right of the hero. A caption for the current shot, five
  * marks (one per shot, the current one a marigold disc) and the video's pause button at the end.
  * Driven by the video's own currentTime (each presented frame's media time where the browser reports
  * it), so it follows pauses, seeks and loops exactly. The same clock sets data-shot on the video.
