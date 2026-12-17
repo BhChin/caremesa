@@ -237,7 +237,8 @@ export function buildHandoff(): (() => void) | null {
       // than WALK and LIMB allow, so the scroll she missed while standing up is a glide, not a jump.
       let p = catching ? follow(pe, to, dt) : to;
       const secs = dt / 1000;
-      const from = catching && p !== pe ? scene(pe, g, 0).fig : null;
+      // The caps always hold (a stalled frame, a fling): at the scroll's own pace they never bite.
+      const from = p !== pe ? scene(pe, g, 0).fig : null;
       if (from && tooFast(from, p, secs)) {
         let lo = pe;
         let hi = p;
