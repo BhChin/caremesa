@@ -67,7 +67,7 @@ test("hero: full bleed to the bottom of the screen (600px at least; 80vh on phon
   await expect(page.locator(".vhero-lede")).toHaveText("You tell us what you need, we suggest caregivers who fit, and you choose who comes to your home.");
 });
 
-test("hero entrance: film first for 900ms, then the copy; transform and opacity only, done within 2.2s of the hand-off", async ({ page }, info) => {
+test("hero entrance: the copy comes in at once with the film; transform and opacity only, done within 1.2s of the hand-off", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "one size is enough");
   for (const repeat of [false, true]) {
     await page.addInitScript((repeat) => {
@@ -100,10 +100,8 @@ test("hero entrance: film first for 900ms, then the copy; transform and opacity 
       return { start: h.start, last: h.last, firstLine: h.firstLine, props: [...h.props] };
     });
     expect(r.start, `repeat ${repeat}`).toBeGreaterThan(0);
-    // The film plays unobstructed for 900ms before the first line moves.
-    expect(r.firstLine, `repeat ${repeat}`).toBeGreaterThan(850);
-    expect(r.last, `repeat ${repeat}`).toBeGreaterThan(1500);
-    expect(r.last, `repeat ${repeat}`).toBeLessThan(2200);
+    // The copy starts at once and is in place well within a second (the film still settles for 900ms).
+    expect(r.last, `repeat ${repeat}`).toBeLessThan(1200);
     // Transform and opacity only.
     expect(r.props.filter((p) => !["transform", "opacity", "translate", "rotate", "scale", "will-change"].includes(p))).toEqual([]);
   }
