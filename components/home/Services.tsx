@@ -19,7 +19,7 @@ export function Services() {
             <div className="svc-head">
               <div className="top svc-top">
                 <h2 id="services-title" className="display h2 text-deep">
-                  Six ways to <em>help.</em>
+                  What do you need help with?
                 </h2>
                 <p>Each one has its own page with the details, the questions families ask, and a way to get started.</p>
               </div>

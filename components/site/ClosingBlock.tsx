@@ -8,14 +8,27 @@ import { CallbackForm } from "./CallbackForm";
  * `bleed` (home): the block runs the full width of the page; with motion on it opens to that from an
  * inset card (88% wide, 32px corners) as it comes in, then its content rises (ScrollMotion.tsx).
  */
-export function ClosingBlock({ title = "Let us help.", service, figure, bleed }: { title?: string; service?: ServiceId; figure?: boolean; bleed?: boolean }) {
+export function ClosingBlock({
+  title = "Let us help.",
+  lede = "Tell us what you need, and we will talk it through with you.",
+  service,
+  figure,
+  bleed,
+}: {
+  title?: string;
+  /** The line under the heading. */
+  lede?: string;
+  service?: ServiceId;
+  figure?: boolean;
+  bleed?: boolean;
+}) {
   const content = (
     <>
       <div>
         <h2 id="start-title" className="display h2">
           {title}
         </h2>
-        <p className="lede mt-5 max-w-[34ch]">Tell us what you need, and we will talk it through with you.</p>
+        <p className="lede mt-5 max-w-[34ch]">{lede}</p>
         <a href={PHONE.href} data-track-location="closing_block" aria-label={`Call ${PHONE.display}`} className="closing-phone">
           {PHONE.display}
         </a>

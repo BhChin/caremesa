@@ -20,7 +20,7 @@ export function CostBrief() {
       <div className="wrap">
         <div className="panel panel-sand cost-brief">
           <h2 id="cost-title" className="display h2 text-deep">
-            What care costs.
+            What care costs
           </h2>
           <div>
             <ul className="rule-list text-ink" data-bm="rise">

@@ -24,3 +24,23 @@ Screenshots for every step are in `docs/screenshots/handmade/`. The final report
 - **Montserrat is removed**: nothing imports or names it. (`components/brand/logo-paths.ts` still says the logo's wordmark was drawn from Montserrat 600; those are outlines in the logo, not a font.)
 - **Font weight (files the home page downloads, latin subset):** before 59.2 KB (Montserrat variable 35.5 KB + Kaushan Script 23.7 KB); after 62.4 KB (Young Serif and Figtree variable, 20.2 KB and 18.5 KB, + Kaushan Script 23.7 KB). 3.2 KB more, for two families instead of one.
 - Comparison: `docs/screenshots/handmade/fonts-compare.jpg` (the hero and "Questions families ask", old and new).
+
+### 2. Headlines
+
+| Section | Before | After |
+|---|---|---|
+| Hero | Care, designed *together.* (script on "together.") | Kept. "together." stays in script. |
+| Partnership | Built on partnership. | Families and caregivers both get a say. |
+| Services | Six ways to *help.* (script on "help.") | What do you need help with? |
+| How it works | How it works | Kept. |
+| Reviews | Families, in their words. | Kept. |
+| Cost | What care costs. | What care costs |
+| FAQ | Questions families ask. | Questions families ask |
+| Contact | Let us help. | Tell us what you need. |
+
+- **Script accent:** on the home page it now appears once, on "together." in the hero. Before this pass the only other one on the page was "help." in the services heading; it is gone with that heading.
+- **Partnership:** the intro sentence under the old heading ("At CareMesa, families and caregivers both get a say.") is removed; it is the heading now.
+- **Contact:** the line under the heading was "Tell us what you need, and we will talk it through with you." and is now "We will talk it through with you."
+- **Inner pages, checked:** every inner page has exactly one script word, and it is in the page's h1 (about, accessibility, areas, each town, caregivers, caregivers/join, contact, cost, faq, privacy, request, request/thanks, each service, and the 404). No h2 or h3 anywhere carries one. Nothing needed changing.
+- **Decision: the closing block on inner pages is unchanged.** The same green block ends most inner pages with "Let us help." (or "Let us help in Carlsbad.", "Let us help with companionship.") and the old line under it. The brief says inner pages' content is unchanged, so the new heading and line are passed in by the home page only (`app/page.tsx`), through a new `lede` prop on `components/site/ClosingBlock.tsx`.
+- `tests/scroll-motion.spec.ts` named the old services heading and its script word; it now names the new heading and asserts the one accent on home is "together.".

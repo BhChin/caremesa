@@ -23,14 +23,14 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
  * only, each with a "Skip this section" link before it (components/motion/pins.ts):
  * 1. hero: its own entrance; then (pinned, 86vh) the film hands over into a window beside the
  *    partnership headline (phones: the video, the copy and the cream curve separate)
- * 2. built on partnership: the trust facts, then the block settles, the embrace draws, the four points rise
- * 3. six ways to help: (pinned, 150vh) the six cards move left in one row, each tile's figures acting
+ * 2. partnership ("Families and caregivers both get a say."): the trust facts, then the four points
+ * 3. services ("What do you need help with?"): (pinned, 150vh) the six cards move left in one row, each tile's figures acting
  *    as it crosses the middle (phones: a swipe carousel)
  * 4. talk to a person: one line, the phone number
  * 5. how it works: the line draws with the caregiver walking it, the numbers and steps come in
  * 6. cost in brief: slides up as it enters, brush underline
  * 7. questions families ask: rows rise
- * 8. let us help: the block widens, its content rises, then the caregiver sets the button
+ * 8. contact ("Tell us what you need."): the block widens, its content rises, then the caregiver sets the button
  * Every h1 and h2 rises line by line. Reviews (hidden until real ones exist) sit between 5 and 6. The
  * caregiver cards are on /caregivers.
  */
@@ -53,7 +53,7 @@ export default function Home() {
           <CostBrief />
           <HomeFaq />
         </div>
-        <ClosingBlock figure bleed />
+        <ClosingBlock figure bleed title="Tell us what you need." lede="We will talk it through with you." />
       </main>
       <RequestCta afterId="after-hero" />
       <SiteFooter />

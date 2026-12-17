@@ -1620,10 +1620,6 @@ html.cm-handoff .handoff-text {
   align-self: center;
   margin-bottom: 0;
 }
-html.cm-handoff .handoff-text > p {
-  margin-top: var(--s-3);
-  font-size: var(--t-lede);
-}
 html.cm-handoff .handoff-slot {
   display: block;
   align-self: end;

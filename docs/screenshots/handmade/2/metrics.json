@@ -1,0 +1,333 @@
+{
+  "390": {
+    "page": 9778,
+    "sections": {
+      "hero": {
+        "top": 0,
+        "height": 907
+      },
+      "how-caremesa-works": {
+        "top": 907,
+        "height": 2056
+      },
+      "services": {
+        "top": 2963,
+        "height": 787
+      },
+      "call-us": {
+        "top": 3750,
+        "height": 182
+      },
+      "how-it-works": {
+        "top": 3932,
+        "height": 1430
+      },
+      "reviews": {
+        "top": 5362,
+        "height": 348
+      },
+      "cost": {
+        "top": 5710,
+        "height": 608
+      },
+      "questions": {
+        "top": 6318,
+        "height": 659
+      },
+      "start": {
+        "top": 6977,
+        "height": 1194
+      },
+      "contact": {
+        "top": 8171,
+        "height": 1608
+      }
+    },
+    "gapBeforeFooter": 64,
+    "heroGap": {
+      "copyGoneAt": 790,
+      "headingShownAt": 260,
+      "gap": -530,
+      "screens": -0.63
+    },
+    "text": {
+      "13px": [
+        "button.fixed: Replay preloader"
+      ],
+      "15px": [
+        "a.btn: Request care"
+      ],
+      "16px": [
+        "li: Licensed home care organization, HCO #37",
+        "li: Caregivers employed by CareMesa, backgro",
+        "li: Locally owned, based in San Marcos",
+        "li: You interview caregivers and choose",
+        "span.text-[16px]: Optional",
+        "a.btn: Call"
+      ],
+      "17px": [
+        "a.btn: Request care",
+        "a.btn: See costs",
+        "span.arrow: →",
+        "button.btn: Request a call"
+      ],
+      "18px": [
+        "a.vhero-call: or call",
+        "span.text-link: 858-888-9632",
+        "strong.font-semibold: TODO(client)",
+        "strong.font-semibold: Q11",
+        "strong.font-semibold: :",
+        "p.rounded-xl: year CareMesa started serving"
+      ],
+      "19px": [
+        "p.vhero-lede: You tell us what you need, we suggest ca"
+      ],
+      "20px": [
+        "h3.t-h3: Caregivers are our employees",
+        "h3.t-h3: We match on more than skills",
+        "h3.t-h3: Caregivers set their own hours and rates",
+        "h3.t-h3: You interview and choose",
+        "span: ←",
+        "span: →"
+      ],
+      "31px": [
+        "a.closing-phone: 858-888-9632"
+      ],
+      "37px": [
+        "span.split-inner: Families",
+        "span.split-inner: and",
+        "span.split-inner: caregivers",
+        "span.split-inner: both",
+        "span.split-inner: get",
+        "span.split-inner: a"
+      ],
+      "40px": [
+        "span.inline-block: Care, designed"
+      ],
+      "48.8px": [
+        "em.inline-block: together."
+      ]
+    },
+    "errors": [],
+    "still": {
+      "page": 11016,
+      "sections": {
+        "hero": {
+          "top": 0,
+          "height": 907
+        },
+        "how-caremesa-works": {
+          "top": 907,
+          "height": 2078
+        },
+        "services": {
+          "top": 2985,
+          "height": 2877
+        },
+        "call-us": {
+          "top": 5862,
+          "height": 182
+        },
+        "how-it-works": {
+          "top": 6043,
+          "height": 556
+        },
+        "reviews": {
+          "top": 6599,
+          "height": 348
+        },
+        "cost": {
+          "top": 6948,
+          "height": 608
+        },
+        "questions": {
+          "top": 7555,
+          "height": 659
+        },
+        "start": {
+          "top": 8214,
+          "height": 1194
+        },
+        "contact": {
+          "top": 9408,
+          "height": 1608
+        }
+      },
+      "gapBeforeFooter": 64
+    },
+    "stillErrors": []
+  },
+  "1440": {
+    "page": 10608,
+    "sections": {
+      "hero": {
+        "top": 0,
+        "height": 2250
+      },
+      "how-caremesa-works": {
+        "top": 1350,
+        "height": 2216
+      },
+      "services": {
+        "top": 3566,
+        "height": 2358
+      },
+      "call-us": {
+        "top": 5924,
+        "height": 180
+      },
+      "how-it-works": {
+        "top": 6104,
+        "height": 1847
+      },
+      "reviews": {
+        "top": 7952,
+        "height": 297
+      },
+      "cost": {
+        "top": 8248,
+        "height": 797
+      },
+      "questions": {
+        "top": 8248,
+        "height": 631
+      },
+      "start": {
+        "top": 9045,
+        "height": 983
+      },
+      "contact": {
+        "top": 320,
+        "height": 580
+      }
+    },
+    "gapBeforeFooter": -9600,
+    "heroGap": {
+      "copyGoneAt": 200,
+      "headingShownAt": 1160,
+      "gap": 960,
+      "screens": 1.07
+    },
+    "text": {
+      "13px": [
+        "button.fixed: Replay preloader"
+      ],
+      "15px": [
+        "span: Morning light",
+        "span: Morning tea",
+        "span: A shared orange",
+        "span: An afternoon walk",
+        "span: Evening"
+      ],
+      "16px": [
+        "button.inline-flex: Services",
+        "a.inline-flex: Caregivers",
+        "a.inline-flex: Cost",
+        "a.inline-flex: About",
+        "a.min-h-11: 858-888-9632",
+        "a.btn: Request care"
+      ],
+      "17px": [
+        "a.btn: Request care",
+        "a.btn: See costs",
+        "span.arrow: →",
+        "button.btn: Request a call"
+      ],
+      "18px": [
+        "a.vhero-call: or call",
+        "span.text-link: 858-888-9632",
+        "strong.font-semibold: TODO(client)",
+        "strong.font-semibold: Q11",
+        "strong.font-semibold: :",
+        "p.rounded-xl: year CareMesa started serving"
+      ],
+      "19px": [
+        "p.vhero-lede: You tell us what you need, we suggest ca"
+      ],
+      "20px": [
+        "span: ←",
+        "span: →",
+        "summary: How do I get started?",
+        "summary: How much does it cost?",
+        "summary: Can I choose my caregiver?",
+        "summary: Who will come to my home?"
+      ],
+      "21px": [
+        "p.lede: We will talk it through with you."
+      ],
+      "26px": [
+        "h3.t-h3: Caregivers are our employees",
+        "h3.t-h3: We match on more than skills",
+        "h3.t-h3: Caregivers set their own hours and rates",
+        "h3.t-h3: You interview and choose",
+        "h3.t-h3: Companionship",
+        "h3.t-h3: Daily living support"
+      ],
+      "50.4px": [
+        "a.closing-phone: 858-888-9632"
+      ],
+      "60.48px": [
+        "h2.display: Families and caregivers both get a say.",
+        "span.split-inner: What",
+        "span.split-inner: do",
+        "span.split-inner: you",
+        "span.split-inner: need",
+        "span.split-inner: help"
+      ],
+      "69.12px": [
+        "span.inline-block: Care, designed"
+      ],
+      "84.3264px": [
+        "em.inline-block: together."
+      ]
+    },
+    "errors": [],
+    "still": {
+      "page": 6582,
+      "sections": {
+        "hero": {
+          "top": 0,
+          "height": 822
+        },
+        "how-caremesa-works": {
+          "top": 822,
+          "height": 1273
+        },
+        "services": {
+          "top": 2095,
+          "height": 1205
+        },
+        "call-us": {
+          "top": 3299,
+          "height": 180
+        },
+        "how-it-works": {
+          "top": 3479,
+          "height": 446
+        },
+        "reviews": {
+          "top": 3926,
+          "height": 297
+        },
+        "cost": {
+          "top": 4222,
+          "height": 797
+        },
+        "questions": {
+          "top": 4222,
+          "height": 631
+        },
+        "start": {
+          "top": 5019,
+          "height": 983
+        },
+        "contact": {
+          "top": 6003,
+          "height": 580
+        }
+      },
+      "gapBeforeFooter": 108
+    },
+    "stillErrors": []
+  }
+}

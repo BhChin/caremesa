@@ -14,7 +14,7 @@ export function HomeFaq() {
       <div className="wrap split lg-4-8">
         <div>
           <h2 id="questions-title" className="display h2 text-deep">
-            Questions families ask.
+            Questions families ask
           </h2>
           <p className="mt-5">
             <Link href="/faq" className="text-link text-deep">

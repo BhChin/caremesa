@@ -99,16 +99,17 @@ test("headlines: split into lines for sight, whole for screen readers, put back 
   await page.waitForTimeout(1200);
   const h = page.locator("#services-title");
   await expect(h).toHaveAttribute("data-split", /\d/);
-  await expect(h).toHaveAccessibleName("Six ways to help.");
+  await expect(h).toHaveAccessibleName("What do you need help with?");
   expect(await h.locator(".split-line").evaluateAll((ls) => ls.every((l) => l.getAttribute("aria-hidden") === "true"))).toBe(true);
   // Find-in-page and copying still read words, not run-together lines.
-  expect((await h.textContent())!.replace(/\s+/g, " ").trim()).toBe("Six ways to help.");
-  // The script accent is still one element, in its line.
-  await expect(h.locator("em")).toHaveText("help.");
+  expect((await h.textContent())!.replace(/\s+/g, " ").trim()).toBe("What do you need help with?");
+  // No script accent here: home has one, on "together." in the hero (which is never split).
+  await expect(page.locator("main :is(h1, h2, h3) em")).toHaveCount(1);
+  await expect(page.locator("#hero-title em")).toHaveText("together.");
   await toggleMotion(page, "Pause");
   await expect(page.locator("[data-split]")).toHaveCount(0);
   await expect(h).not.toHaveAttribute("aria-label", /.*/);
-  await expect(h).toHaveText("Six ways to help.");
+  await expect(h).toHaveText("What do you need help with?");
 });
 
 test("keyboard focus snaps its section to its final state", async ({ page }, info) => {

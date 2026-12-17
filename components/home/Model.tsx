@@ -4,12 +4,12 @@ import { Todo } from "@/components/site/Todo";
 import { TrustRow } from "./TrustStrip";
 
 /*
- * Built on partnership: what is different about the model. Every point is from the current site
+ * Partnership ("Families and caregivers both get a say."): what is different about the model. Every point is from the current site
  * (content-inventory P3.2, P5.4, P5.5, FAQ 3, 4, 5, 6 and the How it works step "Caregiver Match").
  * How CareMesa's own fee relates to the caregiver's rate is not stated anywhere: Q6.
  *
- * The headline and its line open the section on the cream. On wide screens with motion on, they are
- * the hero hand-off's other half: they rise in on the left while the film settles into the window
+ * The headline opens the section on the cream. On wide screens with motion on, it is
+ * the hero hand-off's other half: it rises in on the left while the film settles into the window
  * slot beside them (components/motion/pins.ts). Without that, the slot is not shown and this is a
  * plain section top. The trust facts sit directly under it, then the four points.
  *
@@ -51,9 +51,8 @@ export function Model() {
       <div className="wrap handoff-intro">
         <div className="top handoff-text" data-handoff-text="">
           <h2 id="model-title" className="display h2 text-deep">
-            Built on partnership.
+            Families and caregivers both get a say.
           </h2>
-          <p className="text-deep">At CareMesa, families and caregivers both get a say.</p>
         </div>
         {/* Where the hero's film comes to rest in the hand-off. Decorative, and only shown for it. */}
         <div className="handoff-slot" aria-hidden="true" />
