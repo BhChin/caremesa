@@ -61,9 +61,18 @@
   }
 }
 
-/* With motion: about 60vh apart, alternating sides, the S-curve drawn between them (figure-layer). */
+/* The step titles hold their space: 24px in the heading face, at every width. */
+.how .step h3 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+/* With motion: a little over a quarter of a screen apart, alternating sides (right, left, right, under
+   the right-aligned headline), the S-curve drawn between them (figure-layer). They were 60vh apart,
+   which made the section two screens tall for three short steps. */
 html.cm-path .how {
   display: block;
+  --step-h: clamp(220px, 28vh, 280px);
 }
 html.cm-path .how-curve {
   display: block;
@@ -90,13 +99,16 @@ html.cm-path .how .step {
   grid-template-columns: auto minmax(0, 1fr);
   align-content: center;
   gap: var(--s-2);
-  width: 44%;
-  min-height: 60vh;
+  /* 36% each side: the 28% between the two columns is the lane the curve runs down. */
+  width: 36%;
+  min-height: var(--step-h);
 }
 html.cm-path .how .step::before {
   display: none;
 }
-html.cm-path .how .step:nth-child(even) {
+/* The first step sits under the headline, on the right: the curve then swings left, away from both,
+   so the caregiver walking its tip never passes under the headline. */
+html.cm-path .how .step:nth-child(odd) {
   margin-left: auto;
 }
 @media (min-width: 900px) {
@@ -117,13 +129,15 @@ html.cm-path .how .step:nth-child(even) {
   html.cm-path .how .steps {
     padding-left: 104px;
   }
+  html.cm-path .how {
+    --step-h: clamp(200px, 27vh, 240px);
+  }
   html.cm-path .how .step {
     width: auto;
-    min-height: 46vh;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  html.cm-path .how .step:nth-child(even) {
+  html.cm-path .how .step:nth-child(odd) {
     margin-left: 0;
   }
 }
@@ -167,6 +181,16 @@ html.cm-path .how .step:nth-child(even) {
 .closing-bleed {
   border-radius: 0;
   padding-block: var(--s-5);
+}
+/* Home: the green block runs straight into the footer, with no cream band between them. */
+.closing-section.section-last {
+  padding-bottom: 0;
+}
+/* Wide, with the footer reveal (globals.css): the page slides up off the footer with rounded bottom
+   corners. They were the cream band's; they are the green block's own now. */
+html.cm-footer-reveal .closing-bleed {
+  border-bottom-left-radius: var(--r-block);
+  border-bottom-right-radius: var(--r-block);
 }
 .closing.closing-bleed {
   display: block;

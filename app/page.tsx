@@ -21,7 +21,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
  * in How it works, and setting the button into the closing block's form (desktop). Everything else that
  * moves follows the scroll too (components/motion/ScrollMotion.tsx). Two moments pin, on wide screens
  * only, each with a "Skip this section" link before it (components/motion/pins.ts):
- * 1. hero: its own entrance; then (pinned, 86vh) the film hands over into a window beside the
+ * 1. hero: its own entrance; then (pinned, one screen) the film hands over into a window beside the
  *    partnership headline (phones: the video, the copy and the cream curve separate)
  * 2. partnership ("Families and caregivers both get a say."): the trust facts, then the four points
  * 3. services ("What do you need help with?"): (pinned, 150vh) the six cards move left in one row, each tile's figures acting

@@ -26,7 +26,7 @@ page.on("console", (m) => m.type() === "error" && console.log("console error:", 
 page.on("pageerror", (e) => console.log("page error:", String(e)));
 await page.goto(`${BASE}${path}`, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
-await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+await page.addStyleTag({ content: "nextjs-portal,button.fixed.bottom-4.left-4{display:none!important}" });
 await page.waitForTimeout(2500);
 for (const t of targets.length ? targets : ["0"]) {
   const y = await page.evaluate((t) => {

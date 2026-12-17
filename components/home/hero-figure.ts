@@ -16,6 +16,9 @@
  *                 its marker or its pause button.
  *   0.75 to 1.00  she turns to the film and sits on the sill's left end, settled.
  *
+ * The pin is one screen of scroll long (--handoff-len, globals.css). The partnership headline comes up
+ * on the left from 0.42, once the film is in its window (components/motion/pins.ts).
+ *
  * Positions are in the stage's pixels. Figure units are the rig's (a standing figure is 487 tall).
  */
 import { S, mixP, walk, type Pose } from "@/components/figure/poses";

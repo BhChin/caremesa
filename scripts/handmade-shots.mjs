@@ -5,7 +5,8 @@
  *
  * Into docs/screenshots/handmade/<folder-name>/, at 1440 x 900 and 390 x 844:
  *   full-<size>.jpg          the page as a visitor scrolls it (motion on): one screen per step, stitched.
- *                            The fixed header is shown on the first screen only.
+ *                            The fixed header is shown on the first screen only, and the phone's fixed
+ *                            request bar not at all (both are in the section shots).
  *   full-<size>-still.jpg    the page with reduced motion, as one full-page capture
  *   <n>-<section>-<size>.jpg one screen with each section's top at the top of the screen
  *   metrics.json             each section's height (motion on and still), the page's height, the
@@ -41,7 +42,7 @@ async function open(browser, s, still) {
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
-  await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+  await page.addStyleTag({ content: "nextjs-portal,button.fixed.bottom-4.left-4{display:none!important}" });
   await page.waitForTimeout(2500);
   return { ctx, page, errors };
 }
@@ -141,7 +142,7 @@ for (const s of SIZES) {
   for (let y = 0; y < total; y += H) {
     const at = Math.min(y, total - H);
     await settle(page, at, 1300);
-    if (y > 0) await page.addStyleTag({ content: ".site-header{visibility:hidden!important}" });
+    if (y > 0) await page.addStyleTag({ content: ".site-header,aside[aria-label=\"Quick request\"]{visibility:hidden!important}" });
     const buf = await page.screenshot({ type: "png" });
     const cut = y - at; // the last screen overlaps the one before it
     tiles.push({ input: cut ? await sharp(buf).extract({ left: 0, top: cut, width: s.viewport.width, height: H - cut }).toBuffer() : buf, top: y, left: 0 });

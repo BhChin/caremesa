@@ -603,8 +603,10 @@ h3,
   --warm-grade: sepia(0.08) saturate(1.06) contrast(1.02);
   /* The hero stage's height: the film fills the screen (600px at least), so no page shows under it. */
   --stage-h: max(600px, round(100svh, 1px));
-  /* How long the hand-off stays pinned: 150vh of scroll, the most a pin may add (components/motion/pins.ts). */
-  --handoff-len: round(150svh, 1px);
+  /* How long the hand-off stays pinned: one screen of scroll (a pin may add 150vh at most: components/motion/pins.ts).
+     It was 150svh, which left the screen's left two-thirds empty for a screen and a half while the film
+     shrank; at one screen the same shrink and walk simply run faster with the scroll. */
+  --handoff-len: round(100svh, 1px);
 }
 /* The trust facts, directly under the partnership's opening. */
 .partners-trust {
@@ -1590,7 +1592,7 @@ main .skip-link:focus-visible {
   display: none;
 }
 
-/* Hand-off: the hero is the stage plus --handoff-len tall, so the stage sticks for 150vh of scroll.
+/* Hand-off: the hero is the stage plus --handoff-len tall, so the stage sticks for one screen of scroll.
    The partnership section is pulled up under it by one stage height: its opening is exactly one stage
    tall, with the slot where the window lands at its bottom right (room under it for the sill and the
    caregiver's feet), and it reaches the top of the screen just as the stage unpins. The trust facts

@@ -24,9 +24,9 @@ import { STILL_CLASS, motionAllowed, subscribeMotion } from "@/lib/motion-pref";
 import { FADE_MS, addTrack, invalidate, layoutStamp, onFrame, pageBox, removeTrack, viewport, type Live, type Range } from "@/lib/scroll-clock";
 import { S, mixP, walk, type Pose } from "@/components/figure/poses";
 import { FAR, HEAD_R, PARTS, SHADOW, placeAttr, shape, type FigureColors, type Part } from "@/components/figure/shape";
-import { FEET, clamp, lerp, phase, seg } from "@/components/figure/rig";
+import { FEET, lerp, phase, seg } from "@/components/figure/rig";
 import { attachLayer, type Job } from "./jobs";
-import { POSE_H, curvePath, makeCurve, setButton, walkPath, type Box, type Curve, type Frame } from "./moments";
+import { HALF, POSE_H, curvePath, makeCurve, setButton, walkPath, type Box, type Curve, type Frame } from "./moments";
 
 const NS = "http://www.w3.org/2000/svg";
 const GREEN: FigureColors = { body: C.green, far: C.greenFar };
@@ -202,13 +202,23 @@ export function createLayer(svg: SVGSVGElement) {
         const items = [...el.querySelectorAll<HTMLElement>(".steps > li")].map(box);
         const ol = box(el.querySelector(".steps")!);
         const w = g.el.right - g.el.left;
-        // Wide: across the middle, out to the side away from each step's text. Narrow: in the strip
-        // left of the steps.
-        const c = W < 900 ? g.el.left + 48 : g.el.left + w / 2;
-        const A = W < 900 ? 22 : w * 0.3;
+        // Wide: down the lane between the two columns of steps, swinging to the side away from each
+        // step's text (the first step is on the right, so the curve swings left first). It swings only as
+        // far as leaves the caregiver whole inside the lane: the steps sit close together, and a wider
+        // curve would carry them across the neighbouring step's text. Narrow: in the strip left of the steps.
+        let c = W < 900 ? g.el.left + 48 : g.el.left + w / 2;
+        let A = W < 900 ? 22 : w * 0.3;
+        if (W >= 900 && items.length > 1) {
+          const laneL = Math.max(...items.filter((_, i) => i % 2 === 1).map((r) => r.right));
+          const laneR = Math.min(...items.filter((_, i) => i % 2 === 0).map((r) => r.left));
+          if (laneR > laneL) {
+            c = (laneL + laneR) / 2;
+            A = Math.max(24, Math.min(A, (laneR - laneL) / 2 - HALF * pathScale(W) - 8));
+          }
+        }
         const y0 = g.el.top + pad;
         const mids = items.map((r) => (r.top + r.bottom) / 2);
-        const anchors: [number, number][] = [[c, y0], ...mids.map((y, i): [number, number] => [c + (i % 2 ? -A : A), y]), [c, Math.max(ol.bottom, y0 + 1)]];
+        const anchors: [number, number][] = [[c, y0], ...mids.map((y, i): [number, number] => [c + (W < 900 ? (i % 2 ? -A : A) : i % 2 ? A : -A), y]), [c, Math.max(ol.bottom, y0 + 1)]];
         g.curve = makeCurve(anchors);
         g.gap = mids.length > 1 ? mids[1] - mids[0] : H * 0.6;
         const badges = [...el.querySelectorAll<HTMLElement>("[data-fig-badge]")];

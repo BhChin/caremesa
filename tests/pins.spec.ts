@@ -35,9 +35,9 @@ test("budget: two pins on home, each 150vh at most, a skip link before each", as
   expect(m.hand).toBeGreaterThan(0);
   expect(m.hand).toBeLessThanOrEqual(1.5 * m.vh + 1);
   expect(m.track).toBeLessThanOrEqual(1.5 * m.vh + 1);
-  // The two pins; besides them only things held while their own box scrolls by, adding no scroll:
-  // the four partnership cards (a stack) and the cost summary beside the questions.
-  expect(m.sticky.sort()).toEqual(["point-card", "point-card", "point-card", "point-card", "section", "svc-stage", "vhero-stage"]);
+  // The two pins; besides them only the cost summary, held beside the questions while its own box
+  // scrolls by, adding no scroll.
+  expect(m.sticky.sort()).toEqual(["section", "svc-stage", "vhero-stage"]);
   const skips = page.locator("main a.skip-link", { hasText: "Skip this section" });
   await expect(skips).toHaveCount(2);
   expect(await skips.nth(0).evaluate((a) => a.nextElementSibling?.id)).toBe("hero");

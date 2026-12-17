@@ -4,10 +4,11 @@
  * browser keeps it still on its own scrolling thread. Script only draws the moment, as a pure function
  * of the scroll (no smoothing on top of Lenis: a pin must never lag its own page).
  *
- *   hand-off   (desktop, 900px and up) The hero stage sticks for 150vh of scroll (--handoff-len). The copy
+ *   hand-off   (desktop, 900px and up) The hero stage sticks for one screen of scroll (--handoff-len). The copy
  *              lifts away and one caregiver carries the film, shrinking into an arched window, to the
  *              right; she sets it on a sill, levels it, puts the orange pot on the sill's far end and
- *              sits on its near end, while the partnership headline and its line rise in on the left
+ *              sits on its near end, while the partnership headline comes up on the left as soon as the
+ *              film has left that side
  *              (components/home/hero-figure.ts). The day-of-care marker travels with the film. The
  *              window lands exactly on a slot beside the headline, so the stage unpins with it in
  *              place and everything scrolls away together, the caregiver still seated.
@@ -73,10 +74,17 @@ function onKeyboardFocus(root: Element, fn: (el: HTMLElement) => void) {
 /** A jump of more than this much progress in one frame: the caregiver fades out and back in. */
 const JUMP = 0.35;
 /**
- * Faster than this (progress per 60Hz frame) her poses cannot be followed one by one: a fling. Slow
- * scrolling moves about 0.008 a frame, a fling up to 0.2 (Lenis spreads it over several frames).
+ * Faster than this (px of scroll per 60Hz frame) her poses cannot be followed one by one: a fling.
+ * Slow scrolling moves about 11px a frame, a fling up to 270 (Lenis spreads it over several frames).
+ * In px, not progress, so the pin's length can change without changing what counts as a fling.
  */
-const FAST = 0.04;
+const FAST_PX = 54;
+/**
+ * The partnership headline scrolls up from the bottom of the screen during the pin. It fades in over
+ * this stretch of progress: it starts as the film settles into its window (the left of the screen is
+ * clear from 0.4) and is fully shown while the caregiver is still at work on the right.
+ */
+const TEXT_IN: [number, number] = [0.42, 0.6];
 
 export function buildHandoff(): (() => void) | null {
   const hero = document.getElementById("hero");
@@ -156,6 +164,8 @@ export function buildHandoff(): (() => void) | null {
     day0 = { dx: sr.left + w - 16 - dr.right, dy: Y + h - 16 - (dr.bottom - st.top), ox: rr.left - st.left, oy: rr.top - st.top };
   };
   let rest = { x: 0, y: 0, potX: 0, potY: 0 };
+  /** The pin's length in px of scroll, kept in step with the layout (onRefresh). */
+  let pinLength = Math.max(1, hero.offsetHeight - stage.offsetHeight);
 
   const f = (v: number) => v.toFixed(2);
   let last = NaN;
@@ -181,7 +191,7 @@ export function buildHandoff(): (() => void) | null {
     hero.toggleAttribute("data-lifted", c > 0.5);
     // The headline and its line rise in on the left as she sits.
     text.forEach((el, i) => {
-      const k = ease.out(span(p, 0.75 + i * 0.08, 0.92 + i * 0.08));
+      const k = ease.out(span(p, TEXT_IN[0] + i * 0.06, TEXT_IN[1] + i * 0.06));
       el.style.opacity = k < 1 ? String(k) : "";
       el.style.transform = k < 1 ? `translate3d(0, ${f(24 * (1 - k))}px, 0)` : "";
     });
@@ -191,7 +201,7 @@ export function buildHandoff(): (() => void) | null {
     const step = Math.abs(p - last);
     const perFrame = (step * 16.7) / Math.max(8, now - lastT);
     view ??= new FigureView(fig, figbox, decor, pot, rest);
-    view.show(sc.fig, step > JUMP || perFrame > FAST);
+    view.show(sc.fig, step > JUMP || perFrame > FAST_PX / pinLength);
     last = p;
     lastT = now;
   };
@@ -205,6 +215,7 @@ export function buildHandoff(): (() => void) | null {
     onRefreshInit: clear,
     onRefresh: (self) => {
       measure();
+      pinLength = Math.max(1, self.end - self.start);
       last = NaN;
       draw(self.progress);
     },

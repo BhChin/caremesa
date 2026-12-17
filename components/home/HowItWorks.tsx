@@ -11,7 +11,7 @@ const STEPS = [
 /**
  * How it works: the headline, the three steps and one link. At rest (no JavaScript, reduced motion,
  * paused) the steps are stacked, joined by a plain line through their numbers. With motion on, the
- * steps stand about 60vh apart, alternating left, right, left, and an S-curve path is drawn down
+ * steps stand a little over a quarter of a screen apart, alternating right, left, right, and an S-curve path is drawn down
  * between them as the page scrolls, never past the middle of the screen, with the caregiver walking
  * its tip. At its end they open their arms in the logo's pose (figure job walkPath, figure-layer/).
  */
