@@ -586,8 +586,10 @@ html {
 
 :root {
   --warm-grade: sepia(0.08) saturate(1.06) contrast(1.02);
-  /* The hero stage's height: the film runs to 86vh, 600px at least. */
-  --stage-h: max(600px, round(86svh, 1px));
+  /* The hero stage's height: the film fills the screen (600px at least), so no page shows under it. */
+  --stage-h: max(600px, round(100svh, 1px));
+  /* How long the hand-off stays pinned: 150vh of scroll, the most a pin may add (components/motion/pins.ts). */
+  --handoff-len: round(150svh, 1px);
 }
 /* The trust facts, directly under the partnership's opening. */
 .partners-trust {
@@ -875,7 +877,6 @@ details[open] > summary .acc-mark::after {
 }
 .vhero {
   container-type: inline-size;
-  --curve-h: clamp(40px, 8.4vw, 120px);
   /* The content's left (and right) edge. */
   --copy-x: max(var(--pad), calc((100cqw - var(--content)) / 2));
   /* How far the sill runs past each side of the window. */
@@ -918,9 +919,8 @@ details[open] > summary .acc-mark::after {
   border-radius: var(--win-r) var(--win-r) 6px 6px;
   background: var(--color-deep);
 }
-/* The scrim and the cream curve belong to the full-bleed film only. */
-.vhero-scrim,
-.vhero-curve {
+/* The scrim belongs to the full-bleed film only. */
+.vhero-scrim {
   display: none;
 }
 .vhero-media {
@@ -968,24 +968,15 @@ details[open] > summary .acc-mark::after {
   filter: var(--warm-grade);
 }
 /* Legibility over the full-bleed film, and nothing more: a darkening from the left edge that is gone by
-   55% of the width, and a light one up from the bottom over the lowest 40%. The right 45% of the frame
-   is the film itself. Measured against a frame of each shot by scripts/hero-contrast.mjs. */
+   62% of the width (the headline's first line, "Care, designed", reaches about 45%), and a light one up
+   from the bottom over the lowest 40%. The right 38% of the frame is the film itself. Re-measure against
+   a frame of each shot with scripts/hero-contrast.mjs after any change here. */
 .vhero-scrim {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(to top, rgb(18 28 22 / 0.35), rgb(18 28 22 / 0) 40%),
-    linear-gradient(to right, rgb(18 28 22 / 0.82), rgb(18 28 22 / 0.45) 30%, rgb(18 28 22 / 0.2) 45%, rgb(18 28 22 / 0) 55%);
-}
-/* The full-bleed film's bottom edge: one cream brush arc, low under the copy, rising to the right. */
-.vhero-curve {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: var(--curve-h);
-  fill: var(--color-cream);
-  overflow: visible;
+    linear-gradient(to right, rgb(18 28 22 / 0.82), rgb(18 28 22 / 0.5) 30%, rgb(18 28 22 / 0.28) 46%, rgb(18 28 22 / 0) 62%);
 }
 .vhero-title {
   font-size: clamp(44px, 5.2vw, 76px);
@@ -993,8 +984,8 @@ details[open] > summary .acc-mark::after {
   letter-spacing: -0.04em;
   color: inherit;
 }
-/* "together." in the script accent, on its own line. From tablets up every word has its own line
-   (at 1440 they wrap that way anyway), which keeps the headline over the darker side of the scrim. */
+/* "together." in the script accent, on its own line. From tablets up the headline is two lines:
+   "Care, designed", then "together.". */
 .vhero-title .vhero-accent {
   display: table;
 }
@@ -1080,7 +1071,7 @@ details[open] > summary .acc-mark::after {
   height: calc(var(--u) * 580);
 }
 
-/* A day of care: bottom right inside the window (inside the full-bleed film, above the curve). The
+/* A day of care: bottom right inside the window (inside the full-bleed film). The
    caption for the current shot, five marks (the current shot's a marigold disc that slides from mark to
    mark), then the pause button. The row itself lets clicks through. Always above the caregiver. */
 .vhero-stage > .vhero-dayrow {
@@ -1264,7 +1255,7 @@ details[open] > summary .acc-mark::after {
   }
 }
 
-/* The film: 900px and up with script and motion on. Full-bleed from the top of the page to 86vh (600px
+/* The film: 900px and up with script and motion on. Full-bleed from the top of the page to the bottom of the screen (600px
    at least), the floating header over it. One grid cell holds the frame, the copy (bottom left, within
    the left 42% of the hero) and the day-of-care row (bottom right); the row grows with the copy if a
    short screen needs it, and the frame grows with the row. */
@@ -1292,19 +1283,20 @@ details[open] > summary .acc-mark::after {
     aspect-ratio: auto;
     border-radius: 0;
   }
-  :root.cm-js:not(.cm-still) :is(.vhero-scrim, .vhero-curve) {
+  :root.cm-js:not(.cm-still) .vhero-scrim {
     display: block;
   }
   /* The decor joins only for the hand-off, placed by script. */
   :root.cm-js:not(.cm-still):not(.cm-handoff) :is(.vhero-decor, .vhero-figbox) {
     display: none;
   }
-  /* Bottom left. Its right edge stops at 42% of the hero's width. The action row's bottom sits 56px
-     above the curve's highest point under the copy (the arc is 0.25 of its height up at 42% across). */
-  :root.cm-js:not(.cm-still) .vhero-copy {
+  /* Bottom left. The lede and the actions stop at 42% of the hero's width; the headline may run to 52%
+     so "Care, designed" stays on one line. The action row's bottom sits 64px above the film's edge. */
+  /* (.vhero-stage > .vhero-copy, so this padding outranks the .wrap rule's padding shorthand above.) */
+  :root.cm-js:not(.cm-still) .vhero-stage > .vhero-copy {
     align-self: end;
     padding-top: calc(var(--header-space) + 24px);
-    padding-bottom: calc(var(--curve-h) * 0.25 + 56px);
+    padding-bottom: 64px;
     color: var(--color-cream);
     --focus: var(--color-cream);
     --accent: var(--color-peach);
@@ -1316,10 +1308,13 @@ details[open] > summary .acc-mark::after {
   :root.cm-js:not(.cm-still) .vhero-lede {
     max-width: var(--copy-w);
   }
+  :root.cm-js:not(.cm-still) .vhero-title {
+    max-width: calc(52cqw - var(--copy-x));
+  }
   :root.cm-js:not(.cm-still) .vhero-stage > .vhero-dayrow {
     width: 100%;
     padding-block: 0;
-    margin-bottom: calc(var(--curve-h) + 16px);
+    margin-bottom: 64px;
   }
 }
 
@@ -1558,13 +1553,13 @@ main .skip-link:focus-visible {
   display: none;
 }
 
-/* Hand-off: the hero is twice the stage's height, so the stage sticks for one stage height (86vh).
-   The partnership section is pulled up under it by the same amount: its opening is exactly one stage
+/* Hand-off: the hero is the stage plus --handoff-len tall, so the stage sticks for 150vh of scroll.
+   The partnership section is pulled up under it by one stage height: its opening is exactly one stage
    tall, with the slot where the window lands at its bottom right (room under it for the sill and the
    caregiver's feet), and it reaches the top of the screen just as the stage unpins. The trust facts
    follow straight after, 70px or so under the sill. */
 html.cm-handoff .vhero {
-  height: calc(2 * var(--stage-h));
+  height: calc(var(--stage-h) + var(--handoff-len));
 }
 /* (Outranks the film's own stage rules, which are scoped the same way plus a media query.) */
 :root.cm-js.cm-handoff:not(.cm-still) .vhero-stage {
