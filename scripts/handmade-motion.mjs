@@ -133,12 +133,18 @@ for (const s of SIZES) {
       await page.screenshot({ path: join(OUT, `${sh.name}-${s.name}-${String(sh.i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 78 });
       for (const o of await page.evaluate(probe)) {
         const key = `${o.kind}|${o.who ?? ""}|${o.text}`;
-        if (!seen.has(key)) seen.add(key), overlaps.push({ y, settled: true, ...o });
+        if (!seen.has(key)) {
+          seen.add(key);
+          overlaps.push({ y, settled: true, ...o });
+        }
       }
     }
     for (const o of await page.evaluate(probe)) {
       const key = `${o.kind}|${o.who ?? ""}|${o.text}`;
-      if (!seen.has(key)) seen.add(key), overlaps.push({ y, ...o });
+      if (!seen.has(key)) {
+        seen.add(key);
+        overlaps.push({ y, ...o });
+      }
     }
   }
   report[s.name] = { frames: shots.length, scrolled: geo.total - H, overlaps };

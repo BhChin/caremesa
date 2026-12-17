@@ -5,10 +5,9 @@
     "large": true,
     "ratio": null,
     "pass": false,
-    "count": 132,
+    "count": 145,
     "examples": [
-      "Care,",
-      "designed",
+      "Care, designed",
       "858-888-9632"
     ],
     "routes": [
@@ -23,7 +22,7 @@
     "large": true,
     "ratio": null,
     "pass": false,
-    "count": 4,
+    "count": 2,
     "examples": [
       "together."
     ],
@@ -37,65 +36,11 @@
     "large": false,
     "ratio": null,
     "pass": false,
-    "count": 743,
+    "count": 796,
     "examples": [
-      "In-home care across",
-      "Tell us what you need, and we will talk ",
+      "You tell us what you need, we suggest ca",
+      "We will talk it through with you.",
       "Monday to Friday"
-    ],
-    "routes": [
-      "/",
-      "/services/companionship",
-      "/services/daily-living-support"
-    ]
-  },
-  {
-    "fg": "#4f5c54",
-    "bg": "image",
-    "large": false,
-    "ratio": null,
-    "pass": false,
-    "count": 137,
-    "examples": [
-      "Licensed home care organization, HCO #37",
-      "Caregivers employed by CareMesa, backgro",
-      "Locally owned, based in San Marcos"
-    ],
-    "routes": [
-      "/",
-      "/request",
-      "/caregivers"
-    ]
-  },
-  {
-    "fg": "#064d2a",
-    "bg": "image",
-    "large": true,
-    "ratio": null,
-    "pass": false,
-    "count": 127,
-    "examples": [
-      "Talk to a person today:",
-      "858-888-9632",
-      "Tell us what you need"
-    ],
-    "routes": [
-      "/",
-      "/request",
-      "/caregivers/join"
-    ]
-  },
-  {
-    "fg": "#064d2a",
-    "bg": "image",
-    "large": false,
-    "ratio": null,
-    "pass": false,
-    "count": 778,
-    "examples": [
-      "See how matching works",
-      "See all the questions",
-      "How do I get started?"
     ],
     "routes": [
       "/",
@@ -109,11 +54,11 @@
     "large": false,
     "ratio": null,
     "pass": false,
-    "count": 992,
+    "count": 1058,
     "examples": [
-      "A short form or a phone call: the help, ",
-      "We suggest caregivers who fit. You inter",
-      "On your schedule. We review the plan wit"
+      "Every CareMesa caregiver has passed a ba",
+      "Many agencies use contractors. CareMesa ",
+      "You tell us your schedule and budget. We"
     ],
     "routes": [
       "/",
@@ -123,11 +68,108 @@
   },
   {
     "fg": "#064d2a",
+    "bg": "image",
+    "large": false,
+    "ratio": null,
+    "pass": false,
+    "count": 1020,
+    "examples": [
+      "How we choose caregivers",
+      "1",
+      "of"
+    ],
+    "routes": [
+      "/",
+      "/services/companionship",
+      "/services/daily-living-support"
+    ]
+  },
+  {
+    "fg": "#4f5c54",
+    "bg": "image",
+    "large": false,
+    "ratio": null,
+    "pass": false,
+    "count": 161,
+    "examples": [
+      "Each one has its own page with the detai",
+      "Office hours:",
+      "Licensed home care organization, HCO #37"
+    ],
+    "routes": [
+      "/",
+      "/request",
+      "/caregivers"
+    ]
+  },
+  {
+    "fg": "#064d2a",
+    "bg": "image",
+    "large": true,
+    "ratio": null,
+    "pass": false,
+    "count": 146,
+    "examples": [
+      "Families and caregivers both get a say.",
+      "Caregivers are our employees",
+      "We match on more than skills"
+    ],
+    "routes": [
+      "/",
+      "/contact"
+    ]
+  },
+  {
+    "fg": "#027a3b",
+    "bg": "image",
+    "large": true,
+    "ratio": null,
+    "pass": false,
+    "count": 18,
+    "examples": [
+      "together."
+    ],
+    "routes": [
+      "/"
+    ]
+  },
+  {
+    "fg": "#fff6e8",
+    "bg": "#fff6e8",
+    "large": false,
+    "ratio": 1,
+    "pass": false,
+    "count": 42,
+    "examples": [
+      "We will talk it through with you.",
+      "Monday to Friday",
+      "9 am to 5 pm"
+    ],
+    "routes": [
+      "/"
+    ]
+  },
+  {
+    "fg": "#fff6e8",
+    "bg": "#fff6e8",
+    "large": true,
+    "ratio": 1,
+    "pass": false,
+    "count": 7,
+    "examples": [
+      "858-888-9632"
+    ],
+    "routes": [
+      "/"
+    ]
+  },
+  {
+    "fg": "#064d2a",
     "bg": "#f39d2f",
     "large": false,
     "ratio": 4.6,
     "pass": true,
-    "count": 2464,
+    "count": 2429,
     "examples": [
       "Request care",
       "See costs",
@@ -145,16 +187,16 @@
     "large": false,
     "ratio": 5.09,
     "pass": true,
-    "count": 1254,
+    "count": 1207,
     "examples": [
       "Tell us what you need, and we will talk ",
       "Monday to Friday",
       "9 am to 5 pm"
     ],
     "routes": [
-      "/",
       "/services/companionship",
-      "/services/daily-living-support"
+      "/services/daily-living-support",
+      "/services/dementia-care"
     ]
   },
   {
@@ -163,14 +205,14 @@
     "large": true,
     "ratio": 5.09,
     "pass": true,
-    "count": 209,
+    "count": 202,
     "examples": [
       "858-888-9632"
     ],
     "routes": [
-      "/",
       "/services/companionship",
-      "/services/daily-living-support"
+      "/services/daily-living-support",
+      "/services/dementia-care"
     ]
   },
   {
@@ -179,7 +221,7 @@
     "large": false,
     "ratio": 6.55,
     "pass": true,
-    "count": 2126,
+    "count": 2044,
     "examples": [
       "©",
       "HCO",
@@ -197,7 +239,7 @@
     "large": false,
     "ratio": 7.02,
     "pass": true,
-    "count": 2705,
+    "count": 2678,
     "examples": [
       "Conversation, hobbies and a friendly fac",
       "Help with meals, bathing and the everyda",
@@ -215,32 +257,14 @@
     "large": false,
     "ratio": 7.54,
     "pass": true,
-    "count": 184,
+    "count": 62,
     "examples": [
-      "At CareMesa, families and caregivers bot",
-      "How we choose caregivers",
-      "858-888-9632"
+      "858-888-9632",
+      "1",
+      "2"
     ],
     "routes": [
-      "/",
       "/request",
-      "/cost"
-    ]
-  },
-  {
-    "fg": "#064d2a",
-    "bg": "#f3ddb8",
-    "large": true,
-    "ratio": 7.54,
-    "pass": true,
-    "count": 69,
-    "examples": [
-      "Caregivers are our employees",
-      "We match on more than skills",
-      "Caregivers set their own hours and rates"
-    ],
-    "routes": [
-      "/",
       "/cost"
     ]
   },
@@ -250,7 +274,7 @@
     "large": false,
     "ratio": 9.32,
     "pass": true,
-    "count": 5929,
+    "count": 5782,
     "examples": [
       "Services",
       "Caregivers",
@@ -265,32 +289,14 @@
   {
     "fg": "#fff6e8",
     "bg": "#064d2a",
-    "large": true,
-    "ratio": 9.32,
-    "pass": true,
-    "count": 106,
-    "examples": [
-      "A criminal background check",
-      "A TB test",
-      "The right to work"
-    ],
-    "routes": [
-      "/caregivers",
-      "/caregivers/join",
-      "/about"
-    ]
-  },
-  {
-    "fg": "#fff6e8",
-    "bg": "#064d2a",
     "large": false,
     "ratio": 9.32,
     "pass": true,
-    "count": 442,
+    "count": 524,
     "examples": [
+      "A criminal background check",
       "Every caregiver passes a full criminal b",
-      "Caregivers pass a tuberculosis test.",
-      "Every caregiver is eligible to work in t"
+      "A TB test"
     ],
     "routes": [
       "/caregivers",
@@ -304,30 +310,15 @@
     "large": true,
     "ratio": 9.32,
     "pass": true,
-    "count": 8,
+    "count": 65,
     "examples": [
-      "858-888-9632"
-    ],
-    "routes": [
-      "/contact"
-    ]
-  },
-  {
-    "fg": "#064d2a",
-    "bg": "#ffffff",
-    "large": true,
-    "ratio": 9.99,
-    "pass": true,
-    "count": 1038,
-    "examples": [
-      "Companionship",
-      "Daily living support",
-      "Dementia care"
+      "Caregivers are our employees",
+      "We match on more than skills",
+      "Caregivers set their own hours and rates"
     ],
     "routes": [
       "/",
-      "/services/companionship",
-      "/services/daily-living-support"
+      "/contact"
     ]
   },
   {
@@ -336,11 +327,11 @@
     "large": false,
     "ratio": 9.99,
     "pass": true,
-    "count": 4794,
+    "count": 5749,
     "examples": [
+      "Companionship",
       "About",
-      "Can I choose my caregiver?",
-      "Who will come to my home?"
+      "Daily living support"
     ],
     "routes": [
       "/",
@@ -354,11 +345,11 @@
     "large": false,
     "ratio": 11.2,
     "pass": true,
-    "count": 282,
+    "count": 123,
     "examples": [
-      "Every CareMesa caregiver has passed a ba",
-      "Many agencies use contractors. CareMesa ",
-      "You tell us your schedule and budget. We"
+      "Caregivers",
+      "set their own hourly rates.",
+      "Tell us your budget, and we introduce yo"
     ],
     "routes": [
       "/",
@@ -372,7 +363,7 @@
     "large": false,
     "ratio": 13.85,
     "pass": true,
-    "count": 31619,
+    "count": 31093,
     "examples": [
       "Pause animations",
       "In-home care from San Marcos, for famili",
@@ -390,7 +381,7 @@
     "large": false,
     "ratio": 13.85,
     "pass": true,
-    "count": 3188,
+    "count": 3132,
     "examples": [
       "Cookies",
       "We use essential cookies so the site wor",
@@ -408,7 +399,7 @@
     "large": false,
     "ratio": 14.84,
     "pass": true,
-    "count": 1787,
+    "count": 1726,
     "examples": [
       "Conversation and sharing stories",
       "Hobbies and activities you enjoy",

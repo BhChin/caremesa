@@ -9,7 +9,7 @@ export function PreloaderReplay() {
     <button
       type="button"
       onClick={replayPreloader}
-      className="fixed bottom-4 left-4 z-[200] cursor-pointer rounded-full bg-ink/90 px-4 py-2 text-[13px] font-medium text-white/80 shadow-lg hover:bg-ink hover:text-white"
+      className="fixed bottom-4 left-4 z-[200] cursor-pointer rounded-full bg-ink/90 px-4 py-2 text-[14px] font-medium text-white/80 shadow-lg hover:bg-ink hover:text-white"
     >
       Replay preloader
     </button>
