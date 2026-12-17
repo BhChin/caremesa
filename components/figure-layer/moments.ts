@@ -3,14 +3,16 @@
  * frame out. Nothing here keeps state or reads a clock, so every moment runs backward exactly as it
  * runs forward and holds still wherever the visitor stops.
  *
- * In both, the caregiver stands on something the visitor can see (the step line, the top edge of the
- * form card), never leaves it, and fades in and stays whole: they are never cut off by an edge.
+ * In each, the caregiver stands on something the visitor can see (the step line, the top edge of the
+ * form card or the cost band), never leaves it, and fades in and stays whole: they are never cut off
+ * by an edge. The soles of their feet (SOLE) are exactly on it in every frame.
  *
  * What is carried is placed FROM the hand: the pose is worked out first, then the element is put where
  * that pose's hand is. Positions are in page pixels.
  */
 import { S, mixP, walk, type Pose } from "@/components/figure/poses";
-import { FEET, bendFor, bow, clamp, handsTo, lerp, nearHand, seg, type Hand } from "@/components/figure/rig";
+import { bendFor, bow, clamp, handsTo, lerp, nearHand, seg, type Hand } from "@/components/figure/rig";
+import { SOLE } from "@/components/figure/shape";
 
 export type Box = { left: number; right: number; top: number; bottom: number };
 /** An element away from its place. `held`: in the hand, rather than on its way from it. */
@@ -104,7 +106,7 @@ export function walkPath(p: number, c: Curve, tipY: number, sc: number): Frame &
   const front = 1 - seg(Math.abs(at.tx), 0.06, 0.45);
   let pose = mixP(walk(step(at.s, sc)), S.stand, front);
   pose = mixP(pose, S.heart, seg(at.s / Math.max(1, c.total), 0.93, 1));
-  return { pose, x: at.x, y: at.y - FEET * sc, sc, flip: at.tx < 0, alpha: u01(p, 0, 0.04), s: at.s };
+  return { pose, x: at.x, y: at.y - SOLE * sc, sc, flip: at.tx < 0, alpha: u01(p, 0, 0.04), s: at.s };
 }
 
 /* ---------- set the button into the form ---------- */
@@ -120,7 +122,7 @@ export function setButton(p: number, el: HTMLElement, place: Box, card: Box, rad
   const IN = 0.34;
   const BOW = 0.44;
   const DOWN = 0.7;
-  const y = card.top - FEET * sc;
+  const y = card.top - SOLE * sc;
   const corner = card.right - radius - HALF * sc;
   const gx = place.right - 6;
   const gy = (place.top + place.bottom) / 2;
@@ -152,4 +154,25 @@ export function setButton(p: number, el: HTMLElement, place: Box, card: Box, rad
   }
   const s = stroll(u01(p, DOWN, 0.94), stop, corner, sc);
   return { pose: p > 0.94 ? mixP(S.side, S.stand, seg(p, 0.94, 1)) : s.pose, x: s.x, y, sc, flip: false, alpha };
+}
+
+/* ---------- arrive: walk in along an edge and stand ---------- */
+
+/** Where a caregiver stands at the right end of a box's top edge: clear of its rounded corner. */
+export const cornerX = (box: Box, radius: number, sc: number) => box.right - radius - HALF * sc;
+
+/**
+ * The caregiver fades in on the box's top edge a short way in from where they will stand, walks along
+ * it to the right end (clear of the rounded corner) and turns to face the visitor, standing. One
+ * continuous move: the walk eases in and out, the turn blends through the poses. Used for the cost
+ * band, and for the form card where it has no room beside the text to set its button (under 1024px).
+ * `walk` (px) is how far in they start: less where text close above leaves room only at the corner.
+ */
+export function arrive(p: number, box: Box, radius: number, sc: number, walk = 260): Frame {
+  const y = box.top - SOLE * sc;
+  const x1 = cornerX(box, radius, sc);
+  const x0 = Math.max(box.left + radius + HALF * sc, x1 - Math.min(walk, 0.45 * (box.right - box.left)));
+  const s = stroll(u01(p, 0, 0.8), x0, x1, sc);
+  const turn = seg(p, 0.84, 1);
+  return { pose: turn > 0 ? mixP(S.side, S.stand, turn) : s.pose, x: s.x, y, sc, flip: false, alpha: u01(p, 0, 0.1) };
 }

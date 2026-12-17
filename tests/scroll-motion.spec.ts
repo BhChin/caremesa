@@ -116,9 +116,9 @@ test("keyboard focus snaps its section to its final state", async ({ page }, inf
   await fresh(page);
   await page.goto("/");
   await page.waitForTimeout(1000);
-  // Part way into the cost block's entrance.
+  // Part way into the cost band's entrance (its facts rising).
   await page.evaluate(() => {
-    const el = document.querySelector<HTMLElement>(".cost-brief")!;
+    const el = document.querySelector<HTMLElement>(".cost-band")!;
     window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.92, behavior: "instant" });
   });
   await page.waitForTimeout(1000);

@@ -220,11 +220,9 @@ function build({ entrance }: { entrance: boolean }) {
     }
   }
 
-  /* ---------- home: cost in brief ---------- */
-  const cost = $(".cost-brief");
-  if (cost && wide) {
-    add({ trigger: cost, start: "top bottom", end: "top 70%", kind: "enter", targets: [cost], tl: tl().fromTo(cost, { y: 40 }, { y: 0, ease: EASE.enter, duration: 1 }) });
-  }
+  /* ---------- home: cost in brief ----------
+     The band no longer slides up as it enters (the figure pass): a caregiver walks along its top edge,
+     and their feet stay on that edge only while the band holds still. */
   for (const u of $$('[data-bm="underline"]')) {
     const stroke = $<SVGElement>(".brush-u-stroke", u);
     if (!stroke) continue;

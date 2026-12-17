@@ -8,9 +8,11 @@
  * - The range is at least 70% of the screen height and at least RANGE_PX, so on a normal screen it
  *   ends with the element near the top rather than at 35%. A track may set its own (`range`). Near the
  *   foot of the page it ends where the page stops scrolling, so every track can reach 1.
- * - Fully reversible, no timers. The drawn value follows the scroll exactly the way GSAP's
- *   `scrub: SCRUB` does (lib/motion.ts): every change of the scroll starts a power3.out catch-up of
- *   SCRUB seconds from wherever the drawn value is. Stopping holds that exact moment.
+ * - Fully reversible, no timers. The drawn value follows the scroll once per animation frame, 0.12 of
+ *   the way per 60 fps frame, frame-rate independent (lib/follow.ts): the same easing as the hero's
+ *   caregiver and the pins. A wheel tick is a glide that settles without overshoot. (Before the figure
+ *   pass every scroll change restarted a power3.out catch-up at its fastest, so each wheel tick began
+ *   with a surge.) Stopping holds that exact moment.
  * - On screen at the very top of the page: there is no scroll to drive it in, so it is simply in
  *   place, always.
  * - Settled: keyboard focus inside it, Tab, an anchor, find-in-page, the back button or a reload part way down
@@ -27,7 +29,7 @@
  * Client only. Nothing runs with motion off: its users remove their tracks.
  */
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { SCRUB } from "@/lib/motion";
+import { follow } from "@/lib/follow";
 
 export type Range = {
   /** Where the element's top is when progress is 0, as a share of the screen height from the top. */
@@ -60,7 +62,7 @@ export type Live = Track & {
   /** The cached page position and height. */
   pageTop: number;
   height: number;
-  /** The scrub in progress: from `from` to `to`, started at `t0`. */
+  /** Where the drawn value is heading (`to`); `from` and `t0` are kept for the tests' reads. */
   from: number;
   to: number;
   t0: number;
@@ -69,8 +71,6 @@ export type Live = Track & {
 export const START = 0.85;
 const MIN_SCREENS = 0.7;
 const RANGE_PX = 620;
-const SCRUB_MS = SCRUB * 1000;
-const scrubEase = gsap.parseEase("power3.out");
 const FLING = 0.4;
 const FLING_MS = 200;
 export const FADE_MS = 150;
@@ -209,17 +209,12 @@ function tick() {
       }
     } else {
       t.fade = Math.min(1, t.fade + dt / FADE_MS);
-      // The scrub: a new scroll position restarts the catch-up from where the drawn value is.
       if (raw !== t.to) {
         t.from = t.p;
         t.to = raw;
-        // Started a frame ago, as a GSAP scrub tween would be by its first render: restarted at `now`,
-        // a scroll that changes every frame would never move the drawn value at all.
-        t.t0 = now - dt;
+        t.t0 = now;
       }
-      const k = Math.min(1, (now - t.t0) / SCRUB_MS);
-      t.p = k >= 1 ? t.to : t.from + (t.to - t.from) * scrubEase(k);
-      if (Math.abs(t.to - t.p) < 0.0005) t.p = t.to;
+      t.p = follow(t.p, t.to, dt);
     }
     t.draw(t.p, t);
   });

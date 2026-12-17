@@ -10,17 +10,24 @@
  *                 4px up while carried.
  *   0.40 to 0.55  she sets it down: the tilt eases to 0 and it settles the 4px; her hands let go; the
  *                 sill draws under it, left to right.
- *   0.55 to 0.75  she reaches up and nudges the frame level (one small touch), then carries the pot
- *                 behind the window to the sill's right end, sets it there, and walks back. While her
- *                 body is in line with the window she is behind it, so she never crosses the film,
- *                 its marker or its pause button.
- *   0.75 to 1.00  she turns to the film and sits on the sill's left end, settled.
+ *   0.55 to 0.89  she reaches up and nudges the frame level (one small touch), then carries the pot
+ *                 along the window to the sill's right end, sets it there, and walks back. She walks
+ *                 in front of the film the whole way (the owner's call, after the figure pass).
+ *   0.89 to 0.91  she turns to the film.
+ *   from SIT_AT   she sits on the sill's left end: a timed move of SIT_MS, eased in and out, that
+ *                 pins.ts plays forward when progress passes SIT_AT and backward when it goes back
+ *                 under it (the `sit` argument of `scene`, 0 to 1).
+ *
+ * Every walk is given enough of the scroll that she covers at most about 5px for each pixel scrolled
+ * (the figure pass: before it, the walk to the pot and back covered 500px in 55 to 75px of scroll, so
+ * one mouse-wheel tick moved her up to 100px in a frame). Standing and walking, the soles of her feet
+ * are on the sill's top; seated, her legs hang over its end.
  *
  * Positions are in the stage's pixels. Figure units are the rig's (a standing figure is 487 tall).
  */
 import { S, mixP, walk, type Pose } from "@/components/figure/poses";
 import { bendFor, bow, clamp, handsTo, lerp, type Hand } from "@/components/figure/rig";
-import { FAR, HEAD_R, PARTS, shape, type Part } from "@/components/figure/shape";
+import { FAR, HEAD_R, PARTS, SOLE, shape, type Part } from "@/components/figure/shape";
 import { C } from "@/lib/brand";
 import { ease } from "@/lib/motion";
 import { FIG_AT } from "./HeroDecor";
@@ -33,11 +40,25 @@ const LIFT = 4;
 const NUDGE = 0.5;
 /** Her steps are longer than the rig's natural stride, so the legs stay calm. */
 const STRIDE = 1.7;
-/** Half her width, in figure units: what must clear the window's edge for her to be in front of it. */
-const HALF = 50;
+/** Where she sits down (progress), and how long sitting down (or getting up) takes, ms. */
+export const SIT_AT = 0.92;
+export const SIT_MS = 500;
+/** The phases after the touch (see the top of this file). */
+const T = { pot: 0.61, potEnd: 0.72, place: 0.76, back: 0.78, backEnd: 0.89, face: 0.91 } as const;
+
+/**
+ * Facing us, 0 to 1, through a turn of progress k (0 to 1): a plateau in the middle, so the frame
+ * where she flips to face the other way shows her square on, and the flip is never seen.
+ */
+const facingIn = (k: number) => Math.min(1, 1.25 * (1 - Math.abs(k * 2 - 1)));
 
 const span = (v: number, a: number, b: number) => clamp((v - a) / (b - a), 0, 1);
 const io = (v: number, a: number, b: number) => ease.inOut(span(v, a, b));
+/**
+ * A sine in-out, for the window's travel only. Its fastest point is 1.57 times its average speed
+ * (the site's inOut curve peaks near 2.9 times), which keeps her walk, tied to that travel, calm.
+ */
+const glide = (v: number, a: number, b: number) => (1 - Math.cos(Math.PI * span(v, a, b))) / 2;
 
 /** Measured on every refresh, with nothing transformed. */
 export type HeroGeo = {
@@ -97,7 +118,7 @@ export type Scene = { win: Win; fig: FigFrame; sill: number };
 
 /** The window at p. */
 export function windowAt(p: number, g: HeroGeo): Win {
-  const e = io(p, 0, 0.4);
+  const e = glide(p, 0, 0.4);
   const down = io(p, 0.4, 0.55);
   const nudge = NUDGE * Math.sin(Math.PI * span(p, 0.572, 0.6));
   const tilt = TILT * io(p, 0.04, 0.24) * (1 - down) + nudge;
@@ -136,13 +157,16 @@ const phase = (x: number, u: number) => (x / (u * 124 * STRIDE)) * Math.PI;
 const POT_IN = 34;
 const POT_GRIP = 42;
 
-export function scene(p: number, g: HeroGeo): Scene {
+/** `sit`: how far she has sat down (0 to 1, eased), from pins.ts's timed move. */
+export function scene(p: number, g: HeroGeo, sit = p >= SIT_AT ? 1 : 0): Scene {
   const win = windowAt(p, g);
   const u = g.u;
   const B = g.Y + g.h;
   // Her origin at rest, against the window's final lower left corner: she sits here at the end.
   const restX = g.X + FIG_AT.dx * u;
-  const groundY = B + 2 + FIG_AT.dy * u;
+  const seatY = B + 2 + FIG_AT.dy * u;
+  // Standing and walking: the soles of her feet on the sill's top (the sill starts 1px above B).
+  const groundY = B - 1 - SOLE * u;
   // Behind the window's right part, at the pot's end of the sill.
   const potX = g.X + g.w + g.sillOut - POT_IN * u;
   const potY = B + 1;
@@ -151,7 +175,6 @@ export function scene(p: number, g: HeroGeo): Scene {
   let x = restX;
   let pose: Pose = S.side;
   let flip = false;
-  let behind = false;
   let pot = { x: potX, y: potY, held: false, alpha: 0 };
   const hold = (a: Pose, fx: number, fl: boolean) => {
     const hx = fx + (fl ? -1 : 1) * a[14] * u;
@@ -169,62 +192,63 @@ export function scene(p: number, g: HeroGeo): Scene {
     const near = turn(win, win.left, bottom - 78);
     const far = turn(win, win.left, bottom - 44);
     pose = grip > 0 ? handsTo(base, units(far[0], far[1], x, groundY, u), units(near[0], near[1], x, groundY, u), grip) : base;
-  } else if (p < 0.61) {
+  } else if (p < T.pot) {
     // The touch: reach up the frame's edge, one small nudge, and back.
     const r = Math.sin(Math.PI * span(p, 0.555, 0.605));
     const a = mixP(S.side, S.reach, r * 0.6);
     const edge = units(g.X + 4, B - 92, x, groundY, u);
     pose = handsTo(a, null, edge, r);
     if (p > 0.6) pot = hold(pose, x, false);
-  } else if (p < 0.665) {
-    // To the pot's end, behind the window, the pot in her near hand.
-    const k = io(p, 0.61, 0.665);
+  } else if (p < T.potEnd) {
+    // To the pot's end, in front of the window, the pot in her near hand.
+    // The sine glide: its fastest is 1.57 times its average speed (the cubic in-out's is 2.9).
+    const k = glide(p, T.pot, T.potEnd);
     x = lerp(restX, farX, k);
     const w = walk(phase(x, u), true);
-    const still = Math.max(1 - span(p, 0.61, 0.62), span(p, 0.655, 0.665));
+    const still = Math.max(1 - span(p, T.pot, T.pot + 0.012), span(p, T.potEnd - 0.012, T.potEnd));
     pose = still > 0 ? mixP(w, S.side, still) : w;
     pot = hold(pose, x, false);
-  } else if (p < 0.7) {
+  } else if (p < T.place) {
     // Sets the pot down on the sill's end, reaching out past the window's edge.
     x = farX;
-    const k = Math.sin(Math.PI * span(p, 0.665, 0.7));
+    const k = Math.sin(Math.PI * span(p, T.potEnd, T.place));
     const grip: Hand = units(potX, potY - POT_GRIP * u, x, groundY, u);
     const bent = bow(S.side, bendFor(grip) * k);
     pose = handsTo(bent, null, grip, k);
-    const placed = p >= 0.6825;
+    const placed = p >= (T.potEnd + T.place) / 2;
     pot = placed ? { x: potX, y: potY, held: false, alpha: 1 } : hold(pose, x, false);
-  } else if (p < 0.76) {
+  } else if (p < T.backEnd) {
     // Turns (through facing us, so the turn never jumps) and walks back to the sill's left end.
-    const turnK = span(p, 0.7, 0.712);
-    const back = io(p, 0.712, 0.752);
+    const turnK = span(p, T.place, T.back);
+    const back = glide(p, T.back, T.backEnd);
     x = lerp(farX, restX, back);
     flip = turnK >= 0.5;
-    const facing = 1 - Math.abs(turnK * 2 - 1);
     const w = walk(phase(x, u));
-    const still = Math.max(1 - span(p, 0.712, 0.72), span(p, 0.745, 0.752));
+    const still = Math.max(1 - span(p, T.back, T.back + 0.012), span(p, T.backEnd - 0.012, T.backEnd));
     const walking = still > 0 ? mixP(w, S.side, still) : w;
-    pose = turnK < 1 ? mixP(S.side, S.stand, facing) : walking;
+    pose = turnK < 1 ? mixP(S.side, S.stand, facingIn(turnK)) : walking;
     pot = { x: potX, y: potY, held: false, alpha: 1 };
   } else {
-    // Turns to the film, and sits on the sill's end.
-    const turnK = span(p, 0.76, 0.78);
+    // Turns to the film, standing on the sill's left end.
+    const turnK = span(p, T.backEnd, T.face);
     flip = turnK < 0.5;
-    const facing = 1 - Math.abs(turnK * 2 - 1);
-    pose = turnK < 1 ? mixP(S.side, S.stand, facing) : mixP(S.side, S.sit, io(p, 0.79, 0.9));
+    pose = turnK < 1 ? mixP(S.side, S.stand, facingIn(turnK)) : S.side;
     pot = { x: potX, y: potY, held: false, alpha: 1 };
   }
 
-  if (p >= 0.61 && p < 0.76) {
-    // Behind the window while any of her is in line with it (the pot included).
-    const reach = Math.max(HALF, (flip ? -pose[14] : pose[14]) + (pot.held ? 34 : 0));
-    const front = flip ? x - HALF * u : x + reach * u;
-    const backEdge = flip ? x + HALF * u : x - HALF * u;
-    behind = flip ? backEdge > g.X : front > g.X;
+
+  // Sitting down (or getting up): her legs fold over the sill's end as her seat comes down onto it.
+  let y = groundY;
+  if (sit > 0) {
+    pose = mixP(pose, S.sit, sit);
+    x = lerp(x, restX, sit);
+    y = lerp(groundY, seatY, sit);
+    if (sit > 0.5) flip = false;
   }
 
   return {
     win,
-    fig: { x, y: groundY, pose, flip, alpha: span(p, 0.15, 0.3), behind, pot },
+    fig: { x, y, pose, flip, alpha: span(p, 0.15, 0.3), behind: false, pot },
     sill: span(p, 0.42, 0.55),
   };
 }
@@ -354,6 +378,8 @@ export class FigureView {
       this.last = a;
     }
     this.g.setAttribute("transform", f.flip ? "scale(-1 1)" : "");
+    // For the figure pass's recordings only (scripts/figure-pass): the joints, when a recorder asks.
+    if ((window as { __figProbe?: boolean }).__figProbe) this.g.dataset.pose = a.map((v) => v.toFixed(2)).join(",");
     this.svg.style.transform = `translate3d(${(f.x - this.rest.x).toFixed(2)}px, ${(f.y - this.rest.y).toFixed(2)}px, 0)`;
     const z = f.behind ? "0" : "";
     this.box.style.zIndex = z;

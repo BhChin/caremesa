@@ -18,6 +18,10 @@ export const HEAD_R = 42;
 export const SHADOW = { rx: 92, ry: 13, opacity: 0.16 } as const;
 /** The head is drawn this far above the pose's head point. */
 export const HEAD_LIFT = 16;
+/** Half the hip width of a figure facing us (poses.ts "stand"): the far foot points fully outward there. */
+const FRONT_HW = 19;
+/** The underside of the feet, in figure units: what rests on a line or an edge. */
+export const SOLE = 227;
 
 const foot = (fx: number, fy: number, dir: number) => brush([fx, fy], [fx + dir * 15, fy + 2], [fx + dir * 32, fy + 3], 25, 20);
 
@@ -27,8 +31,9 @@ export function shape(a: Pose): Record<Part, string> & { hx: number; hy: number 
   const sw = a[6];
   const hw = a[7];
   const mid = [(s[0] + p[0]) / 2, (s[1] + p[1]) / 2] as const;
-  // feet: outward when facing us (hip width), forward in profile
-  const dl = hw ? -1 : 1;
+  // Feet: forward in profile, outward when facing us (hip width). The far foot turns between the two
+  // through pointing at the viewer (foreshortened to a round toe), never flipping in one frame.
+  const dl = Math.cos(Math.PI * Math.min(1, hw / FRONT_HW));
   return {
     torso: brush(s, mid, p, 100, 84),
     // slightly fuller at the hand

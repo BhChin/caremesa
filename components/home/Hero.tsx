@@ -4,18 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getState as preloaderState, subscribe as onPreloader } from "@/components/brand/preloader-store";
 import { gsap } from "@/lib/gsap";
-import { DUR, EASE, STAGGER, sec } from "@/lib/motion";
+import { DUR, EASE, sec } from "@/lib/motion";
 import { motionAllowed, subscribeMotion, useMotionAllowed } from "@/lib/motion-pref";
 import { PHONE } from "@/lib/site";
 import { HeroDay } from "./HeroDay";
 import { HeroDecor } from "./HeroDecor";
 import { HeroMedia } from "./HeroMedia";
-
-/**
- * The cream curve the video ends in: one brush-like arc, low under the copy on the left, sweeping up
- * to the right like one of the logo's arms. Drawn in a 1440 x 120 box stretched to the hero's width.
- */
-const CURVE = "M0 120V104C260 102 520 96 780 80C1010 66 1230 40 1440 0V120Z";
 
 /**
  * Home hero. Two layouts, one markup:
@@ -24,8 +18,8 @@ const CURVE = "M0 120V104C260 102 520 96 780 80C1010 66 1230 40 1440 0V120Z";
  *   900px). The film sits in a window with an arched top beside the headline (under it on phones), on
  *   a green sill, with the orange pot on the sill's right end and the caregiver sitting on its left end.
  * - The film (900px and up, with script and motion on: html.cm-js, set before the first paint). The
- *   film is full-bleed from the top of the page to 86vh, the floating header over it, the copy bottom
- *   left over a scrim, the bottom edge a cream curve. Scrolling then hands it over (pinned): one
+ *   film is full-bleed from the top of the page to the bottom of the screen, the floating header over it, the copy bottom
+ *   left over a scrim, the bottom edge straight. Scrolling then hands it over (pinned): one
  *   caregiver carries the film into its window beside the partnership headline, sets it on the sill,
  *   levels it, places the pot and sits (components/motion/pins.ts).
  *
@@ -36,7 +30,7 @@ const CURVE = "M0 120V104C260 102 520 96 780 80C1010 66 1230 40 1440 0V120Z";
  * page has loaded, and is never requested with reduced motion or "Pause animations".
  *
  * Everything is in place in the server markup and painted from the first frame. Film first: after the
- * preloader's exit (or at once on a repeat visit) the video settles and the curve rises for 900ms
+ * preloader's exit (or at once on a repeat visit) the video settles for 700ms (DUR.slow)
  * with nothing over the picture, then the headline's lines rise out of their masks, then the lede, the
  * actions and the marker. Only transform and opacity of pieces marked data-enter move. Skipped with
  * motion off, finished at once by focus, Tab or the video being paused.
@@ -65,15 +59,14 @@ export function Hero() {
     if (!el || !motionAllowed() || window.scrollY > 40) return;
     const q = (s: string) => Array.from(el.querySelectorAll<HTMLElement | SVGElement>(`[data-enter="${s}"]`));
     const tl = gsap.timeline({ paused: true, defaults: { ease: EASE.enter } });
-    // Film first: the video settles from 1.06 to 1 while the cream curve rises into place, 900ms with
-    // nothing over the picture.
+    // Film first: the video settles from 1.06 to 1, 700ms with nothing over the picture.
     tl.fromTo(q("media"), { scale: 1.06 }, { scale: 1, duration: FILM_FIRST }, 0);
-    tl.fromTo(q("curve"), { yPercent: 100 }, { yPercent: 0, duration: FILM_FIRST, ease: EASE.move }, 0);
-    // Then the headline's lines rise out of their masks (never faded), then the lede out of its own.
-    tl.fromTo(q("line"), { yPercent: 140 }, { yPercent: 0, duration: 0.7, stagger: STAGGER }, FILM_FIRST);
-    tl.fromTo(q("lede"), { yPercent: 140 }, { yPercent: 0, duration: 0.7 }, FILM_FIRST + 0.25);
-    // Then the button, the phone link and the marker.
-    tl.fromTo(q("after"), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: STAGGER }, FILM_FIRST + 0.4);
+    // The copy comes in at once with the film (the owner found the 900ms wait too slow, and the mask
+    // rise clipped the script accent): a short fade up, headline, lede, then the button and phone link.
+    const COPY = 0.1;
+    tl.fromTo(q("line"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: sec(DUR.base), stagger: 0.08 }, COPY);
+    tl.fromTo(q("lede"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: sec(DUR.base) }, COPY + 0.15);
+    tl.fromTo(q("after"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06 }, COPY + 0.25);
     // At the end every piece is left with no inline style at all: simply in place.
     tl.add(() => gsap.set(el.querySelectorAll("[data-enter]"), { clearProps: "all" }));
 
@@ -121,9 +114,6 @@ export function Hero() {
               </div>
             </div>
             <div className="vhero-scrim" aria-hidden="true" />
-            <svg className="vhero-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-enter="curve">
-              <path d={CURVE} />
-            </svg>
           </div>
           <HeroDecor />
         </div>
@@ -132,12 +122,7 @@ export function Hero() {
           <h1 id="hero-title" className="display vhero-title">
             <span className="rise-mask">
               <span className="inline-block" data-enter="line">
-                Care,
-              </span>
-            </span>{" "}
-            <span className="rise-mask">
-              <span className="inline-block" data-enter="line">
-                designed
+                Care, designed
               </span>
             </span>{" "}
             <span className="rise-mask vhero-accent">

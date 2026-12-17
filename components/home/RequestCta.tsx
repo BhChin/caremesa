@@ -25,6 +25,10 @@ export function RequestCta({ afterId }: { afterId: string }) {
     // The marker's place on the page, read on resize and when the page's height changes, never per scroll.
     let at = 0;
     const measure = () => {
+      // The page keeps room for the bar on phones, shown or not, so nothing jumps when it slides in.
+      const b = bar.current;
+      if (b && getComputedStyle(b).display !== "none") document.documentElement.style.setProperty("--bar-room", `${b.offsetHeight}px`);
+      else document.documentElement.style.removeProperty("--bar-room");
       at = marker.getBoundingClientRect().top + window.scrollY;
     };
     const check = () => {
@@ -49,6 +53,7 @@ export function RequestCta({ afterId }: { afterId: string }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf.current);
+      document.documentElement.style.removeProperty("--bar-room");
     };
   }, [afterId]);
 
@@ -76,7 +81,7 @@ export function RequestCta({ afterId }: { afterId: string }) {
     <aside aria-label="Quick request">
       <div
         ref={bar}
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-deep/20 bg-cream/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-deep/20 bg-cream/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-(--dur-base) ease-(--ease-in-out) md:hidden ${
           show ? "translate-y-0" : "pointer-events-none translate-y-full"
         }`}
         aria-hidden={!show}

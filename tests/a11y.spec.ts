@@ -341,7 +341,8 @@ test("reduced motion: background still, no smooth scrolling, no figure, still ax
     await page.waitForTimeout(300);
     await expect(page.locator("html")).not.toHaveClass(/\blenis\b/);
     await expect(page.locator("html")).toHaveClass(/cm-still/);
-    await expect(page.locator(".figure-layer")).toBeHidden();
+    // No live figure: only the still caregivers standing on the cost band and the form card.
+    expect(await page.locator(".figure-layer > g[data-fig-of]").evaluateAll((gs) => gs.filter((g) => (g as SVGGElement).style.display !== "none").map((g) => (g as SVGGElement).dataset.figOf!.split("#")[0]).filter((t) => t !== "standOn" && t !== "setButton"))).toEqual([]);
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations, summarize(result.violations)).toEqual([]);
   }

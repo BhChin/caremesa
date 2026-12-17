@@ -36,8 +36,9 @@ test("budget: two pins on home, each 150vh at most, a skip link before each", as
   expect(m.hand).toBeLessThanOrEqual(1.5 * m.vh + 1);
   expect(m.track).toBeLessThanOrEqual(1.5 * m.vh + 1);
   // The two pins; besides them only things held while their own box scrolls by, adding no scroll:
-  // the four partnership cards (a stack) and the cost summary beside the questions.
-  expect(m.sticky.sort()).toEqual(["point-card", "point-card", "point-card", "point-card", "section", "svc-stage", "vhero-stage"]);
+  // the four partnership cards (a stack). (The cost summary no longer sits beside the questions: it is a
+  // band above them since the figure pass.)
+  expect(m.sticky.sort()).toEqual(["point-card", "point-card", "point-card", "point-card", "svc-stage", "vhero-stage"]);
   const skips = page.locator("main a.skip-link", { hasText: "Skip this section" });
   await expect(skips).toHaveCount(2);
   expect(await skips.nth(0).evaluate((a) => a.nextElementSibling?.id)).toBe("hero");
@@ -64,7 +65,8 @@ test("hand-off: the film lands in the window beside the headline and leaves with
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForTimeout(1500);
-  const S = await page.locator(".vhero-stage").evaluate((e) => (e as HTMLElement).offsetHeight);
+  // The pin's length: what the hero is taller than its stage by.
+  const S = await page.evaluate(() => document.getElementById("hero")!.offsetHeight - document.querySelector<HTMLElement>(".vhero-stage")!.offsetHeight);
   const at = async (y: number) => {
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
     await page.waitForTimeout(250);
@@ -75,11 +77,16 @@ test("hand-off: the film lands in the window beside the headline and leaves with
     });
   };
   const end = await at(S);
-  // The window: 16px corners, in the slot (46% of the content), vertically centered below the header.
+  // The window: arched, in the slot (about 42% of the content). The group (the window, the sill and the
+  // seated caregiver's feet under it) is centered below the header, with 64px or more above and below.
   expect(end.clip).toMatch(/round/);
-  expect(end.slot.width).toBeGreaterThan(1240 * 0.45);
+  expect(end.slot.width).toBeGreaterThan(1240 * 0.4);
   expect(end.slot.left).toBeGreaterThan(1440 / 2);
-  expect(Math.abs(end.slot.top + end.slot.height / 2 - (92 + (900 - 92) / 2))).toBeLessThan(4);
+  const feet = 2 + (96 * Math.min(190, end.slot.width * 0.3647)) / 487;
+  const above = end.slot.top - 92;
+  const below = 900 - (end.slot.bottom + feet);
+  expect(Math.abs(above - below)).toBeLessThan(4);
+  expect(Math.min(above, below)).toBeGreaterThanOrEqual(63);
   // The film covers the slot, the marker is inside it, the copy has gone, the headline is on the left.
   expect(end.frame.left).toBeLessThanOrEqual(end.slot.left + 1);
   expect(end.frame.right).toBeGreaterThanOrEqual(end.slot.right - 1);

@@ -101,6 +101,7 @@ test.describe("content is in place without the figure", () => {
 
 const LINE = ".steps-line";
 const CARD = ".callback-card";
+const BAND = ".cost-band";
 
 test("the path's walk follows the scroll forward and backward, and holds where it stops", async ({ page }) => {
   await fresh(page);
@@ -132,8 +133,8 @@ test("the path's walk follows the scroll forward and backward, and holds where i
  * or text, and what they carry is in their hand.
  */
 /* The path's caregiver stands on its tip (data-fig-tip, page px), which is never below the middle of the screen. */
-const STANDS_ON: Record<string, string> = { [LINE]: LINE, [CARD]: CARD };
-for (const [route, sel] of [["/", LINE], ["/", CARD], ["/services/dementia-care", CARD]] as const) {
+const STANDS_ON: Record<string, string> = { [LINE]: LINE, [CARD]: CARD, [BAND]: BAND };
+for (const [route, sel] of [["/", LINE], ["/", CARD], ["/", BAND], ["/services/dementia-care", CARD]] as const) {
   test(`figure rules: ${sel} on ${route}`, async ({ page }, info) => {
     test.setTimeout(180_000);
     await fresh(page);
@@ -189,9 +190,8 @@ for (const [route, sel] of [["/", LINE], ["/", CARD], ["/services/dementia-care"
         expect(r.hits, where).toEqual([]);
         expect(r.hand, where).toBeLessThanOrEqual(6);
       }
-      // On phones the closing block has no room for one: it is left out.
-      if (phone && sel === CARD) expect(shown).toBe(0);
-      else expect(shown).toBeGreaterThan(8);
+      // Every size, phones too: on phones the form card's caregiver walks in and stands on its corner.
+      expect(shown).toBeGreaterThan(8);
     }
   });
 }
@@ -266,8 +266,16 @@ test("resize: nothing replays, the moment is where the scroll is", async ({ page
   expect(Math.abs(p - want)).toBeLessThan(0.02);
 });
 
+/** The still caregivers that stand on an edge with motion off (the cost band, the form card). */
+const stills = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<SVGGElement>(".figure-layer > g[data-fig-of]")]
+      .filter((g) => g.style.display !== "none")
+      .map((g) => `${g.dataset.figOf!.split("#")[0]} ${g.querySelector("g")!.getAttribute("transform")}`)
+      .sort(),
+  );
 for (const mode of ["reduced motion", "Pause animations"] as const) {
-  test(`${mode}: no figure, nothing displaced`, async ({ page }) => {
+  test(`${mode}: no live figure, nothing displaced`, async ({ page }) => {
     await fresh(page);
     if (mode === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
@@ -284,10 +292,13 @@ for (const mode of ["reduced motion", "Pause animations"] as const) {
       await page.goto("/");
       await expect(page.getByRole("button", { name: "Play animations" }).first()).toBeVisible();
     }
-    await expect(page.locator(".figure-layer")).toBeHidden();
+    // Only the still caregivers on the cost band and the form card, in their final place: scrolling
+    // moves none of them.
+    const still = await stills(page);
+    expect(still.every((s) => /^(standOn|setButton) /.test(s))).toBe(true);
     await drive(page, 1e6, 4000);
     expect(await displaced(page)).toEqual([]);
-    expect(await figures(page)).toEqual([]);
+    expect(await stills(page)).toEqual(still);
     expect(await page.locator("[data-fig-p], [data-bm-p]").count()).toBe(0);
   });
 }
@@ -311,14 +322,15 @@ test("request flow: the caregiver walks to the next step and stops, clear of tex
  * Which live moments each page has, scrolled top to bottom and back. No sideways scrolling, nobody
  * over text at the bottom, nothing left displaced at the bottom, and no console errors.
  */
-const expected = (route: string, phone: boolean): string[] => {
-  if (route === "/") return phone ? ["walkPath"] : ["setButton", "walkPath"];
-  if (route.startsWith("/services/") && !phone) return ["setButton"];
+/** The same at every size: the contact card arrives on phones, sets down at 1024 and up. */
+const expected = (route: string): string[] => {
+  if (route === "/") return ["setButton", "standOn", "walkPath"];
+  if (route.startsWith("/services/")) return ["setButton"];
   if (route === "/request") return ["walkSteps"];
   return [];
 };
 for (const route of ROUTES) {
-  test(`live moments: ${route}`, async ({ page }, info) => {
+  test(`live moments: ${route}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await fresh(page);
@@ -346,7 +358,7 @@ for (const route of ROUTES) {
       const w = window as unknown as { __jobs: Set<string>; __wide: number };
       return { jobs: [...w.__jobs].map((j) => j.split("#")[0]).sort(), wide: w.__wide };
     });
-    expect(seen.jobs).toEqual(expected(route, info.project.name === "mobile"));
+    expect(seen.jobs).toEqual(expected(route));
     expect(seen.wide).toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
   });

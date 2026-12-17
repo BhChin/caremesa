@@ -1,0 +1,54 @@
+{
+  "1440-hero": {
+    "range": [
+      0,
+      1550
+    ],
+    "pictures": 17,
+    "down": {
+      "vhero-fig": {
+        "frames": 716,
+        "travelPx": 2431.1,
+        "maxStepPx": 101.07,
+        "maxStepShare": 0.0416,
+        "medianStepPx": 2,
+        "p95StepPx": 10.13,
+        "maxPoseChangeUnits": 118.23,
+        "shapeChanges": 4,
+        "minOpacity": 0,
+        "fadeDips": 0,
+        "xRange": [
+          "294",
+          "1334"
+        ],
+        "yRange": [
+          "485",
+          "742"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 416,
+        "travelPx": 2435.7,
+        "maxStepPx": 115.38,
+        "maxStepShare": 0.0474,
+        "medianStepPx": 3.68,
+        "p95StepPx": 18.06,
+        "maxPoseChangeUnits": 98.5,
+        "shapeChanges": 5,
+        "minOpacity": 0,
+        "fadeDips": 0,
+        "xRange": [
+          "289",
+          "1334"
+        ],
+        "yRange": [
+          "485",
+          "742"
+        ]
+      }
+    }
+  },
+  "1440-errors": []
+}

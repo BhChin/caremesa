@@ -6,11 +6,15 @@
  * progress: it runs backward when the visitor scrolls back up, and holds still when they stop. Only
  * the walker on the request form's progress bar follows time: it answers the visitor's own Next and Back.
  *
- * Moments: home has two, a service page one, /request one. See jobs.ts.
+ * Moments: home has three (the path, the cost band, the form card), a service page one, /request one.
+ * See jobs.ts. Every scroll moment follows the scroll through the clock's eased value (lib/follow.ts),
+ * the same easing as the hero's caregiver, and blends its poses joint by joint (one SVG per caregiver,
+ * its parts redrawn from the pose's joints every frame: components/figure/shape.ts).
  *
  * Rules:
- * 1. Content is in place by default: the server markup has no transforms, and with motion off this
- *    layer does nothing at all.
+ * 1. Content is in place by default: the server markup has no transforms. With motion off (reduced
+ *    motion, "Pause animations") the caregivers that stand on an edge (the cost band, the form card)
+ *    are drawn once, still, in their final pose; nothing moves.
  * 2. Focus, Tab, anchors, find-in-page and the back button put a moment at its end at once (the clock
  *    does this). Flung past, the caregiver and whatever is carried fade out together, jump to where
  *    the scroll is, and fade back in there.
@@ -23,10 +27,10 @@ import { DUR, ease } from "@/lib/motion";
 import { STILL_CLASS, motionAllowed, subscribeMotion } from "@/lib/motion-pref";
 import { FADE_MS, addTrack, invalidate, layoutStamp, onFrame, pageBox, removeTrack, viewport, type Live, type Range } from "@/lib/scroll-clock";
 import { S, mixP, walk, type Pose } from "@/components/figure/poses";
-import { FAR, HEAD_R, PARTS, SHADOW, placeAttr, shape, type FigureColors, type Part } from "@/components/figure/shape";
-import { FEET, clamp, lerp, phase, seg } from "@/components/figure/rig";
+import { FAR, HEAD_R, PARTS, SHADOW, SOLE, placeAttr, shape, type FigureColors, type Part } from "@/components/figure/shape";
+import { FEET, lerp, phase, seg } from "@/components/figure/rig";
 import { attachLayer, type Job } from "./jobs";
-import { POSE_H, curvePath, makeCurve, setButton, walkPath, type Box, type Curve, type Frame } from "./moments";
+import { HALF, POSE_H, arrive, cornerX, curvePath, makeCurve, setButton, walkPath, type Box, type Curve, type Frame } from "./moments";
 
 const NS = "http://www.w3.org/2000/svg";
 const GREEN: FigureColors = { body: C.green, far: C.greenFar };
@@ -43,10 +47,34 @@ const SMALLEST = 56;
  * with the card's top edge still well down the screen.
  */
 const SET_RANGE: Range = { start: 0.72, span: 0.42 };
+/** The cost band's: in from 85% down the screen, standing by the time its top is 40% down. */
+const STAND_RANGE: Range = { start: 0.85, span: 0.45 };
 /** The path's caregiver: 150px tall, 96 under 900px wide. */
 const pathScale = (W: number) => (W < 900 ? 96 : 150) / POSE_H;
 /** Only while the steps are laid out for the path (ScrollMotion.tsx sets it). */
 const pathOn = () => document.documentElement.classList.contains("cm-path");
+/**
+ * The clear room above a box's top edge, over the page x span [a, b]: down from the top of `scope`, or
+ * from the lowest line of text above the edge inside it that overlaps that span. Measured with the
+ * geometry (when the layout may have changed), never per frame.
+ */
+function roomAbove(box: Box, a: number, b: number, scope: HTMLElement) {
+  let floor = pageBox(scope).top;
+  const sx = window.scrollX;
+  const sy = window.scrollY;
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent?.trim()) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width < 2 || r.height < 2) continue;
+      const bottom = r.bottom + sy;
+      if (bottom <= box.top + 1 && r.right + sx > a && r.left + sx < b) floor = Math.max(floor, bottom);
+    }
+  }
+  return box.top - floor;
+}
 /** Scale for the room there is above the line or edge they stand on. Null: not enough room. */
 const scaleFor = (room: number, W: number) => {
   const h = Math.min(room - 6, tallest(W));
@@ -106,6 +134,8 @@ class LayerFigure {
     if (b && (a === b || a.every((v, i) => Math.abs(v - b[i]) < 0.05))) return;
     const d = shape(a);
     for (const k of PARTS) this.parts[k].setAttribute("d", d[k]);
+    // For the figure pass's recordings only (scripts/figure-pass): the joints, when a recorder asks.
+    if ((window as { __figProbe?: boolean }).__figProbe) this.g.dataset.pose = a.map((v) => v.toFixed(2)).join(",");
     this.head.setAttribute("cx", String(d.hx));
     this.head.setAttribute("cy", String(d.hy));
     this.foot.setAttribute("cx", String((a[18] + a[22]) / 2 + 8));
@@ -172,6 +202,10 @@ type Geo = {
   steps?: { badge: HTMLElement; text: HTMLElement | null; y: number }[];
   /** How far apart the steps are. */
   gap?: number;
+  /** An edge to stand on (the cost band, the form card): the scale that fits above it, or null. */
+  sc?: number | null;
+  /** How far along that edge they walk in (px). */
+  walk?: number;
 };
 
 export function createLayer(svg: SVGSVGElement) {
@@ -229,10 +263,16 @@ export function createLayer(svg: SVGSVGElement) {
           }
         }
       }
+    } else if (spec.type === "standOn") {
+      g.card = g.el;
+      g.radius = parseFloat(getComputedStyle(el).borderTopRightRadius) || 0;
+      Object.assign(g, fitOn(g.card, g.radius, el.closest("section") ?? el.parentElement!));
     } else if (spec.type === "setButton") {
       g.card = g.el;
-      g.block = box(el.closest("[data-fig-block]")!);
+      const blockEl = el.closest<HTMLElement>("[data-fig-block]")!;
+      g.block = box(blockEl);
       g.radius = parseFloat(getComputedStyle(el).borderTopRightRadius);
+      Object.assign(g, fitOn(g.card, g.radius, blockEl));
       const slot = el.querySelector<HTMLElement>("[data-fig-button]")!;
       g.button = slot.firstElementChild as HTMLElement;
       // The button's own place in its slot, from the layout: transforms never change it.
@@ -244,6 +284,24 @@ export function createLayer(svg: SVGSVGElement) {
     rt.geo = g;
     rt.geoAt = layoutStamp();
     return g;
+  }
+
+  /**
+   * The scale for a caregiver standing at the right end of `card`'s top edge, from the clear room above
+   * it, and how far in they can start. The span checked is where they stand and the walk in to it; where
+   * text sits close above (the phone's contact column), a shorter walk keeps them in the clear corner.
+   */
+  function fitOn(card: Box, radius: number, scope: HTMLElement): { sc: number | null; walk: number } {
+    const W = viewport().W || document.documentElement.clientWidth;
+    const big = tallest(W) / POSE_H;
+    const x = cornerX(card, radius, big);
+    // The tallest they can be; for the same height, the longest walk.
+    let best: { sc: number | null; walk: number } = { sc: null, walk: 0 };
+    for (const walk of [260, 180, 120, 60, 0]) {
+      const sc = scaleFor(roomAbove(card, x - walk - HALF * big - 8, x + HALF * big + 8, scope), W);
+      if (sc && sc > (best.sc ?? 0) + 1e-6) best = { sc, walk };
+    }
+    return best;
   }
 
   /* ---------- the scroll moments ---------- */
@@ -261,9 +319,12 @@ export function createLayer(svg: SVGSVGElement) {
       const tip = p >= 1 && rt.track?.settled ? c.y1 : Math.min(c.y0 + p * (c.y1 - c.y0), y + H / 2);
       return walkPath(p, c, tip, pathScale(W));
     }
-    // The form card: beside the text, with its button under the caregiver, or not at all.
-    const sc = W < 1024 ? null : scaleFor(g.card!.top - g.block!.top, W);
-    return sc ? setButton(p, g.button!, g.home!, g.card!, g.radius!, sc) : undefined;
+    const sc = g.sc;
+    if (!sc) return undefined;
+    // The cost band; and the form card where there is no room beside the text to set its button.
+    if (spec.type === "standOn" || W < 1024) return arrive(p, g.card!, g.radius!, sc, g.walk);
+    // The form card, wide: beside the text, with its button under the caregiver.
+    return setButton(p, g.button!, g.home!, g.card!, g.radius!, sc);
   }
 
   /*
@@ -277,7 +338,7 @@ export function createLayer(svg: SVGSVGElement) {
     const path = el.querySelector<SVGPathElement>("[data-fig-curve]");
     if (!c || !path) return;
     const s = f?.s ?? c.total * p;
-    const tipY = f ? f.y + FEET * f.sc : c.y0 + p * (c.y1 - c.y0);
+    const tipY = f ? f.y + SOLE * f.sc : c.y0 + p * (c.y1 - c.y0);
     path.style.strokeDashoffset = s >= c.total - 0.5 ? "0" : (c.total - s).toFixed(1);
     path.style.opacity = !f || p >= 1 ? "" : Math.min(1, f.alpha * 4).toFixed(3);
     el.dataset.figTip = f ? `${f.x.toFixed(1)},${tipY.toFixed(1)}` : "";
@@ -407,7 +468,7 @@ export function createLayer(svg: SVGSVGElement) {
     }
     rt.turn = 1;
     // The path's range is its own object, set from its geometry (geoOf); the clock reads it live.
-    rt.range = spec.type === "walkPath" ? { start: 0.5, span: 1 } : SET_RANGE;
+    rt.range = spec.type === "walkPath" ? { start: 0.5, span: 1 } : spec.type === "standOn" ? STAND_RANGE : SET_RANGE;
     rt.track = addTrack({ el, fades: true, range: rt.range, draw: (p, t) => drawMoment(rt, p, t) });
   }
 
@@ -457,15 +518,54 @@ export function createLayer(svg: SVGSVGElement) {
     rts.forEach((rt) => walkSteps(rt, now));
   }
 
+  /* ---------- motion off: the edge-standers, still, in their final pose ---------- */
+
+  let stillRo: ResizeObserver | null = null;
+  let stillRaf = 0;
+  function paintStills() {
+    stillRaf = 0;
+    if (enabled) return;
+    rts.forEach((rt) => {
+      const t = rt.job.spec.type;
+      if (t !== "standOn" && t !== "setButton") return rt.fig?.show(false);
+      rt.geoAt = -1;
+      const f = frameOf(rt, 1);
+      if (!f) return rt.fig?.show(false);
+      const g = fig(rt);
+      g.draw(f.pose);
+      g.place(f.x, f.y, f.sc, f.flip);
+      g.opacity(1);
+      g.show(true);
+    });
+  }
+  const stillsLater = () => {
+    if (!enabled && !stillRaf) stillRaf = requestAnimationFrame(paintStills);
+  };
+  function stills(on: boolean) {
+    if (on) {
+      stillRo ??= new ResizeObserver(stillsLater);
+      stillRo.observe(document.body);
+      window.addEventListener("resize", stillsLater);
+      stillsLater();
+    } else {
+      stillRo?.disconnect();
+      window.removeEventListener("resize", stillsLater);
+      cancelAnimationFrame(stillRaf);
+      stillRaf = 0;
+    }
+  }
+
   function setEnabled(on: boolean) {
     if (on === enabled) return;
     enabled = on;
     if (on) {
+      stills(false);
       rts.forEach(setup);
       stopFrames = onFrame(frame);
     } else {
       rts.forEach(teardown);
       stopFrames?.();
+      stills(true);
     }
   }
 
@@ -474,6 +574,7 @@ export function createLayer(svg: SVGSVGElement) {
       const rt: Runtime = { job, turn: 1, swept: false, sig: "", from: 0, to: 0, t0: -Infinity, facing: false, geoAt: -1 };
       rts.set(job, rt);
       if (enabled) setup(rt);
+      else stillsLater();
     },
     remove(job) {
       const rt = rts.get(job);
@@ -497,9 +598,11 @@ export function createLayer(svg: SVGSVGElement) {
   // Hydration resets <html>'s classes, dropping the one the inline script set: restore it.
   document.documentElement.classList.toggle(STILL_CLASS, !motionAllowed());
   setEnabled(motionAllowed());
+  if (!enabled) stills(true);
 
   return () => {
     setEnabled(false);
+    stills(false);
     unsubscribe();
     detach();
     rts.forEach((rt) => rt.fig?.remove());

@@ -40,7 +40,14 @@ export function buildStack(): (() => void) | null {
     });
   };
   let last = "";
+  // Phones (under 768px): no stack. The cards stay in normal flow (app/home-scroll.css), unscaled.
+  const phone = matchMedia("(max-width: 767px)");
   const draw = (scroll: number) => {
+    if (phone.matches) {
+      if (last !== "phone") for (const c of cards) c.style.transform = "";
+      last = "phone";
+      return;
+    }
     const sig = Math.round(scroll).toString();
     if (sig === last) return;
     last = sig;

@@ -53,7 +53,7 @@ export function SiteHeader() {
         >
           {PHONE.display}
         </a>
-        <Link href="/request" className="btn min-h-11 px-3 py-2 text-[15px] min-[360px]:px-4 min-[430px]:px-5 min-[430px]:text-[16px]">
+        <Link href="/request" className="btn hidden min-h-11 px-3 py-2 text-[15px] min-[360px]:px-4 min-[430px]:px-5 min-[430px]:text-[16px] md:inline-flex">
           Request care
         </Link>
         <MobileMenu />
@@ -99,7 +99,7 @@ function ServicesMenu() {
     >
       <button ref={button} type="button" className={`${navItem} gap-1.5`} aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
         Services
-        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" className={`transition-transform duration-(--dur-fast) ease-(--ease-in-out) ${open ? "rotate-180" : ""}`}>
           <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
       </button>

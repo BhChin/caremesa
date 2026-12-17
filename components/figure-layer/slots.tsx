@@ -25,3 +25,18 @@ export function StepPath({ className, children }: { className?: string; children
     </div>
   );
 }
+
+/**
+ * A box a caregiver stands on: with motion on they walk in along its top edge and stand near its right
+ * end, clear of the rounded corner (figure job standOn); with motion off they are drawn there, still.
+ * The box's own markup and layout are untouched. Leave room above it (its section's top padding).
+ */
+export function StandOn({ className, children }: { className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFigureJob(ref, { type: "standOn" });
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
