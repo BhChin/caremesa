@@ -2,10 +2,10 @@
  * Home's two pinned moments, the only pins on the site. Each adds at most 150vh of scroll, has a
  * "Skip this section" link before it (app/page.tsx), and is held by CSS position: sticky, so the
  * browser keeps it still on its own scrolling thread. Script only draws the moment, as a pure function
- * of an eased progress: one value per pin, moved toward the scroll's progress once per animation frame
- * (lib/follow.ts, 0.12 of the way per 60 fps frame), never set from the scroll event itself. A
- * mouse-wheel tick is a glide over several frames, and every caregiver in a pin moves with the same
- * easing as the figure layer's. The pin itself (CSS sticky) never lags; only what is drawn in it eases.
+ * of progress, drawn once per animation frame. The hand-off caregiver keeps pace with the scroll exactly
+ * (the owner asked for the original speed; Lenis smooths the scroll), easing only to catch up after she
+ * gets up from the sill. The services row eases toward the scroll (lib/follow.ts, 0.12 of the way per
+ * 60 fps frame). The pin itself (CSS sticky) never lags.
  *
  *   hand-off   (desktop, 900px and up) The hero stage sticks for 150vh of scroll (--handoff-len). The copy
  *              lifts away and one caregiver carries the film, shrinking into an arched window, to the
@@ -207,9 +207,12 @@ export function buildHandoff(): (() => void) | null {
   let pe = 0;
   let sitT = 0;
   let dirty = true;
+  /** Catching up after getting up from the sill (see the loop). */
+  let catching = false;
   const land = (p: number) => {
     target = pe = p;
     sitT = p >= SIT_AT ? 1 : 0;
+    catching = false;
     dirty = true;
   };
   /** True where going from progress a to b in one frame is faster than she can walk or turn. */
@@ -225,12 +228,16 @@ export function buildHandoff(): (() => void) | null {
       // Jumped (an anchor, the back button): there at once.
       land(to);
     } else {
-      if (sitT > 0 && to < SIT_AT) to = SIT_AT - 0.001;
-      let p = follow(pe, to, dt);
-      // Never faster than a brisk walk (WALK figure units a second): where the scroll asks for more (a
-      // fling, or catching up after she has got up from the sill), she glides there at that pace.
+      if (sitT > 0 && to < SIT_AT) {
+        to = SIT_AT - 0.001;
+        catching = true;
+      }
+      // She keeps pace with the scroll exactly, as before the figure pass (Lenis already smooths it),
+      // except when catching up after getting up from the sill: then she eases there, never faster
+      // than WALK and LIMB allow, so the scroll she missed while standing up is a glide, not a jump.
+      let p = catching ? follow(pe, to, dt) : to;
       const secs = dt / 1000;
-      const from = p !== pe ? scene(pe, g, 0).fig : null;
+      const from = catching && p !== pe ? scene(pe, g, 0).fig : null;
       if (from && tooFast(from, p, secs)) {
         let lo = pe;
         let hi = p;
@@ -242,6 +249,7 @@ export function buildHandoff(): (() => void) | null {
         // A true break in the scene (none is meant to be there) still moves on, a sliver a frame.
         p = lo === pe ? hi : lo;
       }
+      if (catching && sitT === 0 && Math.abs(p - to) < 0.002) catching = false;
       const s = toward(sitT, p >= SIT_AT ? 1 : 0, dt, SIT_MS);
       if (p !== pe || s !== sitT) dirty = true;
       pe = p;
