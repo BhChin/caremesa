@@ -3,7 +3,8 @@
 
 /*
  * CareMesa design system: the "caregiver on the page" prototype.
- * Type from the logo (Montserrat, with a Kaushan Script accent word in the h1 and at most one more headline), cream pages with
+ * Type: a serif for headings, a sans for everything else, and one script accent word per page, in its
+ * main heading (the three faces are named in app/fonts.ts and nowhere else). Cream pages with
  * one brand color per screen, 28px cards, large rounded color blocks. Only buttons (and the header) are
  * pills. Orange dots are the logo's, the caregiver's head and the accordion mark, never decoration.
  * Motion tokens (--dur-*, --ease-*) come from lib/motion.ts, injected by the root layout.
@@ -29,8 +30,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
-  --font-script: var(--font-kaushan), "Brush Script MT", cursive;
+  /* The faces themselves are loaded and named in app/fonts.ts: swap a font there, in one edit. */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
+  --font-display: var(--font-heading), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-accent), "Brush Script MT", cursive;
 }
 
 :root {
@@ -48,10 +51,12 @@
   --gutter: var(--s-3);
   /* Space between sections: 64px on phones, 80px on tablets, 96 to 120px from 1024 wide. Never more. */
   --section-y: var(--s-5);
-  /* Type scale. */
-  --t-display: clamp(48px, 6vw, 104px);
-  --t-h2: clamp(40px, 4.6vw, 68px);
-  --t-h3: clamp(22px, 2vw, 28px);
+  /* Type scale. The heading steps are 8% under the old sans sizes: the serif is wider and heavier. */
+  --t-display: clamp(44px, 5.5vw, 96px);
+  --t-h2: clamp(37px, 4.2vw, 62px);
+  --t-h3: clamp(20px, 1.85vw, 26px);
+  /* Letter-spacing for everything set in the heading face. */
+  --track-display: -0.01em;
   --t-lede: clamp(18px, 1.5vw, 21px);
   --t-body: 18px;
   --t-small: 16px;
@@ -149,13 +154,28 @@ html {
   outline-offset: 2px;
 }
 
+/* Every h1, h2 and h3, whatever classes it carries, is set in the heading face, and so are the h3 type
+   step (.t-h3) and the closing block's phone number. The face has one weight: never synthesized
+   bolder. Outside the layers, so it outranks a weight utility on a heading. */
+h1,
+h2,
+h3,
+.display,
+.t-h3,
+.closing-phone {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: var(--track-display);
+  /* The face's default figures are old-style (a 9 hangs, a 2 is small): phone numbers and times are set in lining figures. */
+  font-variant-numeric: lining-nums;
+}
+
 @layer components {
   /* ---------- Type ---------- */
 
-  /* Headline: Montserrat 600, tight, deep green on light surfaces. At most one accent word, in <em>. */
+  /* Headline: the heading face, deep green on light surfaces. At most one accent word, in <em>. */
   .display {
-    font-weight: 600;
-    letter-spacing: -0.035em;
     line-height: 1.1;
     color: var(--hd, currentColor);
     text-wrap: balance;
@@ -168,27 +188,24 @@ html {
   }
   .h3 {
     font-size: var(--t-h3);
-    letter-spacing: -0.02em;
     line-height: 1.2;
   }
   /* Small headings in running content (cards, points, steps): the h3 step, not display. */
   .t-h3 {
     font-size: var(--t-h3);
-    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: -0.02em;
   }
   .t-small {
     font-size: var(--t-small);
   }
-  /* The accent word: Kaushan Script at 1.12em. */
+  /* The accent word, in the script face. 1.22em of a heading 8% smaller: the size it always had. */
   .display em,
   .script {
     font-family: var(--font-script);
     font-style: normal;
     font-weight: 400;
     letter-spacing: -0.01em;
-    font-size: 1.12em;
+    font-size: 1.22em;
     line-height: 0.9;
     color: var(--accent);
   }
@@ -531,10 +548,8 @@ html {
   .closing-phone {
     display: inline-block;
     margin-top: var(--s-3);
-    font-size: clamp(34px, 3.8vw, 56px);
-    font-weight: 600;
+    font-size: clamp(31px, 3.5vw, 52px);
     line-height: 1.2;
-    letter-spacing: -0.03em;
     white-space: nowrap;
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
@@ -979,9 +994,8 @@ details[open] > summary .acc-mark::after {
     linear-gradient(to right, rgb(18 28 22 / 0.82), rgb(18 28 22 / 0.5) 30%, rgb(18 28 22 / 0.28) 46%, rgb(18 28 22 / 0) 62%);
 }
 .vhero-title {
-  font-size: clamp(44px, 5.2vw, 76px);
+  font-size: clamp(40px, 4.8vw, 70px);
   line-height: 1.02;
-  letter-spacing: -0.04em;
   color: inherit;
 }
 /* "together." in the script accent, on its own line. From tablets up the headline is two lines:
@@ -1022,8 +1036,8 @@ details[open] > summary .acc-mark::after {
 }
 /* The script accent's descender (the g of "together.") needs more room below its mask. */
 .vhero-title .rise-mask {
-  padding-bottom: 0.34em;
-  margin-bottom: -0.34em;
+  padding-bottom: 0.37em;
+  margin-bottom: -0.37em;
 }
 /* A line of the copy rises out of its own mask on entrance (transform only). */
 .rise-line {

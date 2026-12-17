@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Kaushan_Script, Montserrat } from "next/font/google";
 import { Preloader } from "@/components/brand/Preloader";
 import { SKIP_SCRIPT } from "@/components/brand/preloader-store";
 import { PreloaderReplay } from "@/components/dev/PreloaderReplay";
@@ -15,22 +14,8 @@ import { MOTION_CSS } from "@/lib/motion";
 import { STILL_SCRIPT } from "@/lib/motion-script";
 import { localBusiness } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
+import { FONT_VARIABLES } from "./fonts";
 import "./globals.css";
-
-/* Type from the logo: Montserrat for everything (400, 500, 600), Kaushan Script for one accent word in the page's h1 and at most one more headline. */
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const kaushan = Kaushan_Script({
-  variable: "--font-kaushan",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -46,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The inline scripts may add `cm-skip` and `cm-still` to <html> before hydration.
-    <html lang="en" className={`${montserrat.variable} ${kaushan.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${FONT_VARIABLES} antialiased`} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: MOTION_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: SKIP_SCRIPT }} />
