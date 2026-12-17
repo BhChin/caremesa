@@ -1,0 +1,250 @@
+{
+  "1440x900-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -129.61,
+      "bandTop": -129.75,
+      "feetOffEdge": 0.14,
+      "left": 1263,
+      "right": 1312,
+      "bandRight": 1340,
+      "headTop": -292,
+      "sectionTop": -320,
+      "opacity": "1"
+    },
+    "bandPadding": "48px",
+    "gapBandToQuestions": 96,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "1440x900-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -129.61,
+      "bandTop": -129.91,
+      "feetOffEdge": 0.3,
+      "left": 1263,
+      "right": 1312,
+      "bandRight": 1340,
+      "headTop": -292,
+      "sectionTop": -320,
+      "opacity": "1"
+    },
+    "bandPadding": "48px",
+    "gapBandToQuestions": 96,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "1024x768-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -287.61,
+      "bandTop": -288.03,
+      "feetOffEdge": 0.42,
+      "left": 896,
+      "right": 945,
+      "bandRight": 973,
+      "headTop": -450,
+      "sectionTop": -478,
+      "opacity": "1"
+    },
+    "bandPadding": "48px",
+    "gapBandToQuestions": 96,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "1024x768-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -287.61,
+      "bandTop": -288.08,
+      "feetOffEdge": 0.47,
+      "left": 896,
+      "right": 945,
+      "bandRight": 973,
+      "headTop": -450,
+      "sectionTop": -478,
+      "opacity": "1"
+    },
+    "bandPadding": "48px",
+    "gapBandToQuestions": 96,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "768x1024-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -320.61,
+      "bandTop": -321.38,
+      "feetOffEdge": 0.77,
+      "left": 657,
+      "right": 700,
+      "bandRight": 730,
+      "headTop": -466,
+      "sectionTop": -471,
+      "opacity": "1"
+    },
+    "bandPadding": "40px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "768x1024-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -320.61,
+      "bandTop": -321.05,
+      "feetOffEdge": 0.44,
+      "left": 657,
+      "right": 700,
+      "bandRight": 730,
+      "headTop": -466,
+      "sectionTop": -471,
+      "opacity": "1"
+    },
+    "bandPadding": "40px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "390x844-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -736.74,
+      "bandTop": -736.84,
+      "feetOffEdge": 0.1,
+      "left": 307,
+      "right": 341,
+      "bandRight": 370,
+      "headTop": -848,
+      "sectionTop": -887,
+      "opacity": "1"
+    },
+    "bandPadding": "24px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "390x844-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": {
+      "feetBottom": -736.74,
+      "bandTop": -737.14,
+      "feetOffEdge": 0.4,
+      "left": 307,
+      "right": 341,
+      "bandRight": 370,
+      "headTop": -848,
+      "sectionTop": -887,
+      "opacity": "1"
+    },
+    "bandPadding": "24px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  }
+}

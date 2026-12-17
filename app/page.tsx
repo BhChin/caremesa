@@ -28,8 +28,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
  *    as it crosses the middle (phones: a swipe carousel)
  * 4. talk to a person: one line, the phone number
  * 5. how it works: the line draws with the caregiver walking it, the numbers and steps come in
- * 6. cost in brief: slides up as it enters, brush underline
- * 7. questions families ask: rows rise
+ * 6. cost in brief: one sand band, a caregiver walking in along its top edge, brush underline
+ * 7. questions families ask: under the band, rows rise
  * 8. let us help: the block widens, its content rises, then the caregiver sets the button
  * Every h1 and h2 rises line by line. Reviews (hidden until real ones exist) sit between 5 and 6. The
  * caregiver cards are on /caregivers.
@@ -48,8 +48,8 @@ export default function Home() {
         <CallBand />
         <HowItWorks />
         <Reviews />
-        {/* Wide: one row, the cost summary staying beside the questions as they scroll. */}
-        <div className="wrap cost-faq">
+        {/* The cost band, then the questions under it. */}
+        <div className="cost-faq">
           <CostBrief />
           <HomeFaq />
         </div>

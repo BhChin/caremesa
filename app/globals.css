@@ -684,26 +684,107 @@ html {
   }
 }
 
-/* Cost, in brief. Above what comes before it: it slides up over that section's end as it enters. */
-.cost-brief {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--s-4) var(--gutter);
+/* Cost, in brief: one sand band (components/home/CostBrief.tsx). Its section's top padding is the room
+   for the caregiver who stands on its top edge: 190px wide, 150px on phones. Narrow: heading, the facts
+   stacked, the TODO note, the button. From 900px: the heading and the button in one row, the three facts
+   in three columns under them, the note under those. */
+#cost.cost-sec {
+  padding-top: 150px;
 }
-@media (min-width: 1024px) {
-  .cost-brief {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
+.cost-band {
+  position: relative;
+  border-radius: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "facts" "todo" "btn";
+  justify-items: start;
+  row-gap: var(--s-4);
+}
+.cost-title {
+  grid-area: title;
+}
+.cost-facts {
+  grid-area: facts;
+  justify-self: stretch;
+  display: grid;
+  gap: var(--s-3);
+}
+.cost-facts > li {
+  padding-top: 20px;
+  border-top: 2px solid var(--color-deep);
+  font-size: 20px;
+  line-height: 1.5;
+}
+.cost-todo {
+  grid-area: todo;
+}
+.cost-btn {
+  grid-area: btn;
+}
+#cost .cost-title {
+  font-size: clamp(40px, 4.2vw, 56px);
+  line-height: 1.05;
+}
+@media (min-width: 900px) {
+  #cost.cost-sec {
+    padding-top: 190px;
   }
-  .cost-brief > :first-child {
-    grid-column: span 5;
+  .cost-band {
+    padding: 48px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title btn" "facts facts" "todo todo";
+    align-items: center;
+    column-gap: var(--s-4);
   }
-  .cost-brief > :last-child {
-    grid-column: span 7;
+  .cost-btn {
+    justify-self: end;
+  }
+  .cost-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
   }
 }
 
+/* Questions families ask, under the band (96px between them): the heading and its link at the left,
+   about 400px wide, the accordion beside it. Stacked under 1024px, the heading first. */
+#questions {
+  padding-top: var(--s-5);
+}
+.faq-cols {
+  display: grid;
+  gap: var(--s-4);
+}
+#questions .h2 {
+  font-size: clamp(34px, 3.4vw, 44px);
+  line-height: 1.08;
+}
+@media (min-width: 1024px) {
+  #questions {
+    padding-top: 96px;
+  }
+  .faq-cols {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+}
+.home-faq summary {
+  font-size: clamp(20px, 1.8vw, 24px);
+  gap: 24px;
+}
+.home-faq details > p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.home-faq .acc-mark {
+  width: 44px;
+  height: 44px;
+}
+.home-faq .acc-mark::before,
+.home-faq .acc-mark::after {
+  width: 16px;
+  margin-left: -8px;
+}
 
 .home-faq details {
   border-bottom: 1px solid rgb(6 77 42 / 0.15);
@@ -712,7 +793,8 @@ html {
 /* ---------- The figure layer ---------- */
 
 /* One SVG in page coordinates, so the caregiver scrolls with the page. Decorative only: it never
-   takes pointer events, sits below the header, and is not there at all with motion off. */
+   takes pointer events and sits below the header. With motion off it holds only the still caregivers
+   on the cost band and the form card, in their final pose (components/figure-layer/layer.ts). */
 .figure-layer {
   position: absolute;
   top: 0;
@@ -722,9 +804,6 @@ html {
   z-index: 40;
   pointer-events: none;
   overflow: visible;
-}
-html.cm-still .figure-layer {
-  display: none;
 }
 /* The button a figure job moves sits in an untransformed slot, so the slot's box is always the final
    position. On its way it is over the card, under the caregiver. */
@@ -1584,6 +1663,8 @@ html.cm-handoff .vhero[data-lifted] .vhero-copy {
 html.cm-handoff #how-caremesa-works {
   position: relative;
   z-index: 1;
+  /* For the window's width below (100cqw: the section's width, the page's). */
+  container-type: inline-size;
   margin-top: calc(-1 * var(--stage-h));
   padding-top: 0;
   /* Clicks reach the film's pause button through the opening; everything after it takes them as usual. */
@@ -1592,19 +1673,36 @@ html.cm-handoff #how-caremesa-works {
 html.cm-handoff #how-caremesa-works > :not(.handoff-intro) {
   pointer-events: auto;
 }
+/*
+ * The screen under the header holds one group: the window (the arch), the sill, the pot and the seated
+ * caregiver. It is centered there: as much room above the window as under her feet, and at least 64px
+ * of each. Where the screen is too short for that, the whole group is smaller (the window narrower, the
+ * caregiver in proportion: --hw-fig, the same numbers as FIG_MAX and FIG_PER_W in HeroDecor.tsx).
+ *   --hw-w     the window's width: 42% of the content's, or what leaves 64px above and below the group
+ *              (the group is 1.25 window widths, plus her feet under the sill: 2px + 96 units, 0.0719
+ *              of the window's width at most).
+ *   --hw-fig   her standing height: 190px, or 0.3647 of the window's width where that is less.
+ *   --hw-feet  how far her feet hang under the window's bottom edge.
+ * The headline and its line stay centered against the window, not the screen. (Before the figure
+ * pass the window sat on the bottom of the screen, its sill and her feet at the very edge.)
+ */
 html.cm-handoff .handoff-intro {
+  --copy-x: max(var(--pad), calc((100cqw - var(--content)) / 2));
+  --hw-w: min(calc((100cqw - 2 * var(--copy-x)) * 0.42), calc((var(--stage-h) - var(--header-space) - 130px) / 1.3219));
+  --hw-fig: min(190px, calc(var(--hw-w) * 0.3647));
+  --hw-feet: calc(2px + var(--hw-fig) * 96 / 487);
   display: grid;
-  /* The window: 42% of the content's width, 4:5, as tall as the stage has room for and no taller. */
-  grid-template-columns: minmax(0, 1fr) min(42%, calc((var(--stage-h) - var(--header-space) - var(--sill-room) - 16px) * 0.8));
+  grid-template-columns: minmax(0, 1fr) var(--hw-w);
+  align-items: center;
   column-gap: var(--s-5);
   min-height: var(--stage-h);
-  padding-top: calc(var(--header-space) + 16px);
-  padding-bottom: var(--sill-room);
+  padding-top: var(--header-space);
+  padding-bottom: 0;
 }
 html.cm-handoff .handoff-text {
   display: block;
   align-self: center;
-  margin-bottom: 0;
+  margin-bottom: var(--hw-feet);
 }
 html.cm-handoff .handoff-text > p {
   margin-top: var(--s-3);
@@ -1612,8 +1710,9 @@ html.cm-handoff .handoff-text > p {
 }
 html.cm-handoff .handoff-slot {
   display: block;
-  align-self: end;
+  align-self: center;
   aspect-ratio: 4 / 5;
+  margin-bottom: var(--hw-feet);
 }
 
 /* Services: a 3 x 2 grid (two rows of three, one column on phones) unless a mode below is on. */

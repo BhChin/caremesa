@@ -5,8 +5,10 @@
  *
  * Scroll moments, pure functions of scroll progress (moments.ts):
  *   walkPath     home How it works: walks the tip of the S-curve drawn down between the steps
- *   setButton    the closing block on home and the service pages, on desktop: walks in along the form
- *                card's top edge, sets its button into the form, and steps back out to the corner
+ *   setButton    the closing block on home and the service pages: from 1024px wide, walks in along the
+ *                form card's top edge, sets its button into the form, and steps back out to the corner;
+ *                narrower, walks in along the edge to the corner (as standOn)
+ *   standOn      home's cost band: walks in along the band's top edge to its right end and stands
  * Timed:
  *   walkSteps    /request: a small caregiver walks along the progress bar to the current step
  *
@@ -19,6 +21,7 @@ import { useEffect, useRef, type RefObject } from "react";
 export type JobSpec =
   | { type: "walkPath" }
   | { type: "setButton" }
+  | { type: "standOn" }
   | { type: "walkSteps"; step: number; steps: number };
 
 export type Job = { id: number; el: HTMLElement; spec: JobSpec };

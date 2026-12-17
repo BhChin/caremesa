@@ -1,0 +1,22 @@
+{
+  "perf": {
+    "cpuThrottle": 4,
+    "hero": {
+      "frames": 79,
+      "medianMs": 44.3,
+      "medianFps": 22.6,
+      "p95Ms": 88.8,
+      "over34": 54,
+      "over34Share": 68.35
+    },
+    "howItWorks": {
+      "frames": 199,
+      "medianMs": 11.2,
+      "medianFps": 89.3,
+      "p95Ms": 61,
+      "over34": 16,
+      "over34Share": 8.04
+    },
+    "errors": []
+  }
+}

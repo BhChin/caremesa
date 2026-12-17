@@ -4,14 +4,16 @@ import { ALL_FAQ } from "@/lib/faq";
 
 /*
  * Questions families ask: the top four from /faq, as a plain accordion of <details> rows. The dot is
- * the open and close mark, and an answer opens to its height smoothly (CSS). The first is open.
+ * the open and close mark, and an answer opens to its height smoothly (CSS). The first is open. Wide,
+ * the heading and its link in a 400px column at the left, the accordion beside it (no box around it);
+ * narrow, the heading above it (home-scroll.css).
  */
 const TOP = [ALL_FAQ.find((f) => f.q === "How do I get started?")!, FAQ.pricing, FAQ.interview, FAQ.checks];
 
 export function HomeFaq() {
   return (
     <section id="questions" aria-labelledby="questions-title" className="section">
-      <div className="wrap split lg-4-8">
+      <div className="wrap faq-cols">
         <div>
           <h2 id="questions-title" className="display h2 text-deep">
             Questions families ask.

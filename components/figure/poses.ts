@@ -385,7 +385,8 @@ export const S = Object.fromEntries(Object.entries(POSE_SPECS).map(([k, v]) => [
  */
 export function walk(ph: number, carry?: boolean): Pose {
   const PI = Math.PI;
-  const bob = -6 * Math.abs(Math.sin(ph));
+  // The head and body bob 4.6 units a step: 1 to 2px at the sizes the site draws a walking figure.
+  const bob = -4.6 * Math.abs(Math.sin(ph));
   const s: Pt = [6, -125 + bob];
   const p: Pt = [0, 30 + bob];
   const leg = (a: number): Limb => {

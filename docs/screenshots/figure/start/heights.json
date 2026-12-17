@@ -1,0 +1,46 @@
+{
+  "1440-still": {
+    "hero": 822,
+    "how-caremesa-works": 1286,
+    "services": 1142,
+    "call-us": 182,
+    "how-it-works": 454,
+    "cost": 837,
+    "questions": 710,
+    "start": 983,
+    "contact": 609
+  },
+  "1440-motion": {
+    "hero": 2250,
+    "how-caremesa-works": 2216,
+    "services": 2358,
+    "call-us": 182,
+    "how-it-works": 1854,
+    "cost": 837,
+    "questions": 710,
+    "start": 983,
+    "contact": 609
+  },
+  "390-still": {
+    "hero": 910,
+    "how-caremesa-works": 2245,
+    "services": 2881,
+    "call-us": 186,
+    "how-it-works": 566,
+    "cost": 741,
+    "questions": 695,
+    "start": 1188,
+    "contact": 1608
+  },
+  "390-motion": {
+    "hero": 910,
+    "how-caremesa-works": 2197,
+    "services": 754,
+    "call-us": 186,
+    "how-it-works": 1434,
+    "cost": 741,
+    "questions": 695,
+    "start": 1188,
+    "contact": 1608
+  }
+}

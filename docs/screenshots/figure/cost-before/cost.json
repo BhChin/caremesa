@@ -1,0 +1,86 @@
+{
+  "1440x900-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": null,
+    "bandPadding": "64px",
+    "gapBandToQuestions": -729,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "1440x900-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": null,
+    "bandPadding": "64px",
+    "gapBandToQuestions": -729,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "390x844-motion": {
+    "small": [],
+    "overlaps": [],
+    "figure": null,
+    "bandPadding": "24px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  },
+  "390x844-still": {
+    "small": [],
+    "overlaps": [],
+    "figure": null,
+    "bandPadding": "24px",
+    "gapBandToQuestions": 64,
+    "acc": {
+      "count": 4,
+      "openAtStart": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "afterClick": true,
+      "afterSecondClick": false,
+      "afterEnter": true,
+      "afterSpace": false
+    },
+    "errors": []
+  }
+}

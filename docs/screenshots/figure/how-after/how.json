@@ -1,0 +1,46 @@
+{
+  "1440x900-motion": {
+    "height": 1476,
+    "steps": [
+      414,
+      414,
+      414
+    ],
+    "curve": {
+      "length": 2638,
+      "hits": 0,
+      "minGapPx": 158
+    }
+  },
+  "1440x900-still": {
+    "height": 454,
+    "steps": [
+      99,
+      99,
+      99
+    ],
+    "curve": null
+  },
+  "390x844-motion": {
+    "height": 1155,
+    "steps": [
+      295,
+      295,
+      295
+    ],
+    "curve": {
+      "length": 898,
+      "hits": 0,
+      "minGapPx": 34
+    }
+  },
+  "390x844-still": {
+    "height": 566,
+    "steps": [
+      121,
+      92,
+      121
+    ],
+    "curve": null
+  }
+}

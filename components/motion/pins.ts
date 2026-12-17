@@ -2,7 +2,10 @@
  * Home's two pinned moments, the only pins on the site. Each adds at most 150vh of scroll, has a
  * "Skip this section" link before it (app/page.tsx), and is held by CSS position: sticky, so the
  * browser keeps it still on its own scrolling thread. Script only draws the moment, as a pure function
- * of the scroll (no smoothing on top of Lenis: a pin must never lag its own page).
+ * of an eased progress: one value per pin, moved toward the scroll's progress once per animation frame
+ * (lib/follow.ts, 0.12 of the way per 60 fps frame), never set from the scroll event itself. A
+ * mouse-wheel tick is a glide over several frames, and every caregiver in a pin moves with the same
+ * easing as the figure layer's. The pin itself (CSS sticky) never lags; only what is drawn in it eases.
  *
  *   hand-off   (desktop, 900px and up) The hero stage sticks for 150vh of scroll (--handoff-len). The copy
  *              lifts away and one caregiver carries the film, shrinking into an arched window, to the
@@ -28,8 +31,9 @@ import { bindTrackGesture } from "@/components/figure/track-gestures";
 import { glideTo, jumpTo } from "@/components/motion/SmoothScroll";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { ease, TRAVEL } from "@/lib/motion";
-import { FIG_AT, SILL } from "@/components/home/HeroDecor";
-import { FigureView, scene, type HeroGeo } from "@/components/home/hero-figure";
+import { FIG_AT, FIG_MAX, FIG_PER_W, SILL } from "@/components/home/HeroDecor";
+import { FigureView, SIT_AT, SIT_MS, scene, type HeroGeo } from "@/components/home/hero-figure";
+import { follow, toward } from "@/lib/follow";
 
 export const PIN_MEDIA = "(min-width: 900px)";
 
@@ -70,13 +74,15 @@ function onKeyboardFocus(root: Element, fn: (el: HTMLElement) => void) {
 
 /* ---------------------------------------------------------------- hand-off */
 
-/** A jump of more than this much progress in one frame: the caregiver fades out and back in. */
-const JUMP = 0.35;
 /**
- * Faster than this (progress per 60Hz frame) her poses cannot be followed one by one: a fling. Slow
- * scrolling moves about 0.008 a frame, a fling up to 0.2 (Lenis spreads it over several frames).
+ * A jump of the scroll's progress of more than this in one frame (an anchor, the back button): the
+ * eased progress lands there at once, and the caregiver fades out and back in at the new place.
  */
-const FAST = 0.04;
+const JUMP = 0.35;
+/** The hand-off caregiver's top speed, in figure units a second (about 2300px/s at 190px tall). */
+const WALK = 6000;
+/** And her joints never turn faster than this, in figure units a second (a quick turn, not a pop). */
+const LIMB = 12000;
 
 export function buildHandoff(): (() => void) | null {
   const hero = document.getElementById("hero");
@@ -125,8 +131,10 @@ export function buildHandoff(): (() => void) | null {
     const s = Math.max(w / W, h / H);
     const cx = (W * s - w) * 0.65;
     const cy = (H * s - h) / 2;
-    const cs = getComputedStyle(hero);
-    const u = (parseFloat(cs.getPropertyValue("--fig-h")) || 190) / 487;
+    // Her height scales with the window (globals.css, the hand-off's --hw-fig), so the window, the
+    // sill, the pot and she shrink together on short screens.
+    const u = Math.min(FIG_MAX, w * FIG_PER_W) / 487;
+    for (const el of placed) el.style.setProperty("--u", `${u}px`);
     g = {
       W,
       H,
@@ -159,9 +167,8 @@ export function buildHandoff(): (() => void) | null {
 
   const f = (v: number) => v.toFixed(2);
   let last = NaN;
-  let lastT = 0;
-  const draw = (p: number) => {
-    const sc = scene(p, g);
+  const draw = (p: number, sit: number) => {
+    const sc = scene(p, g, ease.inOut(sit));
     const { win } = sc;
     const e = win.e;
     // The window: scaled and moved into place, tilted about its own middle while carried.
@@ -185,15 +192,65 @@ export function buildHandoff(): (() => void) | null {
       el.style.opacity = k < 1 ? String(k) : "";
       el.style.transform = k < 1 ? `translate3d(0, ${f(24 * (1 - k))}px, 0)` : "";
     });
-    // The caregiver. A jump (more than JUMP in one frame) or a fling (faster than FAST) fades her out,
-    // and back in at the matching pose once the scroll has slowed.
-    const now = performance.now();
-    const step = Math.abs(p - last);
-    const perFrame = (step * 16.7) / Math.max(8, now - lastT);
+    // The caregiver: a jump fades her out, and back in at the pose for where the scroll landed.
     view ??= new FigureView(fig, figbox, decor, pot, rest);
-    view.show(sc.fig, step > JUMP || perFrame > FAST);
+    view.show(sc.fig, Math.abs(p - last) > JUMP);
     last = p;
-    lastT = now;
+  };
+
+  /*
+   * The one loop: the scroll's progress (target) is read from ScrollTrigger; the drawn progress (pe)
+   * follows it. Sitting is timed: past SIT_AT she sits down over SIT_MS, and before she has got up
+   * again the drawn progress waits just under SIT_AT, so scrolling back up plays it in reverse.
+   */
+  let target = 0;
+  let pe = 0;
+  let sitT = 0;
+  let dirty = true;
+  const land = (p: number) => {
+    target = pe = p;
+    sitT = p >= SIT_AT ? 1 : 0;
+    dirty = true;
+  };
+  /** True where going from progress a to b in one frame is faster than she can walk or turn. */
+  const tooFast = (fa: ReturnType<typeof scene>["fig"], b: number, s: number) => {
+    const fb = scene(b, g, 0).fig;
+    if (Math.abs(fb.x - fa.x) > WALK * g.u * s) return true;
+    for (let i = 0; i < fa.pose.length; i++) if (Math.abs(fb.pose[i] - fa.pose[i]) > LIMB * s) return true;
+    return false;
+  };
+  const loop = (_time: number, dt: number) => {
+    let to = target;
+    if (Math.abs(to - pe) > JUMP && Math.abs(to - last) > JUMP) {
+      // Jumped (an anchor, the back button): there at once.
+      land(to);
+    } else {
+      if (sitT > 0 && to < SIT_AT) to = SIT_AT - 0.001;
+      let p = follow(pe, to, dt);
+      // Never faster than a brisk walk (WALK figure units a second): where the scroll asks for more (a
+      // fling, or catching up after she has got up from the sill), she glides there at that pace.
+      const secs = dt / 1000;
+      const from = p !== pe ? scene(pe, g, 0).fig : null;
+      if (from && tooFast(from, p, secs)) {
+        let lo = pe;
+        let hi = p;
+        for (let i = 0; i < 5; i++) {
+          const mid = (lo + hi) / 2;
+          if (tooFast(from, mid, secs)) hi = mid;
+          else lo = mid;
+        }
+        // A true break in the scene (none is meant to be there) still moves on, a sliver a frame.
+        p = lo === pe ? hi : lo;
+      }
+      const s = toward(sitT, p >= SIT_AT ? 1 : 0, dt, SIT_MS);
+      if (p !== pe || s !== sitT) dirty = true;
+      pe = p;
+      sitT = s;
+    }
+    if (!dirty) return;
+    dirty = false;
+    moving.poke();
+    draw(pe, sitT);
   };
 
   measure();
@@ -204,29 +261,35 @@ export function buildHandoff(): (() => void) | null {
     end: () => `+=${hero.offsetHeight - stage.offsetHeight}`,
     onRefreshInit: clear,
     onRefresh: (self) => {
+      // Laid out again (a resize, fonts): in place for where the scroll is, without easing there.
       measure();
       last = NaN;
-      draw(self.progress);
+      land(self.progress);
+      loop(0, 0);
     },
     onUpdate: (self) => {
-      moving.poke();
-      draw(self.progress);
+      target = self.progress;
     },
   });
-  draw(st.progress);
+  land(st.progress);
+  loop(0, 0);
+  gsap.ticker.add(loop);
 
   // Keyboard focus on the hero's copy (Request care, the phone link): back to the top, where it is in place.
   const unFocus = onKeyboardFocus(copy, () => {
     if (window.scrollY > 0) jumpTo(0);
     last = NaN;
-    draw(0);
+    land(0);
+    loop(0, 0);
   });
 
   return () => {
     unFocus();
+    gsap.ticker.remove(loop);
     st.kill();
     moving.kill();
     view?.kill();
+    for (const el of placed) el.style.removeProperty("--u");
     root.classList.remove("cm-handoff");
     hero.removeAttribute("data-lifted");
     for (const el of placed) for (const k of ["left", "top", "width", "height"] as const) el.style.removeProperty(k);
@@ -313,6 +376,19 @@ export function buildTrack(): (() => void) | null {
       setCount(Math.round(p * (N - 1)));
     };
     measure();
+    // The same eased loop as the hand-off: the row and its tiles' figures follow the scroll's progress.
+    let target = 0;
+    let pe = 0;
+    const land = (p: number) => {
+      target = pe = p;
+      draw(p);
+    };
+    const loop = (_time: number, dt: number) => {
+      if (pe === target) return;
+      pe = follow(pe, target, dt);
+      moving.poke();
+      draw(pe);
+    };
     const st = ScrollTrigger.create({
       trigger: pin,
       start: "top top",
@@ -320,15 +396,15 @@ export function buildTrack(): (() => void) | null {
       onRefreshInit: () => track.style.removeProperty("transform"),
       onRefresh: (self) => {
         measure();
-        draw(self.progress);
+        land(self.progress);
       },
       onUpdate: (self) => {
-        moving.poke();
-        draw(self.progress);
+        target = self.progress;
       },
     });
     gestures.forEach((g) => g?.draw(1.2));
-    draw(st.progress);
+    land(st.progress);
+    gsap.ticker.add(loop);
     // Whole pixels, rounded up: the section above can end on a fraction, and a scroll rounded down
     // would leave the stage that fraction short of sticking.
     const scrollFor = (i: number) => Math.ceil(st.start + (i / (N - 1)) * (st.end - st.start));
@@ -336,7 +412,7 @@ export function buildTrack(): (() => void) | null {
       const y = scrollFor(Math.max(0, Math.min(N - 1, i)));
       if (keyboard) {
         jumpTo(y);
-        draw(i / (N - 1));
+        land(i / (N - 1));
       } else glideTo(y);
     };
     // A tile focused from the keyboard comes to the middle, full size, at once.
@@ -344,7 +420,7 @@ export function buildTrack(): (() => void) | null {
       const i = indexOf(el);
       if (i >= 0) go(i, true);
     });
-    const now = () => Math.round(st.progress * (N - 1));
+    const now = () => Math.round(target * (N - 1));
     const onPrev = (e: MouseEvent) => go(now() - 1, e.detail === 0);
     const onNext = (e: MouseEvent) => go(now() + 1, e.detail === 0);
     prev.addEventListener("click", onPrev);
@@ -353,6 +429,7 @@ export function buildTrack(): (() => void) | null {
       unFocus();
       prev.removeEventListener("click", onPrev);
       next.removeEventListener("click", onNext);
+      gsap.ticker.remove(loop);
       st.kill();
       moving.kill();
       root.classList.remove("cm-track");

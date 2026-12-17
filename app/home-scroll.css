@@ -101,7 +101,9 @@ html.cm-stack .point-card {
   }
 }
 
-/* With motion: about 60vh apart, alternating sides, the S-curve drawn between them (figure-layer). */
+/* With motion: about 46vh apart (35vh on phones), alternating sides, the S-curve drawn between them
+   (figure-layer, which redraws the curve through the steps' places). 60vh and 46vh before the figure
+   pass: the section is about 20% shorter. */
 html.cm-path .how {
   display: block;
 }
@@ -131,7 +133,7 @@ html.cm-path .how .step {
   align-content: center;
   gap: var(--s-2);
   width: 44%;
-  min-height: 60vh;
+  min-height: 46vh;
 }
 html.cm-path .how .step::before {
   display: none;
@@ -159,46 +161,12 @@ html.cm-path .how .step:nth-child(even) {
   }
   html.cm-path .how .step {
     width: auto;
-    min-height: 46vh;
+    min-height: 35vh;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   html.cm-path .how .step:nth-child(even) {
     margin-left: 0;
-  }
-}
-
-/* ---------- Cost and questions: one row, wide ---------- */
-
-.cost-faq > .section > .wrap {
-  max-width: none;
-  padding: 0;
-}
-@media (min-width: 1024px) {
-  .cost-faq {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: start;
-  }
-  .cost-faq > #cost {
-    grid-column: span 5;
-  }
-  /* With motion on, the cost summary stays beside the questions while they scroll (sticky, adds no scroll). */
-  html.cm-path .cost-faq > #cost {
-    position: sticky;
-    top: calc(var(--header-space) + 24px - var(--section-y));
-  }
-  .cost-faq > #questions {
-    grid-column: span 7;
-  }
-  .cost-faq .cost-brief,
-  .cost-faq #questions .split {
-    display: block;
-  }
-  .cost-faq .cost-brief > * + *,
-  .cost-faq #questions .split > * + * {
-    margin-top: var(--s-4);
   }
 }
 

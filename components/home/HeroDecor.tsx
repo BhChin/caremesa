@@ -20,6 +20,13 @@ export const FIG_BOX = { x: -190, y: -340, w: 380, h: 580 } as const;
  * rests on it). globals.css places the svg with the same numbers.
  */
 export const FIG_AT = { dx: -52, dy: -132 } as const;
+/**
+ * In the hand-off, the caregiver's standing height in px: 190, or less where the window is narrower
+ * than 521px (short screens), in the same proportion, so the window, the sill, the pot and she scale
+ * as one group. globals.css (--hw-fig) uses the same numbers.
+ */
+export const FIG_MAX = 190;
+export const FIG_PER_W = 0.3647;
 /** The sill: its thickness in px, and how far it runs past each side of the window (globals.css). */
 export const SILL = { h: 10, out: 28 } as const;
 

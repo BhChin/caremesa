@@ -1,0 +1,900 @@
+{
+  "1440-hero": {
+    "range": [
+      0,
+      1550
+    ],
+    "tick": 40,
+    "pictures": 40,
+    "down": {
+      "vhero-fig": {
+        "frames": 1462,
+        "travelPx": 2415.6,
+        "maxStepPx": 37.93,
+        "maxStepShare": 0.0157,
+        "medianStepPx": 1.05,
+        "p95StepPx": 5.13,
+        "maxPoseChangeUnits": 44.94,
+        "shapeChanges": 0,
+        "minOpacity": 0,
+        "fadeDips": 0,
+        "xRange": [
+          "293",
+          "1351"
+        ],
+        "yRange": [
+          "478",
+          "690"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 897,
+        "travelPx": 2474.1,
+        "maxStepPx": 50.56,
+        "maxStepShare": 0.0204,
+        "medianStepPx": 2,
+        "p95StepPx": 8.47,
+        "maxPoseChangeUnits": 44.87,
+        "shapeChanges": 0,
+        "minOpacity": 0,
+        "fadeDips": 1,
+        "xRange": [
+          "293",
+          "1351"
+        ],
+        "yRange": [
+          "478",
+          "689"
+        ]
+      }
+    }
+  },
+  "1440-path": {
+    "range": [
+      5738,
+      7280
+    ],
+    "tick": 40,
+    "pictures": 40,
+    "down": {
+      "vhero-fig": {
+        "frames": 2002,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 1,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-5280",
+          "-3720"
+        ]
+      },
+      "walkPath#1": {
+        "frames": 1900,
+        "travelPx": 2646.8,
+        "maxStepPx": 18.49,
+        "maxStepShare": 0.007,
+        "medianStepPx": 1.22,
+        "p95StepPx": 3.32,
+        "maxPoseChangeUnits": 75.17,
+        "shapeChanges": 0,
+        "minOpacity": 0.002,
+        "fadeDips": 0,
+        "xRange": [
+          "347",
+          "1094"
+        ],
+        "yRange": [
+          "73",
+          "308"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1396,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 1,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-5280",
+          "-3720"
+        ]
+      },
+      "walkPath#1": {
+        "frames": 1190,
+        "travelPx": 2644.4,
+        "maxStepPx": 18.23,
+        "maxStepShare": 0.0069,
+        "medianStepPx": 2.08,
+        "p95StepPx": 5.93,
+        "maxPoseChangeUnits": 75.2,
+        "shapeChanges": 0,
+        "minOpacity": 0.003,
+        "fadeDips": 0,
+        "xRange": [
+          "348",
+          "1094"
+        ],
+        "yRange": [
+          "73",
+          "374"
+        ]
+      }
+    }
+  },
+  "1440-card": {
+    "range": [
+      8457,
+      9135
+    ],
+    "tick": 20,
+    "pictures": 35,
+    "down": {
+      "vhero-fig": {
+        "frames": 1692,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-7119",
+          "-6439"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1692,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "1288",
+          "1288"
+        ],
+        "yRange": [
+          "-1230",
+          "-550"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1692,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "720",
+          "720"
+        ],
+        "yRange": [
+          "-1766",
+          "-1086"
+        ]
+      },
+      "setButton#3": {
+        "frames": 1500,
+        "travelPx": 687.8,
+        "maxStepPx": 8.01,
+        "maxStepShare": 0.0117,
+        "medianStepPx": 0,
+        "p95StepPx": 1.9,
+        "maxPoseChangeUnits": 34.33,
+        "shapeChanges": 0,
+        "minOpacity": 0.003,
+        "fadeDips": 0,
+        "xRange": [
+          "969",
+          "1301"
+        ],
+        "yRange": [
+          "-43",
+          "550"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1204,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-7119",
+          "-6439"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1204,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "1288",
+          "1288"
+        ],
+        "yRange": [
+          "-1230",
+          "-550"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1204,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "720",
+          "720"
+        ],
+        "yRange": [
+          "-1766",
+          "-1086"
+        ]
+      },
+      "setButton#3": {
+        "frames": 936,
+        "travelPx": 687.8,
+        "maxStepPx": 5.3,
+        "maxStepShare": 0.0077,
+        "medianStepPx": 0,
+        "p95StepPx": 2.51,
+        "maxPoseChangeUnits": 23.7,
+        "shapeChanges": 0,
+        "minOpacity": 0.001,
+        "fadeDips": 0,
+        "xRange": [
+          "969",
+          "1301"
+        ],
+        "yRange": [
+          "-43",
+          "592"
+        ]
+      }
+    }
+  },
+  "1440-cost": {
+    "range": [
+      7210,
+      7915
+    ],
+    "tick": 20,
+    "pictures": 37,
+    "down": {
+      "vhero-fig": {
+        "frames": 1619,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-5912",
+          "-5192"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1619,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "720",
+          "720"
+        ],
+        "yRange": [
+          "-559",
+          "161"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1030,
+        "travelPx": 94.6,
+        "maxStepPx": 1.06,
+        "maxStepShare": 0.0112,
+        "medianStepPx": 0,
+        "p95StepPx": 0.49,
+        "maxPoseChangeUnits": 3.92,
+        "shapeChanges": 0,
+        "minOpacity": 0,
+        "fadeDips": 0,
+        "xRange": [
+          "1198",
+          "1290"
+        ],
+        "yRange": [
+          "-23",
+          "397"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1308,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "806",
+          "806"
+        ],
+        "yRange": [
+          "-5912",
+          "-5192"
+        ]
+      },
+      "standOn#1": {
+        "frames": 662,
+        "travelPx": 86.7,
+        "maxStepPx": 1.1,
+        "maxStepShare": 0.0127,
+        "medianStepPx": 0,
+        "p95StepPx": 0.6,
+        "maxPoseChangeUnits": 2.04,
+        "shapeChanges": 0,
+        "minOpacity": 0.001,
+        "fadeDips": 0,
+        "xRange": [
+          "1206",
+          "1290"
+        ],
+        "yRange": [
+          "-23",
+          "414"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1308,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "720",
+          "720"
+        ],
+        "yRange": [
+          "-559",
+          "161"
+        ]
+      }
+    }
+  },
+  "1440-errors": [],
+  "390-hero": {
+    "range": [
+      0,
+      910
+    ],
+    "tick": 25,
+    "pictures": 38,
+    "down": {
+      "vhero-fig": {
+        "frames": 1812,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0.3077,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-476",
+          "449"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1294,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0.3077,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-476",
+          "449"
+        ]
+      }
+    }
+  },
+  "390-path": {
+    "range": [
+      3741,
+      4927
+    ],
+    "tick": 32,
+    "pictures": 39,
+    "down": {
+      "vhero-fig": {
+        "frames": 1553,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 1,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-4544",
+          "-3328"
+        ]
+      },
+      "walkPath#1": {
+        "frames": 1463,
+        "travelPx": 897.2,
+        "maxStepPx": 14.96,
+        "maxStepShare": 0.0167,
+        "medianStepPx": 0.71,
+        "p95StepPx": 1.32,
+        "maxPoseChangeUnits": 13.63,
+        "shapeChanges": 0,
+        "minOpacity": 0.002,
+        "fadeDips": 0,
+        "xRange": [
+          "46",
+          "90"
+        ],
+        "yRange": [
+          "67",
+          "328"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1318,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 1,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-4544",
+          "-3328"
+        ]
+      },
+      "walkPath#1": {
+        "frames": 1115,
+        "travelPx": 898.6,
+        "maxStepPx": 3.01,
+        "maxStepShare": 0.0033,
+        "medianStepPx": 1,
+        "p95StepPx": 2.04,
+        "maxPoseChangeUnits": 23.48,
+        "shapeChanges": 0,
+        "minOpacity": 0.003,
+        "fadeDips": 1,
+        "xRange": [
+          "46",
+          "90"
+        ],
+        "yRange": [
+          "67",
+          "385"
+        ]
+      }
+    }
+  },
+  "390-card": {
+    "range": [
+      7026,
+      7681
+    ],
+    "tick": 20,
+    "pictures": 34,
+    "down": {
+      "vhero-fig": {
+        "frames": 1417,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-7273",
+          "-6613"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1417,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "324",
+          "324"
+        ],
+        "yRange": [
+          "-2117",
+          "-1457"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1417,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "68",
+          "68"
+        ],
+        "yRange": [
+          "-2662",
+          "-2002"
+        ]
+      },
+      "setButton#3": {
+        "frames": 1274,
+        "travelPx": 3.2,
+        "maxStepPx": 0.23,
+        "maxStepShare": 0.074,
+        "medianStepPx": 0,
+        "p95StepPx": 0.01,
+        "maxPoseChangeUnits": 7.25,
+        "shapeChanges": 0,
+        "minOpacity": 0.001,
+        "fadeDips": 0,
+        "xRange": [
+          "328",
+          "330"
+        ],
+        "yRange": [
+          "-90",
+          "499"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1167,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-7273",
+          "-6613"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1167,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "324",
+          "324"
+        ],
+        "yRange": [
+          "-2117",
+          "-1457"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1167,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "68",
+          "68"
+        ],
+        "yRange": [
+          "-2662",
+          "-2002"
+        ]
+      },
+      "setButton#3": {
+        "frames": 918,
+        "travelPx": 3.2,
+        "maxStepPx": 0.06,
+        "maxStepShare": 0.0195,
+        "medianStepPx": 0,
+        "p95StepPx": 0.02,
+        "maxPoseChangeUnits": 2.1,
+        "shapeChanges": 0,
+        "minOpacity": 0.001,
+        "fadeDips": 0,
+        "xRange": [
+          "328",
+          "330"
+        ],
+        "yRange": [
+          "-90",
+          "538"
+        ]
+      }
+    }
+  },
+  "390-cost": {
+    "range": [
+      4890,
+      5569
+    ],
+    "tick": 20,
+    "pictures": 35,
+    "down": {
+      "vhero-fig": {
+        "frames": 1468,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-5157",
+          "-4477"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1468,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "68",
+          "68"
+        ],
+        "yRange": [
+          "-546",
+          "134"
+        ]
+      },
+      "standOn#1": {
+        "frames": 1034,
+        "travelPx": 83.1,
+        "maxStepPx": 0.5,
+        "maxStepShare": 0.006,
+        "medianStepPx": 0,
+        "p95StepPx": 0.3,
+        "maxPoseChangeUnits": 3.75,
+        "shapeChanges": 0,
+        "minOpacity": 0,
+        "fadeDips": 0,
+        "xRange": [
+          "245",
+          "326"
+        ],
+        "yRange": [
+          "-1",
+          "455"
+        ]
+      }
+    },
+    "up": {
+      "vhero-fig": {
+        "frames": 1239,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "9",
+          "9"
+        ],
+        "yRange": [
+          "-5157",
+          "-4477"
+        ]
+      },
+      "standOn#1": {
+        "frames": 725,
+        "travelPx": 76.7,
+        "maxStepPx": 1.3,
+        "maxStepShare": 0.017,
+        "medianStepPx": 0,
+        "p95StepPx": 0.4,
+        "maxPoseChangeUnits": 6.36,
+        "shapeChanges": 0,
+        "minOpacity": 0.001,
+        "fadeDips": 3,
+        "xRange": [
+          "251",
+          "326"
+        ],
+        "yRange": [
+          "-1",
+          "471"
+        ]
+      },
+      "walkPath#2": {
+        "frames": 1239,
+        "travelPx": 0,
+        "maxStepPx": 0,
+        "maxStepShare": 0,
+        "medianStepPx": 0,
+        "p95StepPx": 0,
+        "maxPoseChangeUnits": 0,
+        "shapeChanges": 0,
+        "minOpacity": 1,
+        "fadeDips": 0,
+        "xRange": [
+          "68",
+          "68"
+        ],
+        "yRange": [
+          "-546",
+          "134"
+        ]
+      }
+    }
+  },
+  "390-errors": []
+}
